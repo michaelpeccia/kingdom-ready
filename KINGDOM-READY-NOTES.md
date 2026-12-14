@@ -1,0 +1,195 @@
+# Kingdom Ready: getting it on Google Play
+
+Keep this file. Every step for the website, the Android app, Google Play and the
+affiliate links is here.
+
+## What's new on the website
+
+- **Expiration reminders**: people add what they've stored and its "good until"
+  date. In the Android app the phone reminds them 30 days ahead, 7 days ahead and
+  on the day, at 9 AM.
+- **Family emergency plan**: meeting places, contacts, people, who grabs what,
+  shut-offs. Saved only on the phone, with a print button.
+- **Offline guides**: power outage, tornado, winter storm and extreme cold,
+  flood, carbon monoxide, first aid basics. Sourced from the National Weather
+  Service, CDC, Ready.gov, FoodSafety.gov, the Red Cross and Mayo Clinic (linked
+  in the footer).
+- **Gear We Recommend**: hidden until you add affiliate links (section 6).
+- **Privacy policy** at ready.kingdom-life-ministry.com/privacy.html, which Google
+  Play requires.
+
+The Android app opens the live website, the same way the study app does. A push
+to GitHub reaches the app with no new build.
+
+---
+
+## 1. Put the changes in (Termux)
+
+Download `kingdom-ready.patch` to your Download folder. If you don't have the
+repo on your phone yet:
+
+```
+cd ~
+git clone https://github.com/michaelpeccia/kingdom-ready.git
+```
+
+Then:
+
+```
+cd ~/kingdom-ready
+git pull
+git am /storage/emulated/0/Download/kingdom-ready.patch
+git push
+```
+
+The website updates in about a minute.
+
+## 2. Add the app build file (GitHub website)
+
+1. Open github.com/michaelpeccia/kingdom-ready
+2. **Add file** → **Create new file**
+3. Name it exactly: `.github/workflows/android.yml`
+4. Paste everything from `android.yml` (sent with this note)
+5. **Commit changes**
+
+## 3. Signing key secrets (once)
+
+Use the same key you set up for the study app. Google Play only uses it to
+check that uploads come from you. Swap in your key's file name and alias:
+`kingdom-study-release.jks` / `kingdomstudy`, or
+`kingdom-life-release.jks` / `kingdomlife`.
+
+```
+read -s -p "Key password: " P; printf '%s' "$P" > ~/keys/pass.txt; unset P; echo
+keytool -list -keystore ~/keys/kingdom-study-release.jks -storepass:file ~/keys/pass.txt
+base64 -w0 ~/keys/kingdom-study-release.jks | gh secret set ANDROID_KEYSTORE_BASE64 -R michaelpeccia/kingdom-ready
+gh secret set ANDROID_KEYSTORE_PASSWORD -R michaelpeccia/kingdom-ready < ~/keys/pass.txt
+gh secret set ANDROID_KEY_ALIAS -R michaelpeccia/kingdom-ready -b kingdomstudy
+rm ~/keys/pass.txt
+```
+
+Stuck at a `Key password:` prompt? Tap **CTRL**, then **c**.
+
+## 4. Build
+
+1. github.com/michaelpeccia/kingdom-ready → **Actions**
+2. **Build Kingdom Ready app** → **Run workflow** → **Run workflow**
+3. When it's green, download **kingdom-ready-android** from the bottom of the run.
+   - `KingdomReady-N.apk`: install it on your phone to test
+   - `KingdomReady-N.aab`: this is the file you upload to Google Play
+
+Test on your phone: add a reminder dated a few days out, and when it asks,
+allow notifications.
+
+---
+
+## 5. Google Play listing
+
+Create the app in Play Console once your account is ready (personal now with 12
+testers for 14 days, or the LLC account once your D-U-N-S number comes).
+
+- **App name:** Kingdom Ready: Survival Prep
+- **Package:** com.kingdomlifeministry.kingdomready (it's set by the build, so you can't change it later)
+- **Free**, no ads, no in-app purchases
+- **Category:** Lifestyle (Tools also fits)
+- **Privacy policy:** https://ready.kingdom-life-ministry.com/privacy.html
+- **Contact email:** michaelbenyah@kingdom-life-ministry.com
+- **Website:** https://ready.kingdom-life-ministry.com
+
+**Short description (80 characters max):**
+
+```
+Free prep checklists, expiration reminders, family plan and offline storm guides
+```
+
+**Full description:**
+
+```
+Be ready before the storm comes. Kingdom Ready is a free emergency prep app from Kingdom Life Ministry, and everything in it works offline.
+
+SUPPLY CHECKLISTS
+• 72-hour emergency kit, based on the Ready.gov supply list
+• 30-day and 90-day home stockpile lists that figure amounts for your household: water, food, toilet paper, batteries, generators, solar power, first aid and more
+
+EXPIRATION REMINDERS
+Add your stored water, food, batteries and medicines with their "good until" dates. Your phone reminds you 30 days ahead, 7 days ahead and on the day, so nothing goes bad on the shelf.
+
+FAMILY EMERGENCY PLAN
+Meeting places, an out-of-area contact, each person's medical needs, who grabs what, and where the shut-offs are. Print a copy for the fridge and every go-bag.
+
+OFFLINE GUIDES
+Power outages, tornadoes, winter storms and extreme cold, floods, carbon monoxide, first aid basics, and how to make water safe to drink. Drawn from the National Weather Service, CDC, Ready.gov, the Red Cross and Mayo Clinic.
+
+WATER CALCULATORS
+How much water to store for your family, and how much bleach makes it safe.
+
+PREPARED, NOT AFRAID
+Joseph stored grain in the years of plenty (Genesis 41). Preparing is wisdom, and our trust stays in YHWH.
+
+PRIVATE BY DESIGN
+No account, no ads, no tracking. Everything you enter stays on your phone.
+
+Kingdom Ready gives general preparedness information, not professional advice. Always follow your local officials.
+```
+
+**App content answers (Play Console → Policy → App content):**
+
+- Ads: **No**
+- Data safety: **No data collected, no data shared.** Everything stays on the
+  device. (The reminders use notifications on the phone; that is not data
+  collection.)
+- Target audience: **18 and over** is simplest; 13+ also fits
+- Content rating questionnaire: Reference/news/educational, no violence, no
+  user content
+- Health apps declaration: Google asks every app. Kingdom Ready has first aid
+  *information* only; it doesn't measure, diagnose or treat anything.
+- Government apps: No. News app: No.
+
+**Graphics you need:** app icon 512×512 (use `icon-512.png`), a feature graphic
+1024×500 (ask Claude to make one), and at least 2 phone screenshots (take them on
+your phone: checklist, reminders, family plan, a guide).
+
+---
+
+## 6. Affiliate links
+
+All links live at the top of the **Gear We Recommend** part of `features.js`
+(look for `const SHOP`). The section stays hidden until at least one item has a
+link, and the disclosure shows with it.
+
+### Amazon Associates: website only
+
+1. Sign up at affiliate-program.amazon.com with ready.kingdom-life-ministry.com as your site.
+2. Amazon reviews the account after you make **3 qualifying sales within 180 days**. Your own purchases don't count.
+3. Put your tracking ID in `amazonTag: ''`, like `amazonTag: 'kingdomready-20'`, and push.
+
+Amazon links show only on the website, never inside the Play app. Amazon's
+mobile app rules don't allow Amazon pages inside an app like this one, and
+in-app links have to come through their product API. Keeping Amazon to the
+website keeps the account safe.
+
+### Brand programs: website and app
+
+Sign up, and when you're approved, paste your affiliate link into that item's
+`link: ''`. Before you do, check that the program's terms allow links inside a
+mobile app.
+
+| Company | What | Where to sign up |
+|---|---|---|
+| ReadyWise | Emergency food | ReadyWise affiliate program (FlexOffers or their site) |
+| Valley Food Storage | Emergency food | AvantLink |
+| EcoFlow | Solar generators | Awin |
+| Jackery | Solar generators | Jackery affiliate page |
+| LifeStraw | Water filters | LifeStraw affiliate page |
+| Survival Frog | Prep gear | Awin |
+
+To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
+
+---
+
+## Before you publish: one thing to look at
+
+The 30 and 90-day lists recommend **long-burning candles** and **oil lanterns**.
+The Red Cross and the power outage guide in this same app say to use flashlights,
+not candles, because of fire risk. The items already carry safety notes. You can
+keep them as they are, or drop the candle line so the app gives one message.

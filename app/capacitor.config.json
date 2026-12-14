@@ -1,0 +1,18 @@
+{
+  "appId": "com.kingdomlifeministry.kingdomready",
+  "appName": "Kingdom Ready",
+  "webDir": "www",
+  "server": {
+    "url": "https://ready.kingdom-life-ministry.com",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0f1024"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#d9b45a"
+    }
+  }
+}

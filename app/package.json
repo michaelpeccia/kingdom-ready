@@ -1,0 +1,15 @@
+{
+  "name": "kingdom-ready",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kingdom Ready: Survival Prep by Kingdom Life Ministry. The Android app is a shell that opens ready.kingdom-life-ministry.com.",
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/core": "8.5.2",
+    "@capacitor/local-notifications": "8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "8.5.2"
+  }
+}

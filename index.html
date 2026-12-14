@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kingdom Ready: Survival Prep | Emergency Prep Checklist</title>
-<meta name="description" content="Free emergency prep checklists: 72-hour kit, 30-day and 90-day stockpile lists, water calculator and water safety guide from Kingdom Ready, a Kingdom Life Ministry app.">
+<meta name="description" content="Free emergency prep checklists (72-hour kit, 30-day and 90-day lists), expiration reminders, a family emergency plan, water calculator and offline guides for power outages, tornadoes, winter storms, floods and first aid. A Kingdom Life Ministry app.">
 <meta name="keywords" content="prepper checklist, 72 hour kit, 30 day prep list, 90 day prep list, food storage, generator, solar generator, emergency prep, survival prep, bug out bag, water storage, Christian prepper">
 <meta property="og:title" content="Kingdom Ready: Survival Prep">
 <meta property="og:description" content="Free emergency prep checklist, water calculator and water safety guide.">
@@ -102,6 +102,40 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
   body.printing .print-target{border:none;padding-top:0}
   body.printing .print-title{display:block;font-size:11pt;margin:0 0 8px;color:#333}
 }
+
+details.guide{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:0 18px}
+details.guide[open]{border-color:var(--gold);padding-bottom:14px}
+details.guide summary{cursor:pointer;list-style:none;padding:16px 0;font-family:Cinzel,serif;font-size:20px;color:var(--gold-soft);display:flex;justify-content:space-between;align-items:center}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"+";font-family:"Source Sans 3",sans-serif;font-size:26px;color:var(--gold)}
+details.guide[open] summary::after{content:"\2212"}
+details.guide h4{color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:14px;margin:16px 0 6px}
+details.guide ul{margin:0;padding-left:20px}
+details.guide li{margin:0 0 6px}
+details.guide p{margin:0 0 8px}
+.tw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tw>div{background:var(--panel2);border-radius:10px;padding:12px 14px}
+.tw b{display:block;color:var(--gold-soft)}
+ul.explist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+li.exp{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 14px}
+li.exp.soon{border-left-color:var(--gold)}
+li.exp.late{border-left-color:#e0607e}
+li.exp .pill{font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;background:var(--panel2);white-space:nowrap}
+li.exp.late .pill{background:#5a2236;color:#ffd0dc}
+li.exp.soon .pill{color:var(--gold-soft)}
+.exp-acts{grid-column:1/-1;display:flex;gap:8px}
+.field textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:17px;resize:vertical}
+.famrows{display:grid;gap:8px}
+.famrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:center}
+.famrow input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;min-width:0}
+#family .card{margin-bottom:8px}
+@media print{
+  details.guide{border:none;padding:0}
+  details.guide summary::after{content:none}
+  .exp-acts,#famClear{display:none!important}
+  .famrow input,.field textarea{border:none;border-bottom:1px solid #999;background:none;color:#000;padding:2px}
+  .famrow .small-btn,.famrows>.small-btn{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -110,7 +144,7 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
   <div class="wrap">
     <div class="eyebrow">A Kingdom Life Ministry App</div>
     <h1>Kingdom Ready: Survival Prep</h1>
-    <p class="sub">Free emergency prep checklists (72-hour, 30-day and 90-day), a water calculator and a water safety guide, so your household is ready when the storm comes.</p>
+    <p class="sub">Free emergency prep checklists (72-hour, 30-day and 90-day), expiration reminders, a family plan and offline guides, so your household is ready when the storm comes.</p>
     <div class="btns">
       <a class="btn primary" href="#checklist">Start the 72-Hour Checklist</a>
       <a class="btn ghost" href="#stockpile">30 &amp; 90-Day Lists</a>
@@ -129,9 +163,9 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
       <a class="card" href="#checklist"><h3>Supply checklists</h3><p>72-hour kit, 2-week shelter-in-place, bug-out bag, car kit, plus pets, babies and seniors.</p><span class="go">Start the checklist &rarr;</span></a>
       <a class="card" href="#stockpile"><h3>30 &amp; 90-day lists</h3><p>Stock your home for a month or a season: food, water, toilet paper, batteries, generators and solar power.</p><span class="go">Build your stockpile &rarr;</span></a>
       <a class="card" href="#water"><h3>How much do I need?</h3><p>Enter your household and days, and get water and food amounts in seconds.</p><span class="go">Try the calculator &rarr;</span></a>
-      <a class="card" href="#get-app"><h3>Expiration reminders</h3><p>Alerts before your water, food, batteries and meds go bad.</p><span class="soon">Coming in the app</span></a>
-      <a class="card" href="#get-app"><h3>Family plan</h3><p>Meeting spots, contacts and who grabs what, stored only on your phone.</p><span class="soon">Coming in the app</span></a>
-      <a class="card" href="#water-safety"><h3>Offline guides</h3><p>Water safety, power outages, tornadoes, winter storms, floods and first aid.</p><span class="go">Read the water guide &rarr;</span></a>
+      <a class="card" href="#reminders"><h3>Expiration reminders</h3><p>Know before your water, food, batteries and meds go bad. The app reminds you on your phone.</p><span class="go">Add your supplies &rarr;</span></a>
+      <a class="card" href="#family"><h3>Family plan</h3><p>Meeting spots, contacts and who grabs what, stored only on your phone.</p><span class="go">Make your plan &rarr;</span></a>
+      <a class="card" href="#guides"><h3>Offline guides</h3><p>Power outages, tornadoes, winter storms, floods, carbon monoxide and first aid, plus the water guide.</p><span class="go">Read the guides &rarr;</span></a>
       <a class="card" href="#spiritual"><h3>Spiritual readiness</h3><p>Joseph's storehouses, the wisdom of the ant, and a prayer for your household.</p><span class="go">Read more &rarr;</span></a>
     </div>
   </div>
@@ -210,6 +244,197 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
+<section id="reminders">
+  <div class="wrap">
+    <h2>Expiration Reminders</h2>
+    <p class="lead">Put in what's stored and when it goes bad. The list keeps the soonest at the top. In the Kingdom Ready app, your phone also reminds you 30 days ahead, 7 days ahead and on the day. Saved only on this device.</p>
+    <div class="card" id="expForm">
+      <div class="hh">
+        <div class="field" style="flex:2;min-width:220px"><label for="expName">What is it?</label><input id="expName" type="text" placeholder="Stored water, canned food, AA batteries..." maxlength="80"></div>
+        <div class="field"><label for="expDate">Good until</label><input id="expDate" type="date"></div>
+      </div>
+      <div class="field"><label for="expWhere">Where is it? (optional)</label><input id="expWhere" type="text" placeholder="Garage shelf, go-bag, pantry..." maxlength="80"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="expAdd" type="button">Add reminder</button></div>
+      <p class="note">Quick picks: <button class="small-btn exp-quick" data-name="Stored tap water (rotate)" data-months="6" type="button">Stored tap water, 6 months</button> <button class="small-btn exp-quick" data-name="Unscented bleach for water (replace)" data-months="12" type="button">Bleach, 1 year</button> <button class="small-btn exp-quick" data-name="Smoke and CO detector batteries (test and change)" data-months="6" type="button">Detector batteries, 6 months</button></p>
+    </div>
+    <div id="expNative" class="note"></div>
+    <ul id="expList" class="explist"></ul>
+  </div>
+</section>
+
+<section id="family">
+  <div class="wrap">
+    <div class="print-title">Our Family Emergency Plan &middot; Kingdom Ready: Survival Prep &middot; ready.kingdom-life-ministry.com</div>
+    <h2>Family Emergency Plan</h2>
+    <p class="lead">Where you'll meet, who to call, and who grabs what. Fill it in together, print a copy for the fridge and each go-bag, and practice it. Saved only on this device; nothing is sent anywhere.</p>
+    <div id="famForm"></div>
+    <p style="margin-top:16px"><button class="small-btn" onclick="printSection('family')" type="button">Print our plan</button> <button class="small-btn" id="famClear" type="button">Clear the plan</button></p>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <h2>Offline Guides</h2>
+    <p class="lead">What to do before, during and after, drawn from the National Weather Service, CDC, Ready.gov, the Red Cross and Mayo Clinic. Tap a guide to open it. Always follow your local officials.</p>
+
+    <details class="guide" id="g-power">
+      <summary>Power Outage</summary>
+      <h4>Before</h4>
+      <ul>
+        <li>Write down everything in your home that needs power, especially medicine that has to stay cold and medical devices. Ask your doctor or device provider for a backup plan.</li>
+        <li>Keep flashlights, extra batteries, a battery or hand-crank radio, and charged power banks where you can find them in the dark.</li>
+        <li>Keep your car's gas tank at least half full.</li>
+      </ul>
+      <h4>During</h4>
+      <ul>
+        <li>Keep the refrigerator and freezer closed. A closed fridge keeps food safe for about 4 hours. A full freezer holds about 48 hours, a half-full one about 24.</li>
+        <li>Use flashlights or battery lanterns, not candles, to avoid fires.</li>
+        <li>Unplug appliances and electronics so a surge can't damage them when power comes back. Leave one light on so you'll know.</li>
+        <li>Never heat your home with a gas stove or oven.</li>
+        <li>Run a generator outdoors only, more than 20 feet from windows, doors and vents. Never in the house, garage or basement.</li>
+      </ul>
+      <h4>After</h4>
+      <ul>
+        <li>Throw out perishable food (meat, poultry, fish, eggs, leftovers) that sat at 40&deg;F or warmer for more than 2 hours. Never taste food to check it. When in doubt, throw it out.</li>
+        <li>Check on neighbors, especially older folks and widows living alone.</li>
+      </ul>
+    </details>
+
+    <details class="guide" id="g-tornado">
+      <summary>Tornado</summary>
+      <div class="tw">
+        <div><b>Tornado Watch</b> Tornadoes are possible in and near the area. Review your plan, check your supplies and safe room, and be ready to move fast.</div>
+        <div><b>Tornado Warning</b> A tornado has been seen or shows on radar. Take shelter now.</div>
+      </div>
+      <h4>Where to take shelter</h4>
+      <ul>
+        <li><b>House:</b> basement, safe room, or an interior room on the lowest floor, away from windows. Take your pets if there's time.</li>
+        <li><b>Mobile home:</b> not safe. Get to a sturdy building before the storm arrives.</li>
+        <li><b>Car:</b> not safe. Drive to the closest shelter. If you can't get there, get down in the car and cover your head, or get out and lie in a ditch or other low spot.</li>
+        <li><b>Outdoors:</b> get into a sturdy building right away. Sheds, tents and storage buildings are not safe.</li>
+        <li><b>School or work:</b> follow the tornado drill. Stay away from windows and big open rooms like gyms, cafeterias and auditoriums.</li>
+      </ul>
+      <h4>Keep in mind</h4>
+      <ul>
+        <li>Wherever you are, protect your head and neck from flying debris.</li>
+        <li>Keep a NOAA Weather Radio or local news on during a watch or warning.</li>
+      </ul>
+    </details>
+
+    <details class="guide" id="g-winter">
+      <summary>Winter Storm and Extreme Cold</summary>
+      <h4>Before</h4>
+      <ul>
+        <li>Insulate exposed water pipes, and weather-strip doors and windows.</li>
+        <li>Have your furnace and vents checked each winter, and your chimney inspected every year if you'll burn wood.</li>
+        <li>Put a battery-powered carbon monoxide detector near every sleeping area and near any fireplace, wood stove or kerosene heater. Test it monthly.</li>
+        <li>Car kit: warm clothes, blankets, a shovel, ice scraper, water, snacks, first aid kit, charged phone and charger, and sand or cat litter for traction. Keep the gas tank near full.</li>
+      </ul>
+      <h4>During</h4>
+      <ul>
+        <li>Stay indoors and avoid travel. If you must go, take the car kit.</li>
+        <li>Outside, wear several loose layers and cover your head, face, hands and feet.</li>
+        <li>Bring pets inside. If you can't, give them shelter and water that isn't frozen.</li>
+      </ul>
+      <h4>Hypothermia (body too cold)</h4>
+      <p>Signs: shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, drowsiness. Babies: bright red, cold skin and very low energy. If body temperature is below 95&deg;F, get medical help right away.</p>
+      <h4>Frostbite</h4>
+      <p>Signs: redness or pain, skin that looks grayish-yellow or feels waxy, and numbness.</p>
+      <h4>What to do</h4>
+      <ul>
+        <li>Get medical care. Move the person somewhere warm and take off wet clothes.</li>
+        <li>Warm the center of the body first: chest, neck, head and groin. Give warm drinks (no alcohol) only if the person is awake.</li>
+        <li>For frostbite, don't rub the skin, don't walk on frostbitten feet unless you must, and don't warm it with a heating pad, heater, fireplace or electric blanket. Numb skin burns easily.</li>
+        <li>If someone isn't responding and isn't breathing normally, call 911 and start CPR.</li>
+      </ul>
+    </details>
+
+    <details class="guide" id="g-flood">
+      <summary>Flood</summary>
+      <div class="warn"><strong>Turn Around, Don't Drown.</strong> 6 inches of moving water can knock an adult down. 12 inches can carry away most cars. 2 feet can carry away SUVs and trucks.</div>
+      <h4>Before</h4>
+      <ul>
+        <li>Check your flood risk on FEMA's flood maps and sign up for your community's alerts.</li>
+        <li>Homeowner's insurance doesn't cover floods, and a flood policy can take up to 30 days to start.</li>
+        <li>Keep important papers in a waterproof container, with password-protected digital copies.</li>
+      </ul>
+      <h4>During</h4>
+      <ul>
+        <li>Under a flood warning, get to safe shelter right away. Leave immediately if you're told to evacuate.</li>
+        <li>Don't walk, swim or drive through flood water, and never drive around barricades.</li>
+        <li>Stay off bridges over fast-moving water.</li>
+        <li>Trapped in a car in moving water: stay inside. If water rises inside the car, get on the roof.</li>
+        <li>Trapped in a building: go to the highest level. Don't climb into a closed attic. Go on the roof only if you must, and signal for help.</li>
+      </ul>
+      <h4>After</h4>
+      <ul>
+        <li>Go home only when officials say it's safe.</li>
+        <li>Stay out of flood water. It can carry sewage and chemicals, and downed power lines can electrify it.</li>
+        <li>Don't touch wet electrical equipment. Wear heavy gloves, boots and a mask while cleaning. Keep children, and anyone with asthma or lung problems, out of moldy buildings.</li>
+        <li>Watch for snakes and other animals. Run generators outdoors only.</li>
+      </ul>
+    </details>
+
+    <details class="guide" id="g-co">
+      <summary>Carbon Monoxide</summary>
+      <p>You can't see or smell carbon monoxide, and it kills. People who are asleep can die before they feel anything.</p>
+      <h4>Signs</h4>
+      <p>Headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion. It's often mistaken for the flu. If you suspect it, get everyone into fresh air and call 911.</p>
+      <h4>Prevent it</h4>
+      <ul>
+        <li>Battery or battery-backup CO detectors near every sleeping area. Check batteries when the clocks change, and replace detectors as the maker says (about every 5 years).</li>
+        <li>Generators outdoors only, more than 20 feet from windows, doors and vents, even if the garage door is open.</li>
+        <li>Never burn charcoal indoors. Never heat your home with a gas oven. Don't use camp stoves indoors.</li>
+        <li>Have your furnace, water heater and other gas appliances serviced every year.</li>
+        <li>Never run a car or truck in an attached garage, even with the door open.</li>
+      </ul>
+    </details>
+
+    <details class="guide" id="g-firstaid">
+      <summary>First Aid Basics</summary>
+      <div class="warn">This is a reminder, not training. Take a Red Cross first aid and CPR class, and a free Stop the Bleed class, so you're ready to use it.</div>
+      <h4>Check, Call, Care</h4>
+      <ul>
+        <li><b>Check</b> that the scene is safe. If the person seems unresponsive, shout, tap and shout again, and look for breathing and heavy bleeding in no more than 10 seconds.</li>
+        <li><b>Call</b> 911 if they don't respond, aren't breathing or only gasp, or have a life-threatening problem. Send someone for a first aid kit and AED.</li>
+        <li><b>Care</b> for the problem until help arrives.</li>
+      </ul>
+      <h4>CPR (adult)</h4>
+      <ul>
+        <li>Lay them on their back on a firm surface. Hands centered on the chest, elbows locked.</li>
+        <li>Push hard and fast: at least 2 inches deep, 100 to 120 times a minute, letting the chest come all the way back up.</li>
+        <li>30 compressions, then 2 breaths of about 1 second each. Keep going. Use an AED as soon as one arrives.</li>
+      </ul>
+      <h4>Choking (adult)</h4>
+      <ul>
+        <li>If they can cough hard or speak, let them keep coughing.</li>
+        <li>If they can't speak, cough or breathe, call 911. Give 5 firm back blows between the shoulder blades, then 5 abdominal thrusts (fist just above the belly button, pull in and up). Repeat until the object comes out.</li>
+        <li>For someone pregnant or too large to reach around, use chest thrusts instead. If they go unresponsive, lower them to the floor and start CPR.</li>
+      </ul>
+      <h4>Heavy bleeding</h4>
+      <ul>
+        <li>Call 911. Put a dressing on the wound and press straight down, hard, with both hands.</li>
+        <li>If blood soaks through, put another pad on top. Don't lift the first one off.</li>
+      </ul>
+      <h4>Burns</h4>
+      <ul>
+        <li>Run cool, not cold, water over a minor burn for about 10 minutes. Take off rings or tight items before it swells. Cover loosely with a clean bandage.</li>
+        <li>No butter, oil or toothpaste. Don't pop blisters.</li>
+        <li>Call 911 or go to the ER for burns larger than about 3 inches; burns on the face, hands, feet, groin or a major joint; skin that looks charred, leathery, white or black; electrical or chemical burns; or burns with smoke inhalation.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="gear" hidden>
+  <div class="wrap">
+    <h2>Gear We Recommend</h2>
+    <p class="lead">Things worth buying for the lists above.</p>
+    <div class="grid" id="gearList"></div>
+    <p class="note" id="gearDisclosure">Kingdom Ready earns a small commission when you buy through these links, at no extra cost to you. It helps keep the app free.</p>
+  </div>
+</section>
+
 <section id="spiritual">
   <div class="wrap">
     <h2>Prepared, Not Afraid</h2>
@@ -221,8 +446,8 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
 
 <section id="get-app">
   <div class="wrap" style="text-align:center">
-    <h2>Get the app when it launches</h2>
-    <p class="lead">Kingdom Ready will be free on Google Play. Follow Kingdom Life Ministry for the launch announcement.</p>
+    <h2 id="getAppTitle">Get the app when it launches</h2>
+    <p class="lead" id="getAppText">Kingdom Ready will be free on Google Play, with phone reminders before your supplies expire. Follow Kingdom Life Ministry for the launch announcement.</p>
     <div class="btns"><a class="btn primary" href="https://www.facebook.com/Kingdomlifeministry777">Follow on Facebook</a><a class="btn ghost" href="mailto:michaelbenyah@kingdom-life-ministry.com">Email us</a></div>
   </div>
 </section>
@@ -231,7 +456,8 @@ ul.check .tip{display:block;font-size:14px;color:var(--muted)}
   <div class="wrap">
     <p>Kingdom Ready: Survival Prep is a Kingdom Life Ministry app.</p>
     <p>This page is general preparedness information, not professional advice. Always follow instructions from your local authorities.</p>
-    <p>Sources: <a href="https://www.ready.gov/kit">Ready.gov</a> <a href="https://www.cdc.gov/carbon-monoxide/about/index.html">CDC carbon monoxide</a> <a href="https://www.ready.gov/power-outages">Ready.gov power outages</a> <a href="https://www.cdc.gov/water-emergency/about/index.html">CDC</a> <a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">EPA</a></p>
+    <p><a href="privacy.html">Privacy policy</a></p>
+    <p>Sources: <a href="https://www.ready.gov/kit">Ready.gov</a> <a href="https://www.weather.gov/safety/tornado">National Weather Service</a> <a href="https://www.weather.gov/safety/flood-turn-around-dont-drown">NWS flood safety</a> <a href="https://www.ready.gov/floods">Ready.gov floods</a> <a href="https://www.cdc.gov/winter-weather/">CDC winter weather</a> <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> <a href="https://www.redcross.org/take-a-class/first-aid">Red Cross first aid</a> <a href="https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649">Mayo Clinic burns</a> <a href="https://www.cdc.gov/carbon-monoxide/about/index.html">CDC carbon monoxide</a> <a href="https://www.ready.gov/power-outages">Ready.gov power outages</a> <a href="https://www.cdc.gov/water-emergency/about/index.html">CDC</a> <a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">EPA</a></p>
   </div>
 </footer>
 
@@ -507,5 +733,6 @@ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
 document.getElementById("spReset").addEventListener("click", () => { spSaved = {}; spSave(); spRender(); });
 spLoad(); spRender();
 </script>
+<script src="features.js"></script>
 </body>
 </html>
