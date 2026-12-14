@@ -21,6 +21,8 @@
   --gold:#d9b45a; --gold-soft:#f0dca5; --indigo:#4b4fb8; --line:#2f3266; --ok:#7fc8a0;
 }
 *{box-sizing:border-box}
+/* Anything marked hidden stays hidden, whatever display rule it also has */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.6}
 a{color:var(--gold-soft)}
