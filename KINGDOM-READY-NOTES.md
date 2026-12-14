@@ -161,7 +161,7 @@ link, and the disclosure shows with it.
 
 1. Sign up at affiliate-program.amazon.com with ready.kingdom-life-ministry.com as your site.
 2. Amazon reviews the account after you make **3 qualifying sales within 180 days**. Your own purchases don't count.
-3. Put your tracking ID in `amazonTag: ''`, like `amazonTag: 'kingdomready-20'`, and push.
+3. Your tracking ID **kingdomready-20** is already in `amazonTag`. To change it, edit that line in `features.js` and push.
 
 Amazon links show only on the website, never inside the Play app. Amazon's
 mobile app rules don't allow Amazon pages inside an app like this one, and

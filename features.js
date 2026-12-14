@@ -206,7 +206,7 @@ function renderFam(){
    An item with nothing to link to stays hidden, and the whole section stays
    hidden until at least one item has a link. */
 const SHOP = {
-  amazonTag: '',
+  amazonTag: 'kingdomready-20',
   items: [
     {name: 'NOAA Weather Radio (hand-crank or battery)', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', amazon: 'NOAA weather radio hand crank', link: ''},
     {name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', amazon: 'gravity water filter system', link: ''},
@@ -235,6 +235,10 @@ function renderGear(){
     host.append(a); shown++;
   });
   sec.hidden = !shown;
+  // Amazon requires this exact sentence wherever its links appear.
+  const disc = $('gearDisclosure');
+  if (disc && SHOP.amazonTag && !native())
+    disc.textContent = 'As an Amazon Associate I earn from qualifying purchases. Kingdom Ready also earns a small commission from some other links here, at no extra cost to you. It helps keep the app free.';
 }
 
 /* ── start ────────────────────────────────────────────────────────────── */
