@@ -242,6 +242,40 @@ function renderGear(){
 }
 
 /* ── start ────────────────────────────────────────────────────────────── */
+/* ── one page at a time ───────────────────────────────────────────────
+   The home screen is a grid of tiles. Each tile opens its section as its
+   own page (#checklist, #family...). The phone's back button returns home,
+   because each page is a step in the browser history. */
+function route(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const sec = id && document.getElementById(id);
+  const page = sec && sec.classList.contains('page') && !sec.hidden ? sec : null;
+  document.querySelectorAll('section.page.active').forEach(s => s.classList.remove('active'));
+  document.body.classList.toggle('paged', !!page);
+  const bar = $('pagebar');
+  if (bar) bar.hidden = !page;
+  if (page){
+    page.classList.add('active');
+    const h = page.querySelector('h2');
+    $('pageTitle').textContent = h ? h.textContent : '';
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('#pageBack');
+  if (!a) return;
+  if (history.state && history.state.krFromHome){ e.preventDefault(); history.back(); }
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('a.tile');
+  if (!t) return;
+  e.preventDefault();
+  history.pushState({krFromHome: true}, '', t.getAttribute('href'));
+  route();
+});
+window.addEventListener('popstate', route);
+
 function start(){
   // Inside the app there's nothing to install and no app to wait for.
   if (native()){
@@ -252,6 +286,8 @@ function start(){
   renderFam();
   renderGear();
   scheduleExp();
+  const tg = $('tileGear'); if (tg) tg.hidden = $('gear').hidden;
+  route();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ renderExp(); scheduleExp(); } });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

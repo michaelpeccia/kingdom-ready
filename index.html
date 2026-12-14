@@ -152,38 +152,54 @@ details.catbox[open] summary::after{content:"\2212"}
   details.catbox summary{color:#000;border-bottom:2px solid #000;padding:10px 0 4px!important}
   details.catbox summary::after,details.catbox .catcount{display:none}
 }
+
+header.hero{padding:40px 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:2px;min-height:132px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--gold);background:var(--panel2);outline:none}
+.tile .ti{font-size:30px;line-height:1.2;margin-bottom:6px}
+.tile b{color:var(--gold-soft);font-size:17px;line-height:1.25}
+.tile i{font-style:normal;color:var(--muted);font-size:14px;line-height:1.3}
+#home{border-bottom:none}
+/* One page at a time: the home grid, or one section with a bar back home */
+body:not(.paged) section.page{display:none}
+body.paged>header.hero,body.paged #home,body.paged #get-app,body.paged>footer{display:none}
+body.paged section.page:not(.active){display:none}
+body.paged section.page.active{border-bottom:none;padding-top:20px}
+#pagebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+#pagebar a{color:var(--gold);font-weight:700;text-decoration:none;font-size:17px;white-space:nowrap}
+#pageTitle{color:var(--muted);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pagebar[hidden]{display:none}
+@media print{#pagebar{display:none!important}}
 </style>
 </head>
 <body>
 
+<div id="pagebar" hidden><a href="#home" id="pageBack">&larr; Home</a><span id="pageTitle"></span></div>
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">A Kingdom Life Ministry App</div>
     <h1>Kingdom Ready: Survival Prep</h1>
     <p class="sub">Free emergency prep checklists (72-hour, 30-day and 90-day), expiration reminders, a family plan and offline guides, so your household is ready when the storm comes.</p>
-    <div class="btns">
-      <a class="btn primary" href="#checklist">Start the 72-Hour Checklist</a>
-      <a class="btn ghost" href="#stockpile">30 &amp; 90-Day Lists</a>
-      <a class="btn ghost" href="#water">Water Calculator</a>
-    </div>
     <div class="badge">Works offline: add this page to your home screen</div>
     <div class="badge" id="netStatus" style="display:none;border-color:var(--gold);color:var(--gold-soft)">You are offline. Everything here still works.</div>
   </div>
 </header>
 
-<section>
+<section id="home">
   <div class="wrap">
-    <h2>What's in the app</h2>
-    <p class="lead">Everything works offline, because emergencies don't wait for a signal. Open this page once with a connection, then add it to your home screen (Chrome menu &rarr; Add to Home screen, or Share &rarr; Add to Home Screen on iPhone).</p>
-    <div class="grid">
-      <a class="card" href="#checklist"><h3>Supply checklists</h3><p>72-hour kit, 2-week shelter-in-place, bug-out bag, car kit, plus pets, babies and seniors.</p><span class="go">Start the checklist &rarr;</span></a>
-      <a class="card" href="#stockpile"><h3>30 &amp; 90-day lists</h3><p>Stock your home for a month or a season: food, water, toilet paper, batteries, generators and solar power.</p><span class="go">Build your stockpile &rarr;</span></a>
-      <a class="card" href="#water"><h3>How much do I need?</h3><p>Enter your household and days, and get water and food amounts in seconds.</p><span class="go">Try the calculator &rarr;</span></a>
-      <a class="card" href="#reminders"><h3>Expiration reminders</h3><p>Know before your water, food, batteries and meds go bad. The app reminds you on your phone.</p><span class="go">Add your supplies &rarr;</span></a>
-      <a class="card" href="#family"><h3>Family plan</h3><p>Meeting spots, contacts and who grabs what, stored only on your phone.</p><span class="go">Make your plan &rarr;</span></a>
-      <a class="card" href="#guides"><h3>Offline guides</h3><p>Power outages, tornadoes, winter storms, floods, carbon monoxide and first aid, plus the water guide.</p><span class="go">Read the guides &rarr;</span></a>
-      <a class="card" href="#spiritual"><h3>Spiritual readiness</h3><p>Joseph's storehouses, the wisdom of the ant, and a prayer for your household.</p><span class="go">Read more &rarr;</span></a>
-    </div>
+    <nav class="tiles" aria-label="Kingdom Ready">
+      <a class="tile" href="#checklist"><span class="ti" aria-hidden="true">🎒</span><b>72-Hour Kit</b><i>Grab-and-go checklist</i></a>
+      <a class="tile" href="#stockpile"><span class="ti" aria-hidden="true">🥫</span><b>30 &amp; 90-Day Lists</b><i>Stock your home</i></a>
+      <a class="tile" href="#reminders"><span class="ti" aria-hidden="true">⏰</span><b>Expiration Reminders</b><i>Before it goes bad</i></a>
+      <a class="tile" href="#family"><span class="ti" aria-hidden="true">👨‍👩‍👧</span><b>Family Plan</b><i>Where to meet, who to call</i></a>
+      <a class="tile" href="#guides"><span class="ti" aria-hidden="true">📖</span><b>Storm &amp; First Aid Guides</b><i>Tornado, flood, power, more</i></a>
+      <a class="tile" href="#water"><span class="ti" aria-hidden="true">💧</span><b>Water Calculator</b><i>How much to store</i></a>
+      <a class="tile" href="#water-safety"><span class="ti" aria-hidden="true">🫗</span><b>Safe Water Guide</b><i>Boil, bleach, filter</i></a>
+      <a class="tile" href="#spiritual"><span class="ti" aria-hidden="true">🕊️</span><b>Prepared, Not Afraid</b><i>Joseph's storehouses</i></a>
+      <a class="tile" href="#gear" id="tileGear" hidden><span class="ti" aria-hidden="true">🛒</span><b>Gear We Recommend</b><i>Worth buying</i></a>
+    </nav>
+    <p class="note" style="text-align:center;margin-top:18px">Everything works offline. On a phone browser, add this page to your home screen (Chrome menu &rarr; Add to Home screen, or Share &rarr; Add to Home Screen on iPhone).</p>
   </div>
 </section>
 
@@ -191,7 +207,7 @@ details.catbox[open] summary::after{content:"\2212"}
 <div class="wrap"><p class="warn" style="background:#1f2a3a;border-color:#3a5a7a">Kingdom Ready earns a small commission when you buy through links on this page, at no extra cost to you. It helps keep the app free.</p></div>
 -->
 
-<section id="checklist">
+<section id="checklist" class="page">
   <div class="wrap">
     <div class="print-title">Kingdom Ready: Survival Prep &middot; ready.kingdom-life-ministry.com</div>
     <h2>72-Hour Emergency Kit Checklist</h2>
@@ -202,7 +218,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="stockpile">
+<section id="stockpile" class="page">
   <div class="wrap">
     <div class="print-title" id="spPrintTitle">Kingdom Ready: Survival Prep &middot; ready.kingdom-life-ministry.com</div>
     <h2>30-Day and 90-Day Prep Lists</h2>
@@ -223,7 +239,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="water">
+<section id="water" class="page">
   <div class="wrap">
     <h2>Water Calculators</h2>
     <p class="lead">The standard is 1 gallon of water per person per day, for drinking and sanitation.</p>
@@ -247,7 +263,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="water-safety">
+<section id="water-safety" class="page">
   <div class="wrap">
     <h2>Making Water Safe: Quick Guide</h2>
     <p class="lead">From the CDC and EPA. If you don't have safe bottled water, boiling is the best way to kill germs.</p>
@@ -260,7 +276,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="reminders">
+<section id="reminders" class="page">
   <div class="wrap">
     <h2>Expiration Reminders</h2>
     <p class="lead">Put in what's stored and when it goes bad. The list keeps the soonest at the top. In the Kingdom Ready app, your phone also reminds you 30 days ahead, 7 days ahead and on the day. Saved only on this device.</p>
@@ -278,7 +294,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="family">
+<section id="family" class="page">
   <div class="wrap">
     <div class="print-title">Our Family Emergency Plan &middot; Kingdom Ready: Survival Prep &middot; ready.kingdom-life-ministry.com</div>
     <h2>Family Emergency Plan</h2>
@@ -288,7 +304,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="guides">
+<section id="guides" class="page">
   <div class="wrap">
     <h2>Offline Guides</h2>
     <p class="lead">What to do before, during and after, drawn from the National Weather Service, CDC, Ready.gov, the Red Cross and Mayo Clinic. Tap a guide to open it. Always follow your local officials.</p>
@@ -442,7 +458,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="gear" hidden>
+<section id="gear" class="page" hidden>
   <div class="wrap">
     <h2>Gear We Recommend</h2>
     <p class="lead">Things worth buying for the lists above.</p>
@@ -451,7 +467,7 @@ details.catbox[open] summary::after{content:"\2212"}
   </div>
 </section>
 
-<section id="spiritual">
+<section id="spiritual" class="page">
   <div class="wrap">
     <h2>Prepared, Not Afraid</h2>
     <p class="lead">Joseph stored grain in the years of plenty, and when famine came, all the countries came to Egypt to buy (Genesis 41). Preparing is wisdom, and our trust stays in YHWH.</p>
