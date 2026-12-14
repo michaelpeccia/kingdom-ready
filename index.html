@@ -136,6 +136,22 @@ li.exp.soon .pill{color:var(--gold-soft)}
   .famrow input,.field textarea{border:none;border-bottom:1px solid #999;background:none;color:#000;padding:2px}
   .famrow .small-btn,.famrows>.small-btn{display:none!important}
 }
+
+details.catbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+details.catbox[open]{border-color:var(--gold);padding:0 10px 10px}
+details.catbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 14px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+details.catbox[open] summary{padding:14px 4px}
+details.catbox summary::-webkit-details-marker{display:none}
+details.catbox summary>span:first-child{flex:1}
+details.catbox .catcount{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);background:var(--panel2);border-radius:999px;padding:2px 10px;white-space:nowrap}
+details.catbox .catcount.full{color:#1a1530;background:var(--ok)}
+details.catbox summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold);width:16px;text-align:center}
+details.catbox[open] summary::after{content:"\2212"}
+@media print{
+  details.catbox{border:none;background:none;margin:0;padding:0!important}
+  details.catbox summary{color:#000;border-bottom:2px solid #000;padding:10px 0 4px!important}
+  details.catbox summary::after,details.catbox .catcount{display:none}
+}
 </style>
 </head>
 <body>
@@ -475,9 +491,38 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { saved = {}; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
 const list = document.getElementById("list");
+// Each category folds open and shut, showing "3 of 5" so people can see progress
+// without facing the whole list at once. Which ones are open is remembered.
+const openCats = new Set(JSON.parse(localStorage.getItem("krOpen") || "[]"));
+function catBox(cat, host){
+  const d = document.createElement("details"); d.className = "catbox"; d.dataset.cat = cat;
+  d.open = openCats.has(host.id + "|" + cat);
+  const s = document.createElement("summary");
+  const name = document.createElement("span"); name.textContent = cat;
+  const n = document.createElement("span"); n.className = "catcount";
+  s.append(name, n); d.appendChild(s);
+  d.addEventListener("toggle", () => {
+    const k = host.id + "|" + cat;
+    if (d.open) openCats.add(k); else openCats.delete(k);
+    try { localStorage.setItem("krOpen", JSON.stringify([...openCats])); } catch(e) {}
+  });
+  host.appendChild(d);
+  return d;
+}
+function catCounts(host){
+  host.querySelectorAll("details.catbox").forEach(d => {
+    const all = d.querySelectorAll("input").length, done = d.querySelectorAll("input:checked").length;
+    const c = d.querySelector(".catcount");
+    c.textContent = done + " of " + all; c.classList.toggle("full", all > 0 && done === all);
+  });
+}
+// Printing shows every category, then puts them back the way they were.
+let printOpened = [];
+window.addEventListener("beforeprint", () => { printOpened = [...document.querySelectorAll("details.catbox:not([open])")]; printOpened.forEach(d => d.open = true); });
+window.addEventListener("afterprint", () => { printOpened.forEach(d => d.open = false); printOpened = []; });
 let total = 0;
 for (const [cat, items] of Object.entries(kit)) {
-  const h = document.createElement("div"); h.className = "cat"; h.textContent = cat; list.appendChild(h);
+  const box = catBox(cat, list);
   const ul = document.createElement("ul"); ul.className = "check";
   items.forEach((it, i) => {
     const id = cat + "|" + i; total++;
@@ -489,9 +534,10 @@ for (const [cat, items] of Object.entries(kit)) {
     cb.addEventListener("change", () => { saved[id] = cb.checked; save(); update(); });
     ul.appendChild(li);
   });
-  list.appendChild(ul);
+  box.appendChild(ul);
 }
 function update(){
+  catCounts(list);
   const done = list.querySelectorAll("input:checked").length;
   document.getElementById("count").textContent = done + " of " + total;
   document.getElementById("bar").style.width = (done / total * 100) + "%";
@@ -697,7 +743,7 @@ function spRender(){
   const x = Math.max(0, +document.getElementById("spPets").value || 0);
   spList.innerHTML = "";
   for (const [cat, items] of Object.entries(sp)) {
-    const h = document.createElement("div"); h.className = "cat"; h.textContent = cat; spList.appendChild(h);
+    const box = catBox(cat, spList);
     const ul = document.createElement("ul"); ul.className = "check";
     items.forEach((it, i) => {
       if (it.only90 && spDays < 90) return;
@@ -715,11 +761,12 @@ function spRender(){
       cb.addEventListener("change", () => { spSaved[id] = cb.checked; spSave(); spUpdate(); });
       ul.appendChild(li);
     });
-    spList.appendChild(ul);
+    box.appendChild(ul);
   }
   spUpdate();
 }
 function spUpdate(){
+  catCounts(spList);
   const all = spList.querySelectorAll("input").length;
   const done = spList.querySelectorAll("input:checked").length;
   document.getElementById("spCount").textContent = done + " of " + all;

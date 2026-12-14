@@ -1,5 +1,5 @@
 // Kingdom Ready offline support. Bump VERSION whenever you upload a new index.html.
-const VERSION = "kr-v3";
+const VERSION = "kr-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./features.js", "./privacy.html"];
 
 self.addEventListener("install", e => {
