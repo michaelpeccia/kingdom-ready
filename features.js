@@ -254,6 +254,18 @@ function route(){
   document.body.classList.toggle('paged', !!page);
   const bar = $('pagebar');
   if (bar) bar.hidden = !page;
+  // Ad blockers (like Brave Shields) hide shopping links, which would leave the
+  // Gear page blank. When that happens, say why instead of showing nothing.
+  const note = $('krHiddenNote');
+  if (note) note.hidden = true;
+  if (page && page.id === 'gear' && note){
+    setTimeout(() => {
+      const links = [...page.querySelectorAll('#gearList a')];
+      const seen = links.some(x => x.offsetParent !== null && x.getBoundingClientRect().height > 0);
+      const blocked = page.offsetParent === null || page.getBoundingClientRect().height === 0 || (links.length && !seen);
+      note.hidden = !blocked;
+    }, 400);
+  }
   if (page){
     page.classList.add('active');
     const h = page.querySelector('h2');
