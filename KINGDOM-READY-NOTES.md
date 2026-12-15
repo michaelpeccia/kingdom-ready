@@ -14,6 +14,12 @@ affiliate links is here.
   flood, carbon monoxide, first aid basics. Sourced from the National Weather
   Service, CDC, Ready.gov, FoodSafety.gov, the Red Cross and Mayo Clinic (linked
   in the footer).
+- **Medical Survival**: bleeding, shock, wounds, breaks, heat, cold, bites and more,
+  for when help is delayed. Based on the 2024 Heart Association and Red Cross
+  first aid guidelines.
+- **Natural Medicine Guide**: home remedies by symptom, each marked Good support,
+  Some support, Traditional or Skip it, with safety warnings.
+- **Off-Grid Basics**: getting found, shelter, fire, water, waste, food, power, radio.
 - **Gear We Recommend**: hidden until you add affiliate links (section 6).
 - **Privacy policy** at ready.kingdom-life-ministry.com/privacy.html, which Google
   Play requires.
@@ -120,6 +126,15 @@ Meeting places, an out-of-area contact, each person's medical needs, who grabs w
 OFFLINE GUIDES
 Power outages, tornadoes, winter storms and extreme cold, floods, carbon monoxide, first aid basics, and how to make water safe to drink. Drawn from the National Weather Service, CDC, Ready.gov, the Red Cross and Mayo Clinic.
 
+MEDICAL SURVIVAL
+Step-by-step first aid for when help is delayed: severe bleeding, shock, wounds, broken bones, heat stroke, hypothermia, snakebite and more.
+
+NATURAL MEDICINE GUIDE
+Home remedies sorted by symptom, with an honest rating of how well each is supported and who should avoid it.
+
+OFF-GRID BASICS
+Shelter, fire, finding water, sanitation, safe canning, backup power and radios.
+
 WATER CALCULATORS
 How much water to store for your family, and how much bleach makes it safe.
 
@@ -129,7 +144,7 @@ Joseph stored grain in the years of plenty (Genesis 41). Preparing is wisdom, an
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Everything you enter stays on your phone.
 
-Kingdom Ready gives general preparedness information, not professional advice. Always follow your local officials.
+Kingdom Ready gives general preparedness information, not professional or medical advice. It is not a medical device and does not diagnose, treat, cure or prevent any condition. In an emergency, call 911. Always follow your local officials.
 ```
 
 **App content answers (Play Console → Policy → App content):**
@@ -141,8 +156,10 @@ Kingdom Ready gives general preparedness information, not professional advice. A
 - Target audience: **18 and over** is simplest; 13+ also fits
 - Content rating questionnaire: Reference/news/educational, no violence, no
   user content
-- Health apps declaration: Google asks every app. Kingdom Ready has first aid
-  *information* only; it doesn't measure, diagnose or treat anything.
+- Health apps declaration: Google asks every app. Kingdom Ready now has first aid
+  AND natural remedy information, so declare it. Pick the choice closest to
+  medical reference and education. It doesn't measure, diagnose or treat
+  anything. Keep the "not a medical device" line in the description.
 - Government apps: No. News app: No.
 
 **Graphics you need:** app icon 512×512 (use `icon-512.png`), a feature graphic
