@@ -95,7 +95,7 @@ Create the app in Play Console once your account is ready (personal now with 12
 testers for 14 days, or the LLC account once your D-U-N-S number comes).
 
 - **App name:** Kingdom Ready: Survival Prep
-- **Package:** com.kingdomlifeministry.kingdomready (it's set by the build, so you can't change it later)
+- **Package:** com.kingdomlifeworks.kingdomready (it's set by the build, so you can't change it later)
 - **Free**, no ads, no in-app purchases
 - **Category:** Lifestyle (Tools also fits)
 - **Privacy policy:** https://ready.kingdomlifeworks.com/privacy.html
