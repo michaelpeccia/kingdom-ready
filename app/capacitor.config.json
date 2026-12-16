@@ -1,9 +1,9 @@
 {
-  "appId": "com.kingdomlifeministry.kingdomready",
+  "appId": "com.kingdomlifeworks.kingdomready",
   "appName": "Kingdom Ready",
   "webDir": "www",
   "server": {
-    "url": "https://ready.kingdom-life-ministry.com",
+    "url": "https://ready.kingdomlifeworks.com",
     "androidScheme": "https",
     "errorPath": "offline.html"
   },

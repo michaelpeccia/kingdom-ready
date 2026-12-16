@@ -1,6 +1,6 @@
 # Builds the Kingdom Ready Android app.
 #
-# The app is a shell that opens ready.kingdom-life-ministry.com, so changes to
+# The app is a shell that opens ready.kingdomlifeworks.com, so changes to
 # the website reach the app with no new build. Run this only when the shell
 # changes (name, icon, permissions, plugins), or tap "Run workflow" on GitHub.
 #

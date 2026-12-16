@@ -21,7 +21,7 @@ affiliate links is here.
   Some support, Traditional or Skip it, with safety warnings.
 - **Off-Grid Basics**: getting found, shelter, fire, water, waste, food, power, radio.
 - **Gear We Recommend**: hidden until you add affiliate links (section 6).
-- **Privacy policy** at ready.kingdom-life-ministry.com/privacy.html, which Google
+- **Privacy policy** at ready.kingdomlifeworks.com/privacy.html, which Google
   Play requires.
 
 The Android app opens the live website, the same way the study app does. A push
@@ -95,12 +95,12 @@ Create the app in Play Console once your account is ready (personal now with 12
 testers for 14 days, or the LLC account once your D-U-N-S number comes).
 
 - **App name:** Kingdom Ready: Survival Prep
-- **Package:** com.kingdomlifeministry.kingdomready (it's set by the build, so you can't change it later)
+- **Package:** com.kingdomlifeworks.kingdomready (it's set by the build, so you can't change it later)
 - **Free**, no ads, no in-app purchases
 - **Category:** Lifestyle (Tools also fits)
-- **Privacy policy:** https://ready.kingdom-life-ministry.com/privacy.html
-- **Contact email:** michaelbenyah@kingdom-life-ministry.com
-- **Website:** https://ready.kingdom-life-ministry.com
+- **Privacy policy:** https://ready.kingdomlifeworks.com/privacy.html
+- **Contact email:** michael@kingdomlifeworks.com
+- **Website:** https://ready.kingdomlifeworks.com
 
 **Short description (80 characters max):**
 
@@ -111,7 +111,7 @@ Free prep checklists, expiration reminders, family plan and offline storm guides
 **Full description:**
 
 ```
-Be ready before the storm comes. Kingdom Ready is a free emergency prep app from Kingdom Life Ministry, and everything in it works offline.
+Be ready before the storm comes. Kingdom Ready is a free emergency prep app from Kingdom Life Works, and everything in it works offline.
 
 SUPPLY CHECKLISTS
 • 72-hour emergency kit, based on the Ready.gov supply list
@@ -176,7 +176,7 @@ link, and the disclosure shows with it.
 
 ### Amazon Associates: website only
 
-1. Sign up at affiliate-program.amazon.com with ready.kingdom-life-ministry.com as your site.
+1. Sign up at affiliate-program.amazon.com with ready.kingdomlifeworks.com as your site.
 2. Amazon reviews the account after you make **3 qualifying sales within 180 days**. Your own purchases don't count.
 3. Your tracking ID **kingdomready-20** is already in `amazonTag`. To change it, edit that line in `features.js` and push.
 
