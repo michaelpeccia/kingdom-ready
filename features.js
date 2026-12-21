@@ -205,6 +205,9 @@ function renderFam(){
      affiliate link into that item's "link". Those show everywhere.
    - webOnly: true keeps a brand link on the website and out of the Play app.
      Remove it once that brand confirms links are allowed inside an app.
+   - code and deal: a coupon code and what it saves. Only use codes from your
+     Awin offers list; other codes can cost you the commission. To take one
+     down, delete both from the item.
    - cat: which category the item goes in (the ids in SHOP.cats).
    - img: its picture, in img/gear/. To use a real photo, add the photo to that
      folder and change the file name here.
@@ -220,9 +223,9 @@ const SHOP = {
     {id: 'aid', name: 'First Aid and Safety', sub: 'Trauma kit and CO alarm', img: 'cat-aid.svg'}
   ],
   items: [
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', webOnly: true},
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', code: 'AFFSALE', deal: '$8 off orders under $1,000', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', code: 'ELITE5OFF', deal: '5% off', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', code: 'AFFSALE', deal: '$8 off orders under $1,000', webOnly: true},
     {cat: 'power', name: 'More solar generators', why: 'Compare other portable power stations. They run indoors with no fumes.', img: 'power-any.svg', amazon: 'portable power station solar generator', link: ''},
     {cat: 'water', name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', img: 'water-filter.svg', amazon: 'gravity water filter system', link: ''},
     {cat: 'water', name: 'Personal water filter straw', why: 'For every go-bag.', img: 'water-straw.svg', amazon: 'personal water filter straw', link: ''},
@@ -282,10 +285,18 @@ function renderGear(){
       a.href = gearUrl(it); a.target = '_blank'; a.rel = 'sponsored noopener';
       a.append(gearPic(it.img), el('h3', null, it.name));
       if (it.spec) a.append(el('span', 'gspec', it.spec));
-      a.append(el('p', null, it.why), el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
+      a.append(el('p', null, it.why));
+      if (it.code){
+        const d = el('span', 'gcode');
+        d.append('Code ', el('b', null, it.code), el('i', null, it.deal));
+        a.append(d);
+      }
+      a.append(el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
       grid.append(a);
     });
-    wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)), grid,
+    wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)), grid);
+    if (items.some(it => it.code)) wrap.append(el('p', 'note', 'Type the code in at checkout. One code per order. Stores can change or end a code at any time.'));
+    wrap.append(
       el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
     page.append(wrap);
     after.after(page); after = page;
