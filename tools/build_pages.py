@@ -99,6 +99,7 @@ S = {  # sources, by short name
  'cdcw': ('CDC: Water Emergencies', 'https://www.cdc.gov/water-emergency/about/index.html'), 'epa': ('EPA: Emergency Disinfection of Drinking Water', 'https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water'),
  'food': ('FoodSafety.gov: Power Outages', 'https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage'), 'pow': ('Ready.gov: Power Outages', 'https://www.ready.gov/power-outages'), 'co': ('CDC: Carbon Monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'),
  'nws': ('National Weather Service: Tornado Safety', 'https://www.weather.gov/safety/tornado'), 'cold': ('CDC: Winter Weather', 'https://www.cdc.gov/winter-weather/'), 'fl': ('Ready.gov: Floods', 'https://www.ready.gov/floods'), 'nwf': ('National Weather Service: Turn Around Don\u2019t Drown', 'https://www.weather.gov/safety/flood-turn-around-dont-drown'),
+ 'deva': ('National Park Service: Death Valley Safety', 'https://www.nps.gov/deva/planyourvisit/safety.htm'), 'moja': ('National Park Service: Mojave Safety', 'https://www.nps.gov/moja/planyourvisit/safety.htm'), 'tuma': ('National Park Service: Survive the Sun', 'https://www.nps.gov/tuma/planyourvisit/survive-the-sun.htm'), 'cdch': ('CDC: Heat Health', 'https://www.cdc.gov/heat-health/index.html'),
  'rc': ('Red Cross first aid classes', 'https://www.redcross.org/take-a-class/first-aid'), 'stb': ('Stop the Bleed', 'https://www.stopthebleed.org/'), 'pc': ('Poison Control', 'https://www.poison.org/'),
 }
 OFFICIAL = [
@@ -107,6 +108,27 @@ OFFICIAL = [
  ('Where There Is No Doctor', 'https://hesperian.org/', 'The village health care handbook, free to read from Hesperian Health Guides.'),
  ('Family Emergency Communication Plan', 'https://www.ready.gov/sites/default/files/2021-02/family-emergency-communication-plan.pdf', 'FEMA\u2019s own version of a family plan (PDF).'),
 ]
+
+DESERT_KIT = {
+ 'Water first': ['At least 1 gallon per person per day, 2 if you\u2019ll be hiking', 'A 5-gallon container of backup water in the vehicle', 'Electrolyte packets and salty snacks'],
+ 'Shade and clothing': ['Tarp or reflective sunshade, with cord', 'Wide-brimmed hat and sunglasses', 'Loose, light-colored long sleeves and pants', 'Sturdy shoes', 'Sunscreen', 'Warm layer and blanket for the night'],
+ 'Getting found': ['Satellite messenger or locator beacon', 'Signal mirror and whistle', 'Flashlight with spare batteries', 'Reflective triangles or flares', 'Charged phone and power bank'],
+ 'The vehicle': ['Full tank of gas', 'Good spare tire, jack and lug wrench', 'Jumper cables or jump starter', 'Shovel and traction boards or floor mats', 'Extra water for the radiator', 'Paper map'],
+ 'Health': ['First aid kit with tweezers', 'Prescription medicine, kept cool', 'Food that won\u2019t melt'],
+}
+def sec(i, h, b): return f'<section class="g" id="{i}"><h2>{h}</h2>{b}</section>'
+def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
+DESERT = '<div class="warn"><strong>Call or text 911 as soon as you know you\u2019re in trouble.</strong> Don\u2019t wait until the water is gone. Many desert areas have no cell service, so bring a satellite messenger.</div>' + ''.join([
+ sec('d-core', 'The two things I was taught first', '<p>I learned these as a kid in Nevada, in the U.S. Naval Sea Cadet Corps and in local survival training for youth. If you forget the rest of this page, remember these.</p><ol><li><b>When you\u2019re lost, stay put.</b> Searchers start where you were last known to be. Every mile you wander makes their search bigger and uses up your water. Find shade, make yourself easy to see, and signal in threes: three whistle blasts, three flashes, three fires.</li><li><b>Shelter, water, food. In that order.</b> In the desert, shelter means shade, and the heat can kill you in hours. Water comes next, because you have days at most. Food comes last, because most healthy adults can go weeks without it.</li></ol><p>The one time to move is when staying is the danger, like a wash that could flood.</p>'),
+ sec('d-stuck', 'If your car breaks down', ul('<b>Stay with the vehicle.</b> It gives you shelter, and it\u2019s much easier to find than a person on foot. Walking out in the heat is how people die.', 'Raise the hood, set out triangles or flares, and lay something bright on the roof.', 'Hang a tarp or blanket off the side for shade. A closed car gets hotter than the air outside, so don\u2019t sit in it with the windows up.', 'Sit on a seat cushion or mat instead of the bare ground, which can be far hotter than the air.', 'At night, use flashlights or headlights in short bursts when you see a car or aircraft.')),
+ sec('d-water', 'Water: ration sweat, not water', '<p>Drink when you\u2019re thirsty. Saving water in your bottle while your body runs dry doesn\u2019t help you. What you can save is sweat.</p>' + ul('Rest in the shade through the heat of the day. Do any work in the early morning or after dark.', 'Keep your clothes on. Loose, light-colored long sleeves slow the loss of water and stop sunburn.', 'If you have little or no water, don\u2019t eat. Digestion uses water.', 'Skip alcohol.', 'If you\u2019ve been drinking a lot of water for hours, eat something salty or use electrolytes. Too much plain water can also make you sick.') + '<h3>Finding water</h3>' + ul('Look for a line of green trees or brush, damp sand at the outside bend of a dry wash, and rock pools in shaded canyons.', 'Dig only if the sand is already damp, and only when it\u2019s cool.', 'Springs on a map may be dry or contaminated. <a href="/emergency-water-storage/">Treat any water you find</a> if you can.') + '<h3>Two myths to skip</h3>' + ul('<b>Drinking from a cactus.</b> The juice of most kinds can make you vomit or give you diarrhea, and you lose more water than you gained.', '<b>Digging a solar still.</b> You can sweat out more digging the hole than it gives back.')),
+ sec('d-heat', 'Heat exhaustion and heat stroke', '<h3>Heat exhaustion</h3><p>Heavy sweating, cool clammy skin, weakness, cramps, headache, nausea. Stop, get into shade, loosen clothes, wet the skin, fan and sip water. Get help if it lasts over an hour or they vomit.</p><p class="see"><b>Heat stroke is an emergency:</b> confusion, slurred speech, passing out, or a temperature of 103\u00b0F or more. Call 911. Cool them right away with whatever water you have: soak the skin and clothes, and fan hard. Give nothing to drink if they\u2019re confused or sleepy.</p><p>See the steps with pictures in the <a href="/medical-survival-guide/#m-heat">medical survival guide</a>.</p>'),
+ sec('d-flood', 'Flash floods', ul('Rain miles away can send a wall of water down a dry wash under a clear sky.', 'Never camp or park in a wash. Stay out of canyons when rain is possible.', 'If water is coming, climb to higher ground right away and leave your gear.', 'Never drive through moving water. See <a href="/flood-safety-checklist/">flood safety</a>.')),
+ sec('d-night', 'Cold nights', '<p>Desert ground gives up its heat fast after sunset, and some deserts drop below freezing in the cool months. Pack a warm layer and a blanket even in a warm forecast.</p>'),
+ sec('d-animals', 'Snakes, scorpions and old mines', ul('Look before you put your hands or feet anywhere: under rocks, in brush, on ledges.', 'Shake out shoes, bedding and clothes before you use them. Use a flashlight at night.', 'Give a rattlesnake plenty of room and walk away. For a bite, call 911. Don\u2019t cut it, suck it, ice it or put on a tourniquet. See <a href="/medical-survival-guide/#m-bites">snakebite, ticks and stings</a>.', 'Stay out of mine tunnels and shafts. They can hold bad air and hidden drops.')),
+ sec('d-before', 'Before you go', ul('Tell someone your route and when you\u2019ll be back, and what to do if you\u2019re not.', 'Stay on paved roads in summer. GPS sometimes sends people down roads that aren\u2019t safe, so carry a paper map.', 'Drink water before you start, and turn around when half of it is gone.')),
+])
+DESERT_LIST = '<section class="g"><h2>Desert travel checklist</h2>' + checks(DESERT_KIT) + '</section>'
 
 # ── the family plan as a write-on form ─────────────────────────────────
 def fam_form():
@@ -215,19 +237,23 @@ def pages(kit, sp30, sp90, fam):
         'Illustrated off-grid survival basics: getting found, building shelter and fire, finding water, toilets, food without a fridge, power and radio. Free PDF.',
         'For when the grid is down or you\u2019re stuck outdoors. Practice these on a good day in the backyard.',
         off, ['cdcw', 'epa', 'co'], 'off-grid-survival-guide', '#offgrid', 'Off-Grid Basics')
+    add('desert-survival-guide', 'Desert Survival Guide: Heat, Water and Breakdowns', 'Desert Survival Guide',
+        'Desert survival basics: what to do if your car breaks down, how to make water last, heat stroke, flash floods, snakes and a packing list. Free printable PDF.',
+        'The desert is a place where small mistakes get big fast: a flat tire, one bottle of water, a short hike at noon. I grew up and trained in the Nevada desert, and these are the basics to know before you go.',
+        DESERT + DESERT_LIST, ['deva', 'moja', 'tuma', 'cdch'], 'desert-survival-guide', '', 'Desert Survival')
     return P
 
 GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list', '90-day-emergency-supply-list', 'bug-out-bag-checklist', 'car-emergency-kit-checklist', 'first-aid-kit-checklist']),
           ('Plans and charts', ['family-emergency-plan-template', 'emergency-water-storage']),
           ('Storm guides', ['power-outage-checklist', 'tornado-safety-checklist', 'winter-storm-checklist', 'flood-safety-checklist']),
-          ('Survival guides', ['medical-survival-guide', 'off-grid-survival-guide', 'natural-medicine-guide'])]
+          ('Survival guides', ['medical-survival-guide', 'off-grid-survival-guide', 'desert-survival-guide', 'natural-medicine-guide'])]
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Kingdom Life Works LLC', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'michael@kingdomlifeworks.com'}
 ME = {'@type': 'Person', '@id': SITE + '/about/#michael', 'name': 'Michael Ben Yah', 'url': SITE + '/about/', 'jobTitle': 'Founder of Kingdom Ready', 'description': 'U.S. Army veteran in the Tulsa, Oklahoma area', 'worksFor': {'@id': SITE + '/#org'}}
 TOP = ('survival-pdfs', 'about')
 ABOUT = '''<section class="g"><h2>Who I am</h2>
 <p>I\u2019m Michael Ben Yah. I served in the U.S. Army, and I live in the Tulsa, Oklahoma area, where tornado warnings and ice storms are part of the calendar.</p>
-<p>I grew up in the Nevada desert, and that\u2019s where I got most of my survival and preparedness training. The Army added basic survival training on top of it.</p>
+<p>I grew up in the Nevada desert, and that\u2019s where I got most of my survival and preparedness training. I was in the U.S. Naval Sea Cadet Corps, and I took local survival training for youth. The Army added basic survival training on top of it.</p>
 <p>I\u2019ll be straight with you: I\u2019ve trained for this, but I\u2019ve never had to survive for real. I hope I never do, and I hope you never do either. That\u2019s the point of training. You learn it on a good day so it\u2019s there on a bad one.</p>
 <p>I made Kingdom Ready so a regular family can get prepared without fear, without a big budget and without sorting through a hundred websites. You can start tonight with what\u2019s already in your pantry.</p></section>
 <section class="g"><h2>Why \u201cprepared, not afraid\u201d</h2>
