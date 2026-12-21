@@ -262,6 +262,35 @@ function gearDisclosure(items){
   return out.join(' ');
 }
 
+/* Copy text to the clipboard. The second way is for older browsers. */
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const t = el('textarea'); t.value = text; t.readOnly = true;
+  t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  t.remove();
+  return ok;
+}
+/* The coupon box on a product card: tap it to copy the code. */
+function codeButton(it){
+  const b = el('button', 'gcode'), say = el('span', 'gcopy', 'Tap to copy');
+  b.type = 'button';
+  say.setAttribute('aria-live', 'polite');
+  b.append('Code ', el('b', null, it.code), el('i', null, it.deal), say);
+  let timer;
+  b.onclick = async () => {
+    const ok = await copyText(it.code);
+    b.classList.toggle('done', ok);
+    say.textContent = ok ? 'Copied ✓' : 'Press and hold the code to copy';
+    clearTimeout(timer);
+    timer = setTimeout(() => { b.classList.remove('done'); say.textContent = 'Tap to copy'; }, 2500);
+    b.focus({preventScroll: true});
+  };
+  return b;
+}
+
 /* #gear is a grid of categories. Each one opens its own page (#gear-power...). */
 function renderGear(){
   const host = $('gearList'), sec = $('gear');
@@ -281,21 +310,20 @@ function renderGear(){
     page.id = 'gear-' + c.id;
     page.dataset.back = 'gear';
     items.forEach(it => {
-      const a = el('a', 'gprod');
+      // The link in the name stretches over the whole card (see .glink::after),
+      // so the copy button can sit on top of it and be tapped on its own.
+      const card = el('div', 'gprod'), h = el('h3'), a = el('a', 'glink', it.name);
       a.href = gearUrl(it); a.target = '_blank'; a.rel = 'sponsored noopener';
-      a.append(gearPic(it.img), el('h3', null, it.name));
-      if (it.spec) a.append(el('span', 'gspec', it.spec));
-      a.append(el('p', null, it.why));
-      if (it.code){
-        const d = el('span', 'gcode');
-        d.append('Code ', el('b', null, it.code), el('i', null, it.deal));
-        a.append(d);
-      }
-      a.append(el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
-      grid.append(a);
+      h.append(a);
+      card.append(gearPic(it.img), h);
+      if (it.spec) card.append(el('span', 'gspec', it.spec));
+      card.append(el('p', null, it.why));
+      if (it.code) card.append(codeButton(it));
+      card.append(el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
+      grid.append(card);
     });
     wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)), grid);
-    if (items.some(it => it.code)) wrap.append(el('p', 'note', 'Type the code in at checkout. One code per order. Stores can change or end a code at any time.'));
+    if (items.some(it => it.code)) wrap.append(el('p', 'note', 'Tap a code to copy it, then paste it in at checkout. One code per order. Stores can change or end a code at any time.'));
     wrap.append(
       el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
     page.append(wrap);
@@ -325,7 +353,7 @@ function route(){
   if (note) note.hidden = true;
   if (page && page.classList.contains('gearpage') && note){
     setTimeout(() => {
-      const links = [...page.querySelectorAll('a.gprod')];
+      const links = [...page.querySelectorAll('a.glink')];
       const seen = links.some(x => x.offsetParent !== null && x.getBoundingClientRect().height > 0);
       const blocked = page.offsetParent === null || page.getBoundingClientRect().height === 0 || (links.length && !seen);
       note.hidden = !blocked;
