@@ -205,6 +205,11 @@ mobile app.
 allowed inside an app, delete `, webOnly: true` from those three lines.
 
 To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
+Set `brand` to the company name and the disclosure at the top adds it by itself.
+
+**Categories and pictures:** the Gear page is a grid of categories (`SHOP.cats`).
+Each item's `cat` says which one it's in. Pictures are in `img/gear/`. To use a
+real photo, add it to that folder and put its file name in the item's `img`.
 
 ---
 

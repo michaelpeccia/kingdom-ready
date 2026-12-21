@@ -1,6 +1,7 @@
 // Kingdom Ready offline support. Bump VERSION whenever you upload a new index.html.
-const VERSION = "kr-v15";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./features.js", "./privacy.html"];
+const VERSION = "kr-v16";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./features.js", "./privacy.html",
+  "./img/gear/aid-co.svg", "./img/gear/aid-kit.svg", "./img/gear/cat-aid.svg", "./img/gear/cat-food.svg", "./img/gear/cat-light.svg", "./img/gear/cat-power.svg", "./img/gear/cat-water.svg", "./img/gear/food-bucket.svg", "./img/gear/light-headlamp.svg", "./img/gear/light-radio.svg", "./img/gear/power-any.svg", "./img/gear/power-large.svg", "./img/gear/power-small.svg", "./img/gear/power-solar.svg", "./img/gear/water-filter.svg", "./img/gear/water-straw.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -205,45 +205,94 @@ function renderFam(){
      affiliate link into that item's "link". Those show everywhere.
    - webOnly: true keeps a brand link on the website and out of the Play app.
      Remove it once that brand confirms links are allowed inside an app.
-   An item with nothing to link to stays hidden, and the whole section stays
-   hidden until at least one item has a link. */
+   - cat: which category the item goes in (the ids in SHOP.cats).
+   - img: its picture, in img/gear/. To use a real photo, add the photo to that
+     folder and change the file name here.
+   An item with nothing to link to stays hidden, a category with no items stays
+   hidden, and the whole section stays hidden until at least one item has a link. */
 const SHOP = {
   amazonTag: 'kingdomready-20',
+  cats: [
+    {id: 'power', name: 'Backup Power', sub: 'Power stations and solar', img: 'cat-power.svg', wide: true},
+    {id: 'water', name: 'Clean Water', sub: 'Filters for home and go-bag', img: 'cat-water.svg'},
+    {id: 'food', name: 'Food Storage', sub: 'Long shelf life meals', img: 'cat-food.svg'},
+    {id: 'light', name: 'Light and Radio', sub: 'See and hear in the dark', img: 'cat-light.svg'},
+    {id: 'aid', name: 'First Aid and Safety', sub: 'Trauma kit and CO alarm', img: 'cat-aid.svg'}
+  ],
   items: [
-    {name: 'NOAA Weather Radio (hand-crank or battery)', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', amazon: 'NOAA weather radio hand crank', link: ''},
-    {name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', amazon: 'gravity water filter system', link: ''},
-    {name: 'Personal water filter straw', why: 'For every go-bag.', amazon: 'personal water filter straw', link: ''},
-    {name: 'Emergency food supply', why: 'Long shelf life meals for the 30 and 90-day lists.', amazon: 'emergency food supply bucket 25 year', link: ''},
-    {name: 'BLUETTI Elite 30 V2 (small power station)', why: '288Wh, 600W output. For phones, lights, radios and small electronics. A good first step for a 30-day kit.', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
-    {name: 'BLUETTI Elite 100 V2 + 200W Solar (medium)', why: '1,024Wh, 1,800W output, with a 200W solar panel so it can recharge from the sun in a long outage. Check shipping dates before you order.', link: 'https://tidd.ly/4Ddpil4', webOnly: true},
-    {name: 'BLUETTI Elite 200 V2 (large)', why: '2,080Wh, 2,600W output. For a refrigerator and other larger loads. Solar panels sold separately. Check shipping dates before you order.', link: 'https://tidd.ly/4li99nX', webOnly: true},
-    {name: 'Solar generator (portable power station)', why: 'Runs lights, phones, a fan or a CPAP indoors with no fumes.', amazon: 'portable power station solar generator', link: ''},
-    {name: 'Battery-backup carbon monoxide detector', why: 'One near every bedroom, especially if you run a generator or wood stove.', amazon: 'carbon monoxide detector battery', link: ''},
-    {name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', amazon: 'first aid kit trauma', link: ''},
-    {name: 'Headlamps', why: 'Hands-free light, one per person.', amazon: 'LED headlamp rechargeable', link: ''}
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', webOnly: true},
+    {cat: 'power', name: 'More solar generators', why: 'Compare other portable power stations. They run indoors with no fumes.', img: 'power-any.svg', amazon: 'portable power station solar generator', link: ''},
+    {cat: 'water', name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', img: 'water-filter.svg', amazon: 'gravity water filter system', link: ''},
+    {cat: 'water', name: 'Personal water filter straw', why: 'For every go-bag.', img: 'water-straw.svg', amazon: 'personal water filter straw', link: ''},
+    {cat: 'food', name: 'Emergency food supply', why: 'Long shelf life meals for the 30 and 90-day lists.', img: 'food-bucket.svg', amazon: 'emergency food supply bucket 25 year', link: ''},
+    {cat: 'light', name: 'NOAA Weather Radio', spec: 'Hand-crank or battery', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
+    {cat: 'light', name: 'Headlamps', why: 'Hands-free light, one per person.', img: 'light-headlamp.svg', amazon: 'LED headlamp rechargeable', link: ''},
+    {cat: 'aid', name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', img: 'aid-kit.svg', amazon: 'first aid kit trauma', link: ''},
+    {cat: 'aid', name: 'Carbon monoxide detector', spec: 'With battery backup', why: 'One near every bedroom, especially if you run a generator or wood stove.', img: 'aid-co.svg', amazon: 'carbon monoxide detector battery', link: ''}
   ]
 };
 
+function gearUrl(it){
+  if (it.link) return it.webOnly && native() ? '' : it.link;
+  if (SHOP.amazonTag && !native() && it.amazon)
+    return 'https://www.amazon.com/s?k=' + encodeURIComponent(it.amazon) + '&tag=' + encodeURIComponent(SHOP.amazonTag);
+  return '';
+}
+function gearPic(file){
+  const p = el('img', 'gpic');
+  p.src = 'img/gear/' + file; p.alt = '';
+  return p;
+}
+/* The disclosure names every company whose links are showing. */
+function gearDisclosure(items){
+  const out = [];
+  // Amazon requires this exact sentence wherever its links appear.
+  if (items.some(it => !it.link)) out.push('As an Amazon Associate I earn from qualifying purchases.');
+  const brands = [...new Set(items.filter(it => it.link).map(it => it.brand || 'some other'))];
+  if (brands.length){
+    const list = brands.length > 1 ? brands.slice(0, -1).join(', ') + ' and ' + brands[brands.length - 1] : brands[0];
+    out.push('Kingdom Ready also earns a commission when you buy through ' + list + ' links.');
+  }
+  out.push('This is at no extra cost to you, and it helps keep the app free.');
+  return out.join(' ');
+}
+
+/* #gear is a grid of categories. Each one opens its own page (#gear-power...). */
 function renderGear(){
   const host = $('gearList'), sec = $('gear');
   if (!host || !sec) return;
   host.innerHTML = '';
-  let shown = 0;
-  SHOP.items.forEach(it => {
-    let url = it.webOnly && native() ? '' : it.link;
-    if (!url && SHOP.amazonTag && !native() && it.amazon)
-      url = 'https://www.amazon.com/s?k=' + encodeURIComponent(it.amazon) + '&tag=' + encodeURIComponent(SHOP.amazonTag);
-    if (!url) return;
-    const a = el('a', 'card');
-    a.href = url; a.target = '_blank'; a.rel = 'sponsored noopener';
-    a.append(el('h3', null, it.name), el('p', null, it.why), el('span', 'go', it.link ? 'Check current price →' : 'See options →'));
-    host.append(a); shown++;
+  const live = SHOP.items.filter(gearUrl);
+  let after = sec;
+  SHOP.cats.forEach(c => {
+    const items = live.filter(it => it.cat === c.id);
+    if (!items.length) return;
+    const t = el('a', 'tile gcat' + (c.wide ? ' wide' : ''));
+    t.href = '#gear-' + c.id;
+    t.append(gearPic(c.img), el('b', null, c.name), el('i', null, c.sub));
+    host.append(t);
+
+    const page = el('section', 'page gearpage'), wrap = el('div', 'wrap'), grid = el('div', 'gprods');
+    page.id = 'gear-' + c.id;
+    page.dataset.back = 'gear';
+    items.forEach(it => {
+      const a = el('a', 'gprod');
+      a.href = gearUrl(it); a.target = '_blank'; a.rel = 'sponsored noopener';
+      a.append(gearPic(it.img), el('h3', null, it.name));
+      if (it.spec) a.append(el('span', 'gspec', it.spec));
+      a.append(el('p', null, it.why), el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
+      grid.append(a);
+    });
+    wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)), grid,
+      el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
+    page.append(wrap);
+    after.after(page); after = page;
   });
-  sec.hidden = !shown;
-  // Amazon requires this exact sentence wherever its links appear.
+  sec.hidden = !live.length;
   const disc = $('gearDisclosure');
-  if (disc && SHOP.amazonTag && !native())
-    disc.textContent = 'As an Amazon Associate I earn from qualifying purchases. Kingdom Ready also earns a small commission from some other links here, at no extra cost to you. It helps keep the app free.';
+  if (disc && live.length) disc.textContent = gearDisclosure(live);
 }
 
 /* ── start ────────────────────────────────────────────────────────────── */
@@ -263,9 +312,9 @@ function route(){
   // Gear page blank. When that happens, say why instead of showing nothing.
   const note = $('krHiddenNote');
   if (note) note.hidden = true;
-  if (page && page.id === 'gear' && note){
+  if (page && page.classList.contains('gearpage') && note){
     setTimeout(() => {
-      const links = [...page.querySelectorAll('#gearList a')];
+      const links = [...page.querySelectorAll('a.gprod')];
       const seen = links.some(x => x.offsetParent !== null && x.getBoundingClientRect().height > 0);
       const blocked = page.offsetParent === null || page.getBoundingClientRect().height === 0 || (links.length && !seen);
       note.hidden = !blocked;
@@ -275,6 +324,9 @@ function route(){
     page.classList.add('active');
     const h = page.querySelector('h2');
     $('pageTitle').textContent = h ? h.textContent : '';
+    // A gear category goes back to the gear grid; everything else goes home.
+    const back = $('pageBack');
+    if (back){ back.href = '#' + (page.dataset.back || 'home'); back.textContent = page.dataset.back ? '← Gear' : '← Home'; }
   }
   window.scrollTo(0, 0);
 }
