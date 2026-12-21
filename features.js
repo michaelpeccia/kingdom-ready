@@ -338,7 +338,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('a.tile');
-  if (!t) return;
+  if (!t || t.getAttribute('href')[0] !== '#') return;
   e.preventDefault();
   history.pushState({krFromHome: true}, '', t.getAttribute('href'));
   route();
@@ -349,6 +349,8 @@ function start(){
   // Inside the app there's nothing to install and no app to wait for.
   if (native()){
     const g = $('get-app'); if (g) g.hidden = true;
+    // The app can't open PDFs, and everything on those pages is already in here.
+    document.querySelectorAll('.pdfonly, .webonly').forEach(x => { x.hidden = true; });
     document.querySelectorAll('.badge').forEach(b => { if (/home screen/i.test(b.textContent)) b.hidden = true; });
   }
   wireExp();

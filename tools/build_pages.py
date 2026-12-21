@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Builds the search pages, printable PDFs, sitemap and offline list from index.html.
+
+Run from the repo folder after changing a checklist or guide in index.html:
+    python3 tools/build_pages.py
+Needs: pip install playwright beautifulsoup4 pypdf   (and Google Chrome or Chromium)
+
+Everything it writes is replaced each run, so edit the words here or in
+index.html, never in the page folders themselves.
+"""
+import base64, datetime, html, json, re, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = 'https://ready.kingdomlifeworks.com'
+TODAY = datetime.date.today()
+esc = html.escape
+src = (ROOT / 'index.html').read_text(encoding='utf-8')
+soup = BeautifulSoup(src, 'html.parser')
+
+# ── words for lists that are not in the app ────────────────────────────
+BOB = {
+ 'The bag': ['Sturdy backpack that fits you, with a hip belt', 'Rain cover or heavy trash bag liner', 'Tag with your name and an out-of-area phone number'],
+ 'Water': ['Water bottles, at least 2 liters per person', 'Portable water filter', 'Water treatment tablets (most filters do not remove viruses)', 'Metal cup or bottle you can boil water in'],
+ 'Food': ['3 days of food that needs no cooking: bars, nuts, jerky, peanut butter', 'Spoon and small can opener', 'Baby formula or special-diet food, if needed'],
+ 'Shelter and warmth': ['Tarp or compact tent', 'Sleeping bag or wool blanket', 'Emergency (Mylar) blankets', '50 feet of cord', 'Lighter, waterproof matches and dry tinder'],
+ 'Clothing': ['Rain jacket or poncho', 'Warm layer, hat and gloves', 'Change of clothes and 2 pairs of wool socks', 'Broken-in walking shoes or boots'],
+ 'Light and communication': ['Headlamp with spare batteries', 'Battery or hand-crank radio with NOAA alerts', 'Power bank and charging cable', 'Whistle and signal mirror', 'Written phone numbers'],
+ 'First aid and health': ['First aid kit', '7-day supply of prescription medicine', 'Tourniquet and pressure bandage, if you know how to use them', 'Spare glasses', 'Soap, toothbrush, toilet paper, feminine products', 'Sunscreen and insect repellent'],
+ 'Tools and papers': ['Multi-tool or knife', 'Duct tape and work gloves', 'Dust masks', 'Local paper map and compass', 'Copies of IDs and insurance in a waterproof bag', 'Cash in small bills', 'Spare house and car keys', 'Pocket Bible'],
+}
+CAR = {
+ 'Getting the car going': ['Jumper cables or a charged jump starter', 'Spare tire, jack and lug wrench (check the spare\u2019s air)', 'Tire gauge and sealant or small air pump', 'Tow strap', 'Basic tools, duct tape and work gloves', 'Owner\u2019s manual and roadside assistance number'],
+ 'Being seen': ['Reflective triangles or flares', 'Flashlight with spare batteries', 'Reflective vest', 'Whistle'],
+ 'Staying alive in the car': ['Drinking water (replace it often, and leave room for it to freeze)', 'Snacks that handle heat, like nuts or bars', 'Blanket or sleeping bag', 'First aid kit', 'Any medicine you can\u2019t miss, carried with you and not left in a hot car', 'Phone charger for the car and a power bank', 'Paper map', 'Cash in small bills', 'Toilet paper, wipes and trash bags'],
+ 'Winter additions': ['Ice scraper and snow brush', 'Small shovel', 'Sand or cat litter for traction', 'Hats, gloves, warm socks and boots', 'Keep the gas tank near full'],
+ 'With kids or pets': ['Diapers, wipes and formula', 'Small games or books', 'Leash, bowl and pet food'],
+}
+
+# ── pull content out of the app ────────────────────────────────────────
+LINKS = {'#guides': '/survival-pdfs/', '#medical': '/medical-survival-guide/', '#water-safety': '/emergency-water-storage/',
+         '#water': '/emergency-water-storage/', '#family': '/family-emergency-plan-template/', '#natural': '/natural-medicine-guide/', '#offgrid': '/off-grid-survival-guide/'}
+def clean(node):
+    n = BeautifulSoup(str(node), 'html.parser')
+    for a in n.find_all('a', href=True):
+        if a['href'].startswith('#'):
+            a['href'] = '/medical-survival-guide/#g-firstaid' if 'First Aid' in a.get_text() else LINKS.get(a['href'], '/')
+    return n
+def guide(gid, heading=True, down=0):
+    d = clean(soup.find('details', id=gid)).find('details')
+    title = d.summary.get_text(' ', strip=True)
+    ic = d.summary.find('svg'); d.summary.decompose()
+    for h in d.find_all('h4'): h.name = 'h3'
+    body = d.decode_contents()
+    head = f'<h2>{esc(title)}</h2>' if heading else ''
+    return f'<section class="g" id="{gid}">{head}{body}</section>'
+def section_guides(sid):
+    s = soup.find('section', id=sid)
+    return [d['id'] for d in s.find_all('details', class_='guide')]
+def section_top(sid):
+    """Warnings, quote and key that sit above the first guide."""
+    out = []
+    for c in clean(soup.find('section', id=sid)).find(class_='wrap').find_all(recursive=False):
+        if c.name == 'details': break
+        if c.name in ('h2', 'p') and 'keyrow' not in c.get('class', []) or 'print-title' in c.get('class', []): continue
+        if c.name == 'button': continue
+        out.append(str(c))
+    return ''.join(out)
+
+def checks(groups, note=None):
+    out = []
+    for cat, items in groups.items():
+        lis = ''
+        for it in items:
+            t, q, n90 = (it, '', False) if isinstance(it, str) else (it['t'], it.get('q', ''), it.get('n90', False))
+            lis += f'<li><i class="bx"></i><span>{esc(t)}' + (' <em>90-day</em>' if n90 else '') + (f'<b>{esc(q)}</b>' if q else '') + '</span></li>'
+        out.append(f'<div class="cg"><h3>{esc(cat)}</h3><ul class="ck">{lis}</ul></div>')
+    return '<div class="cks">' + ''.join(out) + '</div>'
+def table(head, rows):
+    return '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{esc(h)}</th>' for h in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(str(c))}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>'
+def qa(pairs):
+    return '<section class="g"><h2>Common questions</h2>' + ''.join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in pairs) + '</section>'
+
+def amounts(days):
+    up = lambda x: -(-x // 1)
+    rows = []
+    for p in (1, 2, 4, 6):
+        rows.append([p, f'{p*days:,} gal', f'{p*days*2000:,}', int(up(p*days/7*3)), int(up(days/7*2))])
+    return table(['People', 'Water', 'Calories', 'TP rolls', 'Paper towels'], rows)
+WATER_T = table(['People', '3 days', '2 weeks', '30 days', '90 days'], [[p] + [f'{p*d:,} gal' for d in (3, 14, 30, 90)] for p in (1, 2, 3, 4, 5, 6, 8)])
+BLEACH_T = table(['Water', 'Clear water', 'Cloudy, colored or very cold'], [['1 quart', '2 drops', '4 drops'], ['1 gallon', '8 drops', '16 drops'], ['5 gallons', '40 drops (about 1/2 teaspoon)', '80 drops (about 1 teaspoon)']])
+WSAFE = ''.join(str(x) for x in clean(soup.find('section', id='water-safety')).find(class_='wrap').find_all(recursive=False) if x.name == 'div').replace('<h3>', '<h3>')
+WATER_BODY = f'<section class="g"><h2>How much water to store</h2><p>Plan on 1 gallon per person per day, for drinking and basic washing. Add about half a gallon a day for each pet, and store extra for hot weather, illness or pregnancy.</p>{WATER_T}</section><section class="g"><h2>How to make water safe to drink</h2><p>If you have no safe bottled water, boiling is the best way to kill germs.</p>{WSAFE}<h3>Bleach amounts</h3><p>Use plain, unscented bleach with 5% to 9% sodium hypochlorite. Stir, then wait at least 30 minutes before drinking.</p>{BLEACH_T}</section>'
+
+S = {  # sources, by short name
+ 'ready': ('Ready.gov: Build a Kit', 'https://www.ready.gov/kit'), 'car': ('Ready.gov: Car Safety', 'https://www.ready.gov/car'), 'plan': ('Ready.gov: Make a Plan', 'https://www.ready.gov/plan'),
+ 'cdcw': ('CDC: Water Emergencies', 'https://www.cdc.gov/water-emergency/about/index.html'), 'epa': ('EPA: Emergency Disinfection of Drinking Water', 'https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water'),
+ 'food': ('FoodSafety.gov: Power Outages', 'https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage'), 'pow': ('Ready.gov: Power Outages', 'https://www.ready.gov/power-outages'), 'co': ('CDC: Carbon Monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'),
+ 'nws': ('National Weather Service: Tornado Safety', 'https://www.weather.gov/safety/tornado'), 'cold': ('CDC: Winter Weather', 'https://www.cdc.gov/winter-weather/'), 'fl': ('Ready.gov: Floods', 'https://www.ready.gov/floods'), 'nwf': ('National Weather Service: Turn Around Don\u2019t Drown', 'https://www.weather.gov/safety/flood-turn-around-dont-drown'),
+ 'rc': ('Red Cross first aid classes', 'https://www.redcross.org/take-a-class/first-aid'), 'stb': ('Stop the Bleed', 'https://www.stopthebleed.org/'), 'pc': ('Poison Control', 'https://www.poison.org/'),
+}
+OFFICIAL = [
+ ('Are You Ready? and other FEMA preparedness guides', 'https://www.ready.gov/publications', 'Free guides, wallet cards and kids\u2019 activities from Ready.gov.'),
+ ('USDA Complete Guide to Home Canning', 'https://nchfp.uga.edu/publications/usda-publications', 'The tested, safe canning manual, free from the National Center for Home Food Preservation.'),
+ ('Where There Is No Doctor', 'https://hesperian.org/', 'The village health care handbook, free to read from Hesperian Health Guides.'),
+ ('Family Emergency Communication Plan', 'https://www.ready.gov/sites/default/files/2021-02/family-emergency-communication-plan.pdf', 'FEMA\u2019s own version of a family plan (PDF).'),
+]
+
+# ── the family plan as a write-on form ─────────────────────────────────
+def fam_form():
+    m = re.search(r'const FAM = (\[.*?\n\]);', (ROOT / 'features.js').read_text(encoding='utf-8'), re.S)
+    return m.group(1)
+
+def pages(kit, sp30, sp90, fam):
+    aid = {k: v for k, v in sp90.items() if k in ('First aid and medicine', 'Bleeding, wounds and breaks')}
+    aid = {k: [i['t'] for i in v if not i['t'].startswith(('Take a free', 'Antibiotics'))] for k, v in aid.items()}
+    ff = ''
+    for g in fam:
+        ff += f'<div class="ff"><h3>{esc(g["h"])}</h3>'
+        if 'f' in g: ff += ''.join(f'<p class="ln"><span>{esc(f[1])}</span></p>' for f in g['f'])
+        else: ff += table([c[1] for c in g['cols']], [['\u00a0'] * len(g['cols'])] * 6)
+        ff += '</div>'
+    P = []
+    def add(slug, title, h1, desc, lead, body, sources, pdf=None, app='', short='', wide=False, pdfbody=None):
+        P.append(dict(slug=slug, title=title, h1=h1, desc=desc, lead=lead, body=body, sources=sources, pdf=pdf, app=app, short=short or h1, pdfbody=pdfbody or body))
+    add('72-hour-kit-checklist', '72-Hour Kit Checklist (Free Printable PDF)', '72-Hour Kit Checklist',
+        'Free printable 72-hour emergency kit checklist for your family. Water, food, light, first aid, tools and papers, based on the Ready.gov supply list. No sign-up.',
+        'A 72-hour kit holds what each person needs to get through three days without power, stores or running water. This list follows the Ready.gov basic supply list. Print it, walk the house, and check off what you already own first.',
+        checks(kit) + qa([
+          ('How much water goes in a 72-hour kit?', 'One gallon per person per day, so 3 gallons per person. A family of four needs 12 gallons. See the <a href="/emergency-water-storage/">water storage chart</a> for longer.'),
+          ('Where should I keep it?', 'In one or two easy-to-carry bins or a duffel, near the door you\u2019d leave by. Put the items in airtight bags so they stay dry.'),
+          ('How often should I check it?', 'Twice a year is easy to remember if you do it when the clocks change. Swap out food, water, medicine and batteries, and make sure the clothes still fit the kids.'),
+          ('What comes after 72 hours?', 'Build your home supply next with the <a href="/30-day-emergency-supply-list/">30-day list</a>, or pack a <a href="/bug-out-bag-checklist/">bug out bag</a> in case you have to leave on foot.')]),
+        ['ready'], '72-hour-kit-checklist', '#checklist', '72-Hour Kit', pdfbody=checks(kit))
+    for d, spx, slug, other in ((30, sp30, '30-day-emergency-supply-list', 90), (90, sp90, '90-day-emergency-supply-list', 30)):
+        add(slug, f'{d}-Day Emergency Supply List (Free Printable PDF)', f'{d}-Day Emergency Supply List',
+            f'Free printable {d}-day emergency supply list with amounts by family size: water, food, toilet paper, batteries, power, first aid and more. No sign-up.',
+            ('A 30-day supply carries your home through an ice storm, a job loss or empty shelves. Start here once your 72-hour kit is packed, and buy a little extra of what you already use each week.' if d == 30 else
+             'Ninety days covers a whole season. Finish the 30-day list first, then add the bulk food, spare parts and tools marked 90-day below. Go slowly and stay out of debt to do it.'),
+            f'<section class="g"><h2>How much you need for {d} days</h2>{amounts(d)}<p class="sm">Water is 1 gallon per person per day. Calories are figured at 2,000 per person per day, so teens and hard workers need more. TP is toilet paper. Paper goods are averages, in rolls.</p></section><section class="g"><h2>The {d}-day checklist</h2><p>Amounts beside items are for a family of four. The <a href="/#stockpile">free online version</a> refigures them for your household and saves your checkmarks.</p>' + checks(spx) + '</section>' + qa([
+              (f'How much food is a {d}-day supply?', f'About {d*2000:,} calories per person. Rice, beans, oats and pasta are the cheapest way to get there. Add canned meat, vegetables, fruit and oil so people will actually eat it.'),
+              ('Where do I put it all?', 'Under beds, in closets, on the floor of the pantry. Keep food cool, dry and dark, and off a garage floor that gets hot.'),
+              ('How do I keep it from going bad?', 'Date everything, eat the oldest first and replace what you use. The <a href="/#reminders">expiration reminders</a> keep track for you.'),
+              (f'What about {other} days?', f'See the <a href="/{other}-day-emergency-supply-list/">{other}-day list</a>.')]),
+            ['ready', 'cdcw', 'co'], slug, '#stockpile', f'{d}-Day Supply List',
+            pdfbody=amounts(d) + '<p class="sm">Water: 1 gallon per person per day. Calories: 2,000 per person per day. TP is toilet paper; paper goods are in rolls. Amounts beside items below are for a family of four.</p>' + checks(spx))
+    add('bug-out-bag-checklist', 'Bug Out Bag Checklist (Free Printable PDF)', 'Bug Out Bag Checklist',
+        'Free printable bug out bag checklist: water, food, shelter, clothing, first aid, tools and papers for three days on the move. Simple, light and realistic.',
+        'A bug out bag is the one you grab when you have minutes to leave: a wildfire, a flood, a gas leak. Pack for three days and for walking. Every person who can carry a bag gets one.',
+        checks(BOB) + qa([
+          ('How heavy should it be?', 'Light enough that you can walk a couple of miles with it. Load it, take a walk around the neighborhood, then take out what you didn\u2019t need. Water is the heaviest part, about 8 pounds a gallon.'),
+          ('What\u2019s the difference from a 72-hour kit?', 'A <a href="/72-hour-kit-checklist/">72-hour kit</a> can live in a bin and ride in the car. A bug out bag has to ride on your back.'),
+          ('Where would we go?', 'Decide that before you need the bag. Write three meeting places in your <a href="/family-emergency-plan-template/">family emergency plan</a>: near home, outside the neighborhood and out of town.')]),
+        ['ready', 'plan'], 'bug-out-bag-checklist', '', 'Bug Out Bag', pdfbody=checks(BOB))
+    add('car-emergency-kit-checklist', 'Car Emergency Kit Checklist (Free Printable PDF)', 'Car Emergency Kit Checklist',
+        'Free printable car emergency kit checklist, with winter additions and items for kids and pets. Keep it in the trunk for breakdowns, storms and long delays.',
+        'Most emergencies you\u2019ll ever have in a car are small ones: a dead battery, a flat, three hours stuck on an icy highway. This kit fits in one bin in the trunk.',
+        checks(CAR) + '<section class="g"><h2>If you\u2019re stuck</h2><ul><li>Stuck in snow: stay with the car, where searchers can find you. Clear snow away from the tailpipe before you run the engine, run it only in short stretches, and crack a window. A blocked tailpipe fills the car with <a href="/power-outage-checklist/#g-co">carbon monoxide</a>.</li><li>Never drive through flood water or around barricades. See <a href="/flood-safety-checklist/">flood safety</a>.</li><li>If a power line falls on the car, stay inside until a trained person removes it.</li></ul></section>',
+        ['car', 'cold'], 'car-emergency-kit-checklist', '', 'Car Emergency Kit')
+    add('first-aid-kit-checklist', 'Survival First Aid Kit Checklist (Free PDF)', 'Survival First Aid Kit Checklist',
+        'Free printable first aid kit checklist for home and survival: medicines, wound care, bleeding control, splints and tools, with notes on what to skip.',
+        'A store-bought kit is mostly small bandages. This list builds one that can handle a deep cut, a broken wrist or a week of stomach flu when the roads are closed.',
+        checks(aid) + qa([
+          ('Do I need a tourniquet?', 'If you\u2019ll learn to use it, yes. Buy a genuine CAT or SOF-T from a trusted seller, because fakes break. A free <a href="https://www.stopthebleed.org/">Stop the Bleed</a> class teaches you how.'),
+          ('What about antibiotics?', 'Ask your doctor about a prescribed emergency supply. Never use fish or pet antibiotics.'),
+          ('How do I use all this?', 'Read the <a href="/medical-survival-guide/">medical survival guide</a>, and take a first aid and CPR class.')]),
+        ['stb', 'rc', 'pc'], 'first-aid-kit-checklist', '', 'First Aid Kit', pdfbody=checks(aid) + '<p class="sm">Check dates twice a year. Keep medicine locked away from children. Poison Control: 1-800-222-1222.</p>')
+    add('family-emergency-plan-template', 'Family Emergency Plan Template (Free Printable PDF)', 'Family Emergency Plan Template',
+        'Free printable family emergency plan template: meeting places, contacts, medical needs, who grabs what and shut-off locations. Fill it in by hand or online.',
+        'If the phones are down and your family is in four different places, where does everyone go? Fill this in together at the table. Put one copy on the fridge and one in every bag.',
+        '<section class="g"><h2>What goes in the plan</h2>' + ''.join(f'<h3>{esc(g["h"])}</h3><ul>' + ''.join(f'<li>{esc(x[1])}</li>' for x in (g.get('f') or g['cols'])) + '</ul>' for g in fam) + '</section>' + qa([
+          ('Why an out-of-area contact?', 'Long-distance calls and texts often get through when local ones don\u2019t. Everyone checks in with the same person, and that person passes the word along.'),
+          ('How often should we practice?', 'Walk through it twice a year. Have the kids say the meeting places out loud and point to them.'),
+          ('Can I fill it in online?', 'Yes. The <a href="/#family">online version</a> saves only on your own device and prints when you\u2019re done.')]),
+        ['plan'], 'family-emergency-plan', '#family', 'Family Emergency Plan', pdfbody=ff)
+    add('emergency-water-storage', 'Emergency Water Storage Chart and Safe Water Guide', 'How Much Water to Store, and How to Make It Safe',
+        'How much emergency water to store per person, from 3 to 90 days, plus how to boil, bleach or filter water. Free printable chart from CDC and EPA guidance.',
+        'Water comes first. You can get by a long time without food, but only about three days without water. Here is how much to store for your household and what to do when it runs out.',
+        WATER_BODY + qa([
+          ('How long does stored water keep?', 'Rotate tap water you bottled yourself every 6 months. For store-bought water, go by the date on the label.'),
+          ('Can I use any bleach?', 'No. Skip scented, color-safe or bleach with added cleaners. Bleach loses strength, so replace it every year.'),
+          ('Will a filter do it all?', 'Most portable filters don\u2019t remove viruses. Filter first, then boil or disinfect.')]),
+        ['cdcw', 'epa', 'ready'], 'water-storage-chart', '#water', 'Water Storage Chart', pdfbody=WATER_BODY)
+    pw = guide('g-power') + guide('g-co')
+    add('power-outage-checklist', 'Power Outage Checklist: Before, During and After', 'Power Outage Checklist',
+        'What to do before, during and after a power outage: food safety times, generator safety, staying warm and carbon monoxide signs. Free printable PDF.',
+        'A closed refrigerator keeps food safe for about 4 hours, and a full freezer for about 48. Here is what else to do before the lights go out, while they\u2019re out, and when they come back.',
+        pw, ['pow', 'food', 'co'], 'power-outage-checklist', '#guides', 'Power Outage')
+    add('tornado-safety-checklist', 'Tornado Safety: Watch vs. Warning and Where to Shelter', 'Tornado Safety Checklist',
+        'Tornado watch vs. warning, and where to shelter in a house, mobile home, car or outdoors. Clear steps from the National Weather Service. Free printable PDF.',
+        'We live in tornado country, and this is the page to read before the sirens. A watch means be ready. A warning means take shelter now.',
+        guide('g-tornado'), ['nws'], 'tornado-safety', '#guides', 'Tornado Safety')
+    add('winter-storm-checklist', 'Winter Storm Checklist: Home, Car and Frostbite Signs', 'Winter Storm and Extreme Cold Checklist',
+        'Winter storm checklist for home and car, plus the signs of hypothermia and frostbite and what to do. Free printable PDF.',
+        'Ice takes the power, the roads and the heat all at once. Get the house and car ready before the forecast turns, and know what cold does to a body.',
+        guide('g-winter'), ['cold', 'pow'], 'winter-storm-checklist', '#guides', 'Winter Storm')
+    add('flood-safety-checklist', 'Flood Safety Checklist: Before, During and After', 'Flood Safety Checklist',
+        'Flood safety checklist: what to do before, during and after, and what to do if you\u2019re trapped in a car or building. Free printable PDF.',
+        'Flash floods come faster than people expect, and most of the danger is on the road. Know when to leave and where the high ground is.',
+        guide('g-flood'), ['fl', 'nwf'], 'flood-safety-checklist', '#guides', 'Flood Safety')
+    med = section_guides('medical')
+    add('medical-survival-guide', 'Medical Survival Guide: First Aid When Help Is Far Away', 'Medical Survival: First Aid When Help Is Far Away',
+        'Illustrated first aid for when help is delayed: CPR, severe bleeding, shock, wounds, broken bones, heat stroke, snakebite and more. Free, works offline.',
+        'What to do when the ambulance is delayed, the roads are out or you\u2019re miles from anyone.',
+        section_top('medical') + guide('g-firstaid') + ''.join(guide(i) for i in med), ['rc', 'stb', 'pc'], None, '#medical', 'Medical Survival')
+    nat = section_top('natural') + ''.join(guide(i) for i in section_guides('natural'))
+    add('natural-medicine-guide', 'Natural Medicine Guide: Home Remedies, Honestly Rated', 'Natural Medicine Guide',
+        'Home remedies by symptom, each rated by how well studies support it, with who should avoid it. Honey, ginger, peppermint, aloe and more. Free printable PDF.',
+        'Home remedies from the kitchen and garden for everyday aches, with an honest word on how well each one works and who should leave it alone.',
+        nat, ['pc'], 'natural-medicine-guide', '#natural', 'Natural Medicine')
+    off = ''.join(guide(i) for i in section_guides('offgrid'))
+    add('off-grid-survival-guide', 'Off-Grid Survival Basics: Shelter, Fire, Water, Waste', 'Off-Grid Survival Basics',
+        'Illustrated off-grid survival basics: getting found, building shelter and fire, finding water, toilets, food without a fridge, power and radio. Free PDF.',
+        'For when the grid is down or you\u2019re stuck outdoors. Practice these on a good day in the backyard.',
+        off, ['cdcw', 'epa', 'co'], 'off-grid-survival-guide', '#offgrid', 'Off-Grid Basics')
+    return P
+
+GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list', '90-day-emergency-supply-list', 'bug-out-bag-checklist', 'car-emergency-kit-checklist', 'first-aid-kit-checklist']),
+          ('Plans and charts', ['family-emergency-plan-template', 'emergency-water-storage']),
+          ('Storm guides', ['power-outage-checklist', 'tornado-safety-checklist', 'winter-storm-checklist', 'flood-safety-checklist']),
+          ('Survival guides', ['medical-survival-guide', 'off-grid-survival-guide', 'natural-medicine-guide'])]
+
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Kingdom Life Works LLC', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'michael@kingdomlifeworks.com'}
+def shell(slug, title, h1, desc, lead, body, extra=''):
+    url = f'{SITE}/{slug}/'
+    ld = {'@context': 'https://schema.org', '@graph': [ORG,
+        {'@type': 'Article' if slug != 'survival-pdfs' else 'CollectionPage', 'headline': h1, 'name': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': SITE + '/share.png', 'dateModified': TODAY.isoformat(), 'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kingdom Ready', 'item': SITE + '/'}] + ([{'@type': 'ListItem', 'position': 2, 'name': 'Free Survival PDFs', 'item': SITE + '/survival-pdfs/'}, {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}] if slug != 'survival-pdfs' else [{'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}])}]}
+    crumb = '<a href="/">Home</a> / ' + ('<a href="/survival-pdfs/">Free PDFs</a> / ' if slug != 'survival-pdfs' else '') + f'<span>{esc(h1)}</span>'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | Kingdom Ready</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="Kingdom Ready: Survival Prep">
+<meta property="og:image" content="{SITE}/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1024">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
+</head>
+<body class="doc">
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><span>Kingdom Ready</span></a><nav><a href="/survival-pdfs/">Free PDFs</a><a href="/">Open the app</a></nav></div></header>
+<main class="wrap">
+<p class="crumb">{crumb}</p>
+<h1>{esc(h1)}</h1>
+<p class="intro">{lead}</p>
+{extra}
+{body}
+</main>
+<footer><div class="wrap">
+<p>Kingdom Ready: Survival Prep is made by Kingdom Life Works LLC in Oklahoma.</p>
+<p>This is general preparedness information, not professional or medical advice. In an emergency call 911, and always follow your local officials.</p>
+<p><a href="/">Home</a> <a href="/survival-pdfs/">Free survival PDFs</a> <a href="/privacy.html">Privacy policy</a> <a href="mailto:michael@kingdomlifeworks.com">Email us</a></p>
+</div></footer>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{{}}));
+// The Android app can't open PDFs, so it doesn't show the buttons.
+if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.querySelectorAll(".pdfonly").forEach(e=>e.hidden=true);</script>
+</body>
+</html>
+'''
+
+PDFCSS = '''@page{size:Letter;margin:.55in .6in .7in}
+*{box-sizing:border-box}body{margin:0;font:10.5pt/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:#15172b}
+[hidden]{display:none}a{color:inherit;text-decoration:none}
+.hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid #b98f2e;padding-bottom:10px;margin-bottom:10px}.hd img{width:62px;height:62px;border-radius:50%}
+.hd h1{font:700 21pt/1.12 Cinzel,Georgia,serif;margin:0;color:#1b1e4b}.hd p{margin:2px 0 0;color:#555;font-size:10pt}
+h2{font:700 15pt/1.2 Cinzel,Georgia,serif;color:#1b1e4b;margin:16px 0 5px;break-after:avoid}
+h3,.card h3{font-size:10.5pt;text-transform:uppercase;letter-spacing:.05em;color:#7a5c14;margin:10px 0 4px;border-bottom:1px solid #ccc;padding-bottom:2px;break-after:avoid}
+p{margin:0 0 6px}ul,ol{margin:0 0 6px;padding-left:18px}li{margin:0 0 3px}li,p,figure,table,.warn,.recipe,blockquote{break-inside:avoid}
+.cks{columns:2;column-gap:26px}.cg{margin-bottom:4px}.cg h3{margin-top:6px}ul.ck{list-style:none;padding:0;break-before:avoid}ul.ck li{display:flex;gap:8px;margin:0 0 2.5px;line-height:1.2}
+.bx{flex:none;width:12px;height:12px;border:1.4px solid #222;border-radius:2px;margin-top:1px}ul.ck b{display:block;font-size:9.5pt;color:#444;font-weight:600}ul.ck em{font-style:normal;font-size:8pt;font-weight:700;border:1px solid #7a5c14;color:#7a5c14;border-radius:8px;padding:0 5px}
+table{width:100%;border-collapse:collapse;margin:6px 0 8px}th,td{border:1px solid #999;padding:4px 8px;text-align:left}th{background:#eceaf6}
+.sm{font-size:9.5pt;color:#555}.warn,.care,.see{border:1.5px solid #a33;border-radius:6px;padding:7px 10px;margin:8px 0}.warn.info,.care{border-color:#b98f2e}.recipe{border:1.5px solid #b98f2e;border-radius:6px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tw{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tw>div,.card{border:1px solid #bbb;border-radius:6px;padding:8px 10px}.tw b,blockquote cite{display:block}
+blockquote{margin:8px 0;border-left:3px solid #b98f2e;padding:2px 12px;font-style:italic}cite{font-style:normal;font-weight:700;font-size:9.5pt}
+.ev{border:1px solid #333;border-radius:9px;font-size:8pt;padding:0 6px;text-transform:none;letter-spacing:0;color:#333}.keyrow span{margin-right:8px}
+.ff h3{margin-top:9px}.ff td{height:24px}.ff .ln{border-bottom:1px solid #888;min-height:38px;margin:0 0 4px}.ff .ln span{font-size:9pt;color:#555}
+figure.ill{margin:6px 0 8px;border:1px solid #bbb;border-radius:6px;padding:6px;--s:#000;--a:#7a5600;--bf:#eee;--r:#c00020;--i:#9fdcff;--w:#b98a50;--d:#e6e2d8;--bx:#f6f6f6;--tp:#5f8f6f;--nt:#fff;--in:#ddd}
+figure.ill svg{display:block;width:100%;max-width:330px;margin:0 auto}figcaption{font-size:9pt;color:#444;text-align:center;margin-top:3px}
+'''
+ILL = '\n'.join(l for l in re.search(r'<style>(.*?)</style>', src, re.S).group(1).splitlines() if l.startswith('.ill '))
+PDFCSS += ILL + '.ill .gf{fill:#e3bd62}.ill .short{fill:#ccc}.ill .shd{stroke:#777}.ill .night{stroke:#999}'
+
+def main():
+    logo = 'data:image/png;base64,' + base64.b64encode((ROOT / 'icon-192.png').read_bytes()).decode()
+    with sync_playwright() as pw:
+        try: b = pw.chromium.launch()
+        except Exception: b = pw.chromium.launch(channel='chrome')
+        pg = b.new_page()
+        pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
+        pg.goto((ROOT / 'index.html').as_uri(), wait_until='domcontentloaded')
+        kit = pg.evaluate('kit')
+        ex = '''d=>Object.fromEntries(Object.entries(sp).map(([c,a])=>[c,a.filter(i=>d>=90||!i.only90).map(i=>({t:i.t,q:i.q?i.q(4,d,0):'',n90:!!i.only90}))]))'''
+        sp30, sp90 = pg.evaluate(ex, 30), pg.evaluate(ex, 90)
+        fam = pg.evaluate('()=>(' + fam_form() + ')')
+        P = pages(kit, sp30, sp90, fam)
+        by = {p['slug']: p for p in P}
+        (ROOT / 'pdf').mkdir(exist_ok=True)
+        from pypdf import PdfReader, PdfWriter
+        foot = f'<div style="width:100%;font:8pt Arial;color:#666;padding:0 .6in;display:flex;justify-content:space-between"><span>Free from Kingdom Ready &middot; ready.kingdomlifeworks.com</span><span>General information, not professional or medical advice. Emergency: 911</span><span class="pageNumber"></span></div>'
+        def pdf(name, title, sub, body):
+            pg.unroute_all(); pg.goto('about:blank')
+            pg.set_content(f'<!doctype html><html lang="en"><head><title>{esc(title)} | Kingdom Ready</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>{PDFCSS}</style></head><body><div class="hd"><img src="{logo}" alt="Kingdom Ready"><div><h1>{esc(title)}</h1><p>{esc(sub)}</p></div></div>{body}</body></html>', wait_until='load')
+            pg.evaluate('document.fonts.ready')
+            f = ROOT / 'pdf' / f'{name}.pdf'
+            pg.pdf(path=str(f), format='Letter', print_background=True, display_header_footer=True, header_template='<span></span>', footer_template=foot, prefer_css_page_size=True, tagged=True)
+            r = PdfReader(str(f)); w = PdfWriter(clone_from=r)
+            w.add_metadata({'/Title': title + ' | Kingdom Ready', '/Author': 'Kingdom Life Works LLC', '/Subject': 'Free printable from ' + SITE})
+            w.write(str(f)); return len(r.pages)
+        made = [p for _, slugs in GROUPS for p in (by[s] for s in slugs) if p['pdf']]
+        for p in made: p['n'] = pdf(p['pdf'], p['h1'], f'Updated {TODAY:%B %Y}. Print it, use it, share it.', p['pdfbody'])
+        cover = '<h2>What\u2019s inside</h2><ol>' + ''.join(f'<li>{esc(p["h1"])} ({p["n"]} page{"s" if p["n"] > 1 else ""})</li>' for p in made) + '</ol><h2>How to use it</h2><p>Print it double-sided, punch it for a three-ring binder and keep it where the whole family can find it when the power is out. Fill in the family plan first.</p><blockquote>A prudent man foreseeth the evil, and hideth himself: but the simple pass on, and are punished.<cite>Proverbs 22:3 (KJV)</cite></blockquote><p>You may print and share these pages freely. Please keep them whole and don\u2019t sell them.</p>'
+        pdf('_cover', 'Kingdom Ready Family Prep Binder', 'All of our printables in one file', cover)
+        w = PdfWriter()
+        for n in ['_cover'] + [p['pdf'] for p in made]: w.append(str(ROOT / 'pdf' / f'{n}.pdf'), outline_item=None if n == '_cover' else next(p['h1'] for p in made if p['pdf'] == n))
+        w.add_metadata({'/Title': 'Kingdom Ready Family Prep Binder', '/Author': 'Kingdom Life Works LLC'})
+        w.write(str(ROOT / 'pdf' / 'kingdom-ready-prep-binder.pdf')); nb = len(w.pages); (ROOT / 'pdf' / '_cover.pdf').unlink()
+        # share picture
+        pg.set_viewport_size({'width': 1200, 'height': 630})
+        pg.set_content(f'<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Source+Sans+3:wght@600&display=swap" rel="stylesheet"><body style="margin:0;height:630px;background:radial-gradient(ellipse at top,#2a2d6b,#0f1024 75%);display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box;color:#f0dca5"><img src="data:image/png;base64,{base64.b64encode((ROOT/"icon-512.png").read_bytes()).decode()}" style="width:360px;border-radius:50%"><div><div style="font:700 68px/1.1 Cinzel,serif">Free Survival Checklists</div><div style="font:600 34px/1.35 \'Source Sans 3\',sans-serif;color:#f3f1ea;margin-top:22px">Printable PDFs for your kit, your home and your family</div></div>', wait_until='load')
+        pg.evaluate('document.fonts.ready'); pg.screenshot(path=str(ROOT / 'share.png'))
+        b.close()
+
+    size = lambda n: f'{max(1, round((ROOT / "pdf" / (n + ".pdf")).stat().st_size / 1024)):,} KB'
+    def dl(p): return f'<a class="btn primary pdfonly" href="/pdf/{p["pdf"]}.pdf">Download the PDF</a>' if p['pdf'] else ''
+    for p in P:
+        appbtn = f'<a class="btn ghost" href="/{p["app"]}">Use it online</a>' if p['app'] else ''
+        extra = f'<div class="acts">{dl(p)}{appbtn}</div>' + (f'<p class="sm pdfonly">Free, {p["n"]} page{"s" if p["n"] > 1 else ""}, {size(p["pdf"])}. No email or sign-up.</p>' if p['pdf'] else '')
+        ids = re.findall(r'<section class="g" id="([\w-]+)"><h2>(.*?)</h2>', p['body'])
+        if len(ids) > 4: extra += '<nav class="toc" aria-label="On this page"><b>On this page</b><ul>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in ids) + '</ul></nav>'
+        grp = next(s for _, s in GROUPS if p['slug'] in s)
+        rel = ([s for s in grp if s != p['slug']] + ['72-hour-kit-checklist', 'family-emergency-plan-template', 'emergency-water-storage', '30-day-emergency-supply-list'])
+        rel = [s for i, s in enumerate(rel) if s not in rel[:i] and s != p['slug']][:4]
+        tail = '<section class="g"><h2>Read next</h2><div class="cards">' + ''.join(f'<a class="card" href="/{s}/"><b>{esc(by[s]["short"])}</b><span>{esc(by[s]["desc"].split(": ")[0] if False else by[s]["h1"])}</span></a>' for s in rel) + '</div></section>'
+        tail += '<p class="sm">Sources: ' + ', '.join(f'<a href="{S[k][1]}">{esc(S[k][0])}</a>' for k in p['sources']) + f'. Updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>'
+        d = ROOT / p['slug']; d.mkdir(exist_ok=True)
+        (d / 'index.html').write_text(shell(p['slug'], p['title'], p['h1'], p['desc'], esc(p['lead']), p['body'] + tail, extra), encoding='utf-8')
+    # hub
+    hub = ''
+    for name, slugs in GROUPS:
+        hub += f'<section class="g"><h2>{name}</h2><ul class="dl">'
+        for s in slugs:
+            p = by[s]
+            hub += f'<li><div><a href="/{s}/"><b>{esc(p["h1"])}</b></a><span>{esc(p["desc"])}</span></div>' + (f'<a class="btn primary pdfonly" href="/pdf/{p["pdf"]}.pdf" aria-label="Download {esc(p["h1"])} PDF">PDF</a>' if p['pdf'] else f'<a class="btn ghost" href="/{s}/">Read</a>') + '</li>'
+        hub += '</ul></section>'
+    hub += '<section class="g"><h2>Free manuals from official sources</h2><p>These belong to the people who made them, so we link straight to the source, where you\u2019ll always get the newest edition.</p><ul class="dl">' + ''.join(f'<li><div><a href="{u}"><b>{esc(t)}</b></a><span>{d}</span></div></li>' for t, u, d in OFFICIAL) + '</ul></section>'
+    hub += qa([('Are these really free?', 'Yes. No email, no account. Print as many as you like and hand them to your neighbors, your church or your class. Please don\u2019t sell them.'), ('Why print them?', 'A phone runs down and a website needs a signal. Paper still works in the third day of an outage.')])
+    ex = f'<div class="acts pdfonly"><a class="btn primary" href="/pdf/kingdom-ready-prep-binder.pdf">Download the whole binder</a></div><p class="sm pdfonly">Every printable below in one file: {nb} pages, {size("kingdom-ready-prep-binder")}.</p>'
+    (ROOT / 'survival-pdfs').mkdir(exist_ok=True)
+    (ROOT / 'survival-pdfs' / 'index.html').write_text(shell('survival-pdfs', 'Free Survival PDFs: Printable Prepper Checklists', 'Free Survival PDFs and Printable Checklists',
+        f'{len(made)} free survival PDFs to print: 72-hour kit, 30 and 90-day supplies, bug out bag, car kit, first aid, water, storms and a family plan. No sign-up.',
+        'Print them, put them in a binder and share them with a neighbor. No email and no sign-up.', hub, ex), encoding='utf-8')
+    slugs = ['survival-pdfs'] + [s for _, g in GROUPS for s in g]
+    # styles: the app's own, plus the page layout
+    (ROOT / 'pages.css').write_text('/* Built by tools/build_pages.py from the styles in index.html. */\n' + re.search(r'<style>(.*?)</style>', src, re.S).group(1) + (ROOT / 'tools' / 'pages-extra.css').read_text(), encoding='utf-8')
+    urls = [('/', None)] + [(f'/{s}/', None) for s in slugs]
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u, _ in urls) + '</urlset>\n')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    # home page link list, and the offline list in sw.js
+    ix = (ROOT / 'index.html').read_text(encoding='utf-8')
+    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else "Free Survival PDFs"}</a></li>' for s in slugs)
+    ix, n = re.subn(r'(<!-- PAGES:START -->).*?(<!-- PAGES:END -->)', lambda m: m.group(1) + f'<ul class="more">{links}</ul>' + m.group(2), ix, flags=re.S); assert n == 1
+    (ROOT / 'index.html').write_text(ix, encoding='utf-8')
+    sw = (ROOT / 'sw.js').read_text()
+    sw, n = re.subn(r'/\*PAGES\*/.*?/\*END\*/', lambda m: '/*PAGES*/"./pages.css", ' + ', '.join(f'"./{s}/"' for s in slugs) + '/*END*/', sw, flags=re.S); assert n == 1
+    (ROOT / 'sw.js').write_text(sw)
+    for p in P: print(f'{p["slug"]:36} title {len(p["title"])+16:3} desc {len(p["desc"]):3} pdf {p.get("n", "-")}')
+    print('binder', nb, 'pages', size('kingdom-ready-prep-binder'))
+main()

@@ -219,3 +219,44 @@ The 30 and 90-day lists recommend **long-burning candles** and **oil lanterns**.
 The Red Cross and the power outage guide in this same app say to use flashlights,
 not candles, because of fire risk. The items already carry safety notes. You can
 keep them as they are, or drop the candle line so the app gives one message.
+
+---
+
+## 7. Getting found on Google
+
+Each topic now has its own page (72-hour kit, 30-day list, bug out bag, water
+and so on) plus a **Free Survival PDFs** page. Google ranks pages, not apps, so
+these are what people will find.
+
+### Do this once: Google Search Console
+
+1. Go to **search.google.com/search-console** and sign in with Google
+2. Choose **Domain** and type `kingdomlifeworks.com`
+3. Google gives you a line starting with `google-site-verification=`. Paste it to
+   Claude to add in Cloudflare, or add it yourself: Cloudflare, kingdomlifeworks.com,
+   DNS, Add record, Type **TXT**, Name **@**, Content = that line
+4. Back in Search Console press **Verify**
+5. Open **Sitemaps** and enter: `https://ready.kingdomlifeworks.com/sitemap.xml`
+6. In the search bar at the top, paste `https://ready.kingdomlifeworks.com/survival-pdfs/`
+   and press **Request indexing**. Do the same for the 72-hour kit page.
+
+Check it once a month. **Performance** shows what people searched to find you.
+
+### What moves you up
+
+- Links from other sites. Share a specific page (like the bug out bag list), not
+  just the home page.
+- Ask churches, county emergency managers, homeschool groups and preppers you know
+  to link to the free PDFs page.
+
+### Changing a list, page or PDF
+
+Edit the list in `index.html` (bug out bag and car kit are at the top of
+`tools/build_pages.py`), then ask Claude to rebuild, or on a computer run:
+
+```
+python3 tools/build_pages.py
+```
+
+Bump `VERSION` in `sw.js`, then commit and push. The medical guide has no PDF yet on
+purpose: printed copies can't be corrected, so it waits for TJ's review.
