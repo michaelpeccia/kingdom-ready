@@ -109,6 +109,26 @@ OFFICIAL = [
  ('Family Emergency Communication Plan', 'https://www.ready.gov/sites/default/files/2021-02/family-emergency-communication-plan.pdf', 'FEMA\u2019s own version of a family plan (PDF).'),
 ]
 
+def sec(i, h, b): return f'<section class="g" id="{i}"><h2>{h}</h2>{b}</section>'
+def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
+MYBAG = {
+ 'Clothing': ['3 days of dry clothing'],
+ 'Water and food': ['3 days of water', 'Water filter', '3 days of food'],
+ 'Finding my way': ['Topographical map', 'Street map', 'Compass', 'Signal mirror'],
+ 'Shelter': ['Tarp and rope, to make an A-shaped tent', 'Reflective blanket'],
+ 'Fire': ['Striker (ferro rod)', 'Big lighter', 'Cotton balls coated in petroleum jelly', 'Dryer lint'],
+ 'Medical': ['CAT tourniquet (the one thing I always carry)', 'Wound packing kit', 'Gauze', 'Band-Aids', 'Antiseptic', 'Alcohol', 'Sutures'],
+}
+MYBAG_BODY = '<section class="g"><h2>What\u2019s in my bag</h2>' + checks(MYBAG) + '</section>'
+def bag_notes():
+    return ''.join([
+ sec('b-tq', 'The most important thing: a CAT tourniquet', '<p>CAT stands for Combat Application Tourniquet. A person can bleed to death in minutes, long before an ambulance finds a back road, so this is the item I won\u2019t drive without.</p>' + ul('Buy a genuine one from an authorized seller. Counterfeits have snapped in use.', 'Keep it dry and out of the sun, somewhere you can reach from the driver\u2019s seat. The bottom of the bag is too far away.', 'It goes on an arm or leg, 2 to 3 inches above the wound and never on a joint. Write down the time, and don\u2019t take it off.', 'Practice before you need it. A free <a href="https://www.stopthebleed.org/">Stop the Bleed</a> class covers tourniquets and wound packing. The steps are in <a href="/medical-survival-guide/#m-bleed">severe bleeding</a>.')),
+ sec('b-tent', 'How to make an A-shaped tent from a tarp and rope', '<ol><li>Pick level ground away from dead limbs, dry creek beds and low spots.</li><li>Tie the rope tight between two trees, about waist high. Lower holds heat better.</li><li>Drape the tarp over the rope so both sides hang evenly, like the letter A.</li><li>Pull the corners out and stake them down. Rocks or logs work if you have no stakes.</li><li>Point the open ends away from the wind.</li><li>Pile leaves, pine boughs or your floor mats inside. Cold ground steals heat fast.</li></ol><p>No trees? Tie one end to the vehicle. The reflective blanket goes around you, or under the tarp to bounce heat back. Never burn anything inside the tent.</p>'),
+ sec('b-fire', 'Fire starters that cost almost nothing', ul('<b>Cotton balls and petroleum jelly.</b> Work the jelly into a cotton ball and store them in a small tin or bag. Pull one apart to fluff it before you light it.', '<b>Dryer lint.</b> Use lint from cotton loads. Lint from synthetic fabric melts more than it burns. Keep it dry.', '<b>A striker still works wet,</b> and it never runs out of fuel. Practice at home, because it takes a little skill.') + '<p class="care"><b>Don\u2019t leave the lighter in a hot car.</b> BIC says never to expose its lighters to heat above 122\u00b0F or long sunlight, and a parked car can pass that in summer. Bring it inside in hot months and leave the striker in the bag.</p>'),
+ sec('b-med', 'Using the medical supplies', ul('<b>Splints:</b> I was taught to make these from what\u2019s on hand. Splint the limb the way you found it, with padding, long enough to reach the joints above and below. Tie it snug, not tight, and check the fingers or toes every 15 minutes. See <a href="/medical-survival-guide/#m-fracture">broken bones and sprains</a>.', '<b>Alcohol and antiseptic</b> are for your hands, your tools and the skin around a wound. Rinse the inside of a wound with plenty of clean water.', '<b>Sutures</b> are only for people trained to use them. Closing a dirty wound traps the germs inside. Most people should pack closure strips instead.')),
+ sec('b-care', 'Taking care of a bag that lives in a car', ul('Check it every spring and fall. Swap the clothes for the season, and seal them in plastic bags so they stay dry.', 'Heat ruins medicine and shortens the life of food and water, so rotate them often. In winter, leave room in water bottles for freezing.', 'Water is heavy, about 8 pounds a gallon. Keep the 3-day supply in the vehicle, and carry what you can plus the filter if you have to walk.', 'Know how to read the maps and compass before the phone dies.')),
+ ])
+
 DESERT_KIT = {
  'Water first': ['At least 1 gallon per person per day, 2 if you\u2019ll be hiking', 'A 5-gallon container of backup water in the vehicle', 'Electrolyte packets and salty snacks'],
  'Shade and clothing': ['Tarp or reflective sunshade, with cord', 'Wide-brimmed hat and sunglasses', 'Loose, light-colored long sleeves and pants', 'Sturdy shoes', 'Sunscreen', 'Warm layer and blanket for the night'],
@@ -116,8 +136,6 @@ DESERT_KIT = {
  'The vehicle': ['Full tank of gas', 'Good spare tire, jack and lug wrench', 'Jumper cables or jump starter', 'Shovel and traction boards or floor mats', 'Extra water for the radiator', 'Paper map'],
  'Health': ['First aid kit with tweezers', 'Prescription medicine, kept cool', 'Food that won\u2019t melt'],
 }
-def sec(i, h, b): return f'<section class="g" id="{i}"><h2>{h}</h2>{b}</section>'
-def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 DESERT = '<div class="warn"><strong>Call or text 911 as soon as you know you\u2019re in trouble.</strong> Don\u2019t wait until the water is gone. Many desert areas have no cell service, so bring a satellite messenger.</div>' + ''.join([
  sec('d-core', 'The two things I was taught first', '<p>I learned these as a kid in Nevada, in the U.S. Naval Sea Cadet Corps and in local survival training for youth. If you forget the rest of this page, remember these.</p><ol><li><b>When you\u2019re lost, stay put.</b> Searchers start where you were last known to be. Every mile you wander makes their search bigger and uses up your water. Find shade, make yourself easy to see, and signal in threes: three whistle blasts, three flashes, three fires.</li><li><b>Shelter, water, food. In that order.</b> In the desert, shelter means shade, and the heat can kill you in hours. Water comes next, because you have days at most. Food comes last, because most healthy adults can go weeks without it.</li></ol><p>The one time to move is when staying is the danger, like a wash that could flood.</p>'),
  sec('d-stuck', 'If your car breaks down', ul('<b>Stay with the vehicle.</b> It gives you shelter, and it\u2019s much easier to find than a person on foot. Walking out in the heat is how people die.', 'Raise the hood, set out triangles or flares, and lay something bright on the roof.', 'Hang a tarp or blanket off the side for shade. A closed car gets hotter than the air outside, so don\u2019t sit in it with the windows up.', 'Sit on a seat cushion or mat instead of the bare ground, which can be far hotter than the air.', 'At night, use flashlights or headlights in short bursts when you see a car or aircraft.')),
@@ -181,6 +199,15 @@ def pages(kit, sp30, sp90, fam):
         'Most emergencies you\u2019ll ever have in a car are small ones: a dead battery, a flat, three hours stuck on an icy highway. This kit fits in one bin in the trunk.',
         checks(CAR) + '<section class="g"><h2>If you\u2019re stuck</h2><ul><li>Stuck in snow: stay with the car, where searchers can find you. Clear snow away from the tailpipe before you run the engine, run it only in short stretches, and crack a window. A blocked tailpipe fills the car with <a href="/power-outage-checklist/#g-co">carbon monoxide</a>.</li><li>Never drive through flood water or around barricades. See <a href="/flood-safety-checklist/">flood safety</a>.</li><li>If a power line falls on the car, stay inside until a trained person removes it.</li></ul></section>',
         ['car', 'cold'], 'car-emergency-kit-checklist', '', 'Car Emergency Kit')
+    bn = bag_notes()
+    add('get-home-bag-checklist', 'Get Home Bag Checklist: What I Keep in My Vehicle', 'Get Home Bag: What I Keep in My Vehicle',
+        'What an Army veteran keeps in his vehicle: 3 days of supplies, tarp shelter, fire starters, maps and a CAT tourniquet. Free printable get home bag checklist.',
+        'I was taught to always keep a preparedness bag in the vehicle with 3 days of supplies. If the roads close or the car quits, it gets you home. This is what I carry in mine.',
+        MYBAG_BODY + bn + qa([
+          ('How is this different from a car emergency kit?', 'A <a href="/car-emergency-kit-checklist/">car emergency kit</a> fixes the car: jumper cables, tire tools, a shovel. This bag takes care of you if the car can\u2019t be fixed. Keep both.'),
+          ('How is it different from a bug out bag?', 'A <a href="/bug-out-bag-checklist/">bug out bag</a> stays at home for when you have to leave. This one stays in the vehicle for when you have to get back.'),
+          ('Should I walk or stay put?', 'If you\u2019re lost or stuck somewhere remote, stay with the vehicle, because that\u2019s where searchers look. Walk only when you know the way and it\u2019s safe.')]),
+        ['stb', 'ready', 'car'], 'get-home-bag-checklist', '', 'Get Home Bag', pdfbody=MYBAG_BODY + bn)
     add('first-aid-kit-checklist', 'Survival First Aid Kit Checklist (Free PDF)', 'Survival First Aid Kit Checklist',
         'Free printable first aid kit checklist for home and survival: medicines, wound care, bleeding control, splints and tools, with notes on what to skip.',
         'A store-bought kit is mostly small bandages. This list builds one that can handle a deep cut, a broken wrist or a week of stomach flu when the roads are closed.',
@@ -243,7 +270,7 @@ def pages(kit, sp30, sp90, fam):
         DESERT + DESERT_LIST, ['deva', 'moja', 'tuma', 'cdch'], 'desert-survival-guide', '', 'Desert Survival')
     return P
 
-GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list', '90-day-emergency-supply-list', 'bug-out-bag-checklist', 'car-emergency-kit-checklist', 'first-aid-kit-checklist']),
+GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list', '90-day-emergency-supply-list', 'bug-out-bag-checklist', 'get-home-bag-checklist', 'car-emergency-kit-checklist', 'first-aid-kit-checklist']),
           ('Plans and charts', ['family-emergency-plan-template', 'emergency-water-storage']),
           ('Storm guides', ['power-outage-checklist', 'tornado-safety-checklist', 'winter-storm-checklist', 'flood-safety-checklist']),
           ('Survival guides', ['medical-survival-guide', 'off-grid-survival-guide', 'desert-survival-guide', 'natural-medicine-guide'])]
