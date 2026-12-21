@@ -271,6 +271,7 @@ figure.ill{--tp:#5f8f6f;--nt:#0a0b1c;--in:#14162e}
 .doc .bagpics .p-gear{grid-column:1/-1} .doc .bagpics .p-gear img{aspect-ratio:4/3}
 .doc .bagpics .p-food img{object-position:50% 78%}
 .doc .bagpics figcaption{padding:10px 12px;font-size:15px;line-height:1.35;color:var(--muted)}
+@media(max-width:699px){.doc .bagpics .p-crank{grid-column:1/-1}.doc .bagpics .p-crank img{aspect-ratio:10/9}}
 @media(min-width:700px){.doc .bagpics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .doc ul.shop{list-style:none;padding:0;margin:0}
 .doc ul.shop li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
