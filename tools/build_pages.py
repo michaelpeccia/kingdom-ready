@@ -121,7 +121,7 @@ MYBAG = {
  'Fire': ['2 flint strikers', 'Waterproof matches', 'Bic lighter', 'Butane torch', 'Dryer lint', 'Cotton balls coated in petroleum jelly'],
  'Tools': ['Glock field knife', 'Survival knife', 'Folding buck-style knife', 'Knife sharpener', 'Folding shovel', 'Rechargeable flashlight, aluminum body'],
  'Finding my way and being found': ['Road atlas, kept in the trunk', 'Map compass with a magnifier and ruler', 'Emergency mirror', 'Whistle', 'Handheld Baofeng ham radio'],
- 'Medical pack, on the back of my driver\u2019s seat': ['Tourniquet, from Refuge Medical', 'Wound packing kit', 'Large emergency bandage', 'Trauma shears, for cutting clothing away from a wound', '3 rolls of gauze in different sizes', 'Square gauze and compress pads', 'Medical tape', 'ACE bandage', 'Curad bleeding control spray', 'Band-Aids in different sizes', 'Liquid bandage', 'Decolorized iodine', 'Alcohol', 'Antibiotic cream', 'Ibuprofen and Tylenol', 'Athlete\u2019s foot cream', 'Small suture kit'],
+ 'Medical pack, on the back of my driver\u2019s seat': ['Tourniquet, from Refuge Medical', 'Wound packing kit', 'Large emergency bandage', 'Trauma shears, for cutting clothing away from a wound', '3 rolls of gauze in different sizes', 'Square gauze and compress pads', 'Medical tape', 'ACE bandage', 'Curad bleeding control spray', 'Band-Aids in different sizes', 'Liquid bandage', 'Decolorized iodine', 'Alcohol', 'Antibiotic cream', 'Ibuprofen and Tylenol', 'Athlete\u2019s foot cream', 'Small suture kit', 'Pocket first aid handbook'],
  'Staying clean': ['Antibacterial wipes and moist towelettes', 'Bar of soap', 'Deodorant', 'Body powder', 'Toilet paper', 'Gallon and quart zip bags', 'Earplugs'],
  'For the spirit': ['Bible'],
 }
