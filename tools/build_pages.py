@@ -223,12 +223,26 @@ GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list
           ('Survival guides', ['medical-survival-guide', 'off-grid-survival-guide', 'natural-medicine-guide'])]
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Kingdom Life Works LLC', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'michael@kingdomlifeworks.com'}
+ME = {'@type': 'Person', '@id': SITE + '/about/#michael', 'name': 'Michael Ben Yah', 'url': SITE + '/about/', 'jobTitle': 'Founder of Kingdom Ready', 'description': 'U.S. Army veteran in the Tulsa, Oklahoma area', 'worksFor': {'@id': SITE + '/#org'}}
+TOP = ('survival-pdfs', 'about')
+ABOUT = '''<section class="g"><h2>Who I am</h2>
+<p>I\u2019m Michael Ben Yah. I served in the U.S. Army, and I live in the Tulsa, Oklahoma area, where tornado warnings and ice storms are part of the calendar.</p>
+<p>I made Kingdom Ready so a regular family can get prepared without fear, without a big budget and without sorting through a hundred websites. You can start tonight with what\u2019s already in your pantry.</p></section>
+<section class="g"><h2>Why \u201cprepared, not afraid\u201d</h2>
+<p>My faith is the reason I prepare. In Genesis 41, Joseph stored grain in the good years, and it fed Egypt and the lands around it when the famine came. He wasn\u2019t hiding from the world. He had enough to share.</p>
+<p>That\u2019s why the lists here have a line for extra to give a neighbor or a widow who isn\u2019t ready. You don\u2019t have to share my faith to use any of this. Everyone is welcome.</p></section>
+<section class="g"><h2>Where the information comes from</h2>
+<p>The storm, water and first aid guides are drawn from sources like Ready.gov, the National Weather Service, the CDC, the EPA and the Red Cross, and the pages link to them so you can check for yourself. The natural medicine guide says plainly which remedies have good support, which don\u2019t, and which ones to skip.</p>
+<p>This is general information. It doesn\u2019t replace a doctor, hands-on training or your local officials. If you find a mistake, please <a href="mailto:michael@kingdomlifeworks.com">email me</a> so I can fix it.</p></section>
+<section class="g"><h2>How it stays free</h2>
+<p>The checklists, guides and PDFs cost nothing and ask for no email. Kingdom Ready is made by my company, Kingdom Life Works LLC. Some links on the gear page earn a small commission when you buy, at no extra cost to you.</p></section>
+<section class="g"><h2>Start here</h2><div class="cards"><a class="card" href="/72-hour-kit-checklist/"><b>72-Hour Kit</b><span>The first thing to put together</span></a><a class="card" href="/family-emergency-plan-template/"><b>Family Emergency Plan</b><span>Fill it in at the kitchen table</span></a><a class="card" href="/tornado-safety-checklist/"><b>Tornado Safety</b><span>Watch, warning and where to shelter</span></a><a class="card" href="/survival-pdfs/"><b>Free PDFs</b><span>Print the whole binder</span></a></div></section>'''
 def shell(slug, title, h1, desc, lead, body, extra=''):
     url = f'{SITE}/{slug}/'
-    ld = {'@context': 'https://schema.org', '@graph': [ORG,
-        {'@type': 'Article' if slug != 'survival-pdfs' else 'CollectionPage', 'headline': h1, 'name': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': SITE + '/share.png', 'dateModified': TODAY.isoformat(), 'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kingdom Ready', 'item': SITE + '/'}] + ([{'@type': 'ListItem', 'position': 2, 'name': 'Free Survival PDFs', 'item': SITE + '/survival-pdfs/'}, {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}] if slug != 'survival-pdfs' else [{'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}])}]}
-    crumb = '<a href="/">Home</a> / ' + ('<a href="/survival-pdfs/">Free PDFs</a> / ' if slug != 'survival-pdfs' else '') + f'<span>{esc(h1)}</span>'
+    ld = {'@context': 'https://schema.org', '@graph': [ORG, ME,
+        {'@type': {'survival-pdfs': 'CollectionPage', 'about': 'AboutPage'}.get(slug, 'Article'), 'headline': h1, 'name': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': SITE + '/share.png', 'dateModified': TODAY.isoformat(), 'author': {'@id': SITE + '/about/#michael'}, 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kingdom Ready', 'item': SITE + '/'}] + ([{'@type': 'ListItem', 'position': 2, 'name': 'Free Survival PDFs', 'item': SITE + '/survival-pdfs/'}, {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}] if slug not in TOP else [{'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}])}]}
+    crumb = '<a href="/">Home</a> / ' + ('<a href="/survival-pdfs/">Free PDFs</a> / ' if slug not in TOP else '') + f'<span>{esc(h1)}</span>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -253,7 +267,7 @@ def shell(slug, title, h1, desc, lead, body, extra=''):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body class="doc">
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><span>Kingdom Ready</span></a><nav><a href="/survival-pdfs/">Free PDFs</a><a href="/">Open the app</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><span>Kingdom Ready</span></a><nav><a href="/survival-pdfs/">Free PDFs</a><a href="/about/">About</a><a href="/">Open the app</a></nav></div></header>
 <main class="wrap">
 <p class="crumb">{crumb}</p>
 <h1>{esc(h1)}</h1>
@@ -264,7 +278,7 @@ def shell(slug, title, h1, desc, lead, body, extra=''):
 <footer><div class="wrap">
 <p>Kingdom Ready: Survival Prep is made by Kingdom Life Works LLC in Oklahoma.</p>
 <p>This is general preparedness information, not professional or medical advice. In an emergency call 911, and always follow your local officials.</p>
-<p><a href="/">Home</a> <a href="/survival-pdfs/">Free survival PDFs</a> <a href="/privacy.html">Privacy policy</a> <a href="mailto:michael@kingdomlifeworks.com">Email us</a></p>
+<p><a href="/">Home</a> <a href="/about/">About</a> <a href="/survival-pdfs/">Free survival PDFs</a> <a href="/privacy.html">Privacy policy</a> <a href="mailto:michael@kingdomlifeworks.com">Email us</a></p>
 </div></footer>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{{}}));
 // The Android app can't open PDFs, so it doesn't show the buttons.
@@ -346,7 +360,7 @@ def main():
         rel = ([s for s in grp if s != p['slug']] + ['72-hour-kit-checklist', 'family-emergency-plan-template', 'emergency-water-storage', '30-day-emergency-supply-list'])
         rel = [s for i, s in enumerate(rel) if s not in rel[:i] and s != p['slug']][:4]
         tail = '<section class="g"><h2>Read next</h2><div class="cards">' + ''.join(f'<a class="card" href="/{s}/"><b>{esc(by[s]["short"])}</b><span>{esc(by[s]["desc"].split(": ")[0] if False else by[s]["h1"])}</span></a>' for s in rel) + '</div></section>'
-        tail += '<p class="sm">Sources: ' + ', '.join(f'<a href="{S[k][1]}">{esc(S[k][0])}</a>' for k in p['sources']) + f'. Updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>'
+        tail += '<p class="sm">Put together by <a href="/about/">Michael Ben Yah</a>, U.S. Army veteran in the Tulsa, Oklahoma area. Sources: ' + ', '.join(f'<a href="{S[k][1]}">{esc(S[k][0])}</a>' for k in p['sources']) + f'. Updated {TODAY:%B} {TODAY.day}, {TODAY.year}.</p>'
         d = ROOT / p['slug']; d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(shell(p['slug'], p['title'], p['h1'], p['desc'], esc(p['lead']), p['body'] + tail, extra), encoding='utf-8')
     # hub
@@ -364,7 +378,11 @@ def main():
     (ROOT / 'survival-pdfs' / 'index.html').write_text(shell('survival-pdfs', 'Free Survival PDFs: Printable Prepper Checklists', 'Free Survival PDFs and Printable Checklists',
         f'{len(made)} free survival PDFs to print: 72-hour kit, 30 and 90-day supplies, bug out bag, car kit, first aid, water, storms and a family plan. No sign-up.',
         'Print them, put them in a binder and share them with a neighbor. No email and no sign-up.', hub, ex), encoding='utf-8')
-    slugs = ['survival-pdfs'] + [s for _, g in GROUPS for s in g]
+    (ROOT / 'about').mkdir(exist_ok=True)
+    (ROOT / 'about' / 'index.html').write_text(shell('about', 'About Michael Ben Yah and Why This Is Free', 'About Kingdom Ready',
+        'Kingdom Ready was made by Michael Ben Yah, a U.S. Army veteran in the Tulsa, Oklahoma area, to help families prepare for storms and hard times without fear.',
+        'Free emergency prep for regular families, made in Oklahoma by an Army veteran.', ABOUT), encoding='utf-8')
+    slugs = ['about', 'survival-pdfs'] + [s for _, g in GROUPS for s in g]
     # styles: the app's own, plus the page layout
     (ROOT / 'pages.css').write_text('/* Built by tools/build_pages.py from the styles in index.html. */\n' + re.search(r'<style>(.*?)</style>', src, re.S).group(1) + (ROOT / 'tools' / 'pages-extra.css').read_text(), encoding='utf-8')
     urls = [('/', None)] + [(f'/{s}/', None) for s in slugs]
@@ -372,7 +390,7 @@ def main():
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     # home page link list, and the offline list in sw.js
     ix = (ROOT / 'index.html').read_text(encoding='utf-8')
-    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else "Free Survival PDFs"}</a></li>' for s in slugs)
+    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else {"about": "About Kingdom Ready"}.get(s, "Free Survival PDFs")}</a></li>' for s in slugs)
     ix, n = re.subn(r'(<!-- PAGES:START -->).*?(<!-- PAGES:END -->)', lambda m: m.group(1) + f'<ul class="more">{links}</ul>' + m.group(2), ix, flags=re.S); assert n == 1
     (ROOT / 'index.html').write_text(ix, encoding='utf-8')
     sw = (ROOT / 'sw.js').read_text()
