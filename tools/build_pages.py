@@ -227,6 +227,8 @@ ME = {'@type': 'Person', '@id': SITE + '/about/#michael', 'name': 'Michael Ben Y
 TOP = ('survival-pdfs', 'about')
 ABOUT = '''<section class="g"><h2>Who I am</h2>
 <p>I\u2019m Michael Ben Yah. I served in the U.S. Army, and I live in the Tulsa, Oklahoma area, where tornado warnings and ice storms are part of the calendar.</p>
+<p>I grew up in the Nevada desert, and that\u2019s where I got most of my survival and preparedness training. The Army added basic survival training on top of it.</p>
+<p>I\u2019ll be straight with you: I\u2019ve trained for this, but I\u2019ve never had to survive for real. I hope I never do, and I hope you never do either. That\u2019s the point of training. You learn it on a good day so it\u2019s there on a bad one.</p>
 <p>I made Kingdom Ready so a regular family can get prepared without fear, without a big budget and without sorting through a hundred websites. You can start tonight with what\u2019s already in your pantry.</p></section>
 <section class="g"><h2>Why \u201cprepared, not afraid\u201d</h2>
 <p>My faith is the reason I prepare. In Genesis 41, Joseph stored grain in the good years, and it fed Egypt and the lands around it when the famine came. He wasn\u2019t hiding from the world. He had enough to share.</p>
