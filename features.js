@@ -203,6 +203,8 @@ function renderFam(){
      Amazon's rules for apps don't allow its pages inside an app like this one.
    - For a brand program (ReadyWise, EcoFlow, LifeStraw...), paste your
      affiliate link into that item's "link". Those show everywhere.
+   - webOnly: true keeps a brand link on the website and out of the Play app.
+     Remove it once that brand confirms links are allowed inside an app.
    An item with nothing to link to stays hidden, and the whole section stays
    hidden until at least one item has a link. */
 const SHOP = {
@@ -212,6 +214,9 @@ const SHOP = {
     {name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', amazon: 'gravity water filter system', link: ''},
     {name: 'Personal water filter straw', why: 'For every go-bag.', amazon: 'personal water filter straw', link: ''},
     {name: 'Emergency food supply', why: 'Long shelf life meals for the 30 and 90-day lists.', amazon: 'emergency food supply bucket 25 year', link: ''},
+    {name: 'BLUETTI Elite 30 V2 (small power station)', why: '288Wh, 600W output. For phones, lights, radios and small electronics. A good first step for a 30-day kit.', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
+    {name: 'BLUETTI Elite 100 V2 + 200W Solar (medium)', why: '1,024Wh, 1,800W output, with a 200W solar panel so it can recharge from the sun in a long outage. Check shipping dates before you order.', link: 'https://tidd.ly/4Ddpil4', webOnly: true},
+    {name: 'BLUETTI Elite 200 V2 (large)', why: '2,080Wh, 2,600W output. For a refrigerator and other larger loads. Solar panels sold separately. Check shipping dates before you order.', link: 'https://tidd.ly/4li99nX', webOnly: true},
     {name: 'Solar generator (portable power station)', why: 'Runs lights, phones, a fan or a CPAP indoors with no fumes.', amazon: 'portable power station solar generator', link: ''},
     {name: 'Battery-backup carbon monoxide detector', why: 'One near every bedroom, especially if you run a generator or wood stove.', amazon: 'carbon monoxide detector battery', link: ''},
     {name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', amazon: 'first aid kit trauma', link: ''},
@@ -225,13 +230,13 @@ function renderGear(){
   host.innerHTML = '';
   let shown = 0;
   SHOP.items.forEach(it => {
-    let url = it.link;
+    let url = it.webOnly && native() ? '' : it.link;
     if (!url && SHOP.amazonTag && !native() && it.amazon)
       url = 'https://www.amazon.com/s?k=' + encodeURIComponent(it.amazon) + '&tag=' + encodeURIComponent(SHOP.amazonTag);
     if (!url) return;
     const a = el('a', 'card');
     a.href = url; a.target = '_blank'; a.rel = 'sponsored noopener';
-    a.append(el('h3', null, it.name), el('p', null, it.why), el('span', 'go', 'See options →'));
+    a.append(el('h3', null, it.name), el('p', null, it.why), el('span', 'go', it.link ? 'Check current price →' : 'See options →'));
     host.append(a); shown++;
   });
   sec.hidden = !shown;

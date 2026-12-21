@@ -200,6 +200,10 @@ mobile app.
 | LifeStraw | Water filters | LifeStraw affiliate page |
 | Survival Frog | Prep gear | Awin |
 
+**BLUETTI (Awin, approved December 2026):** three links are in, marked
+`webOnly: true` so they stay out of the Play app. When BLUETTI confirms links are
+allowed inside an app, delete `, webOnly: true` from those three lines.
+
 To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
 
 ---
