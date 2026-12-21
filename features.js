@@ -223,9 +223,9 @@ const SHOP = {
     {id: 'aid', name: 'First Aid and Safety', sub: 'Trauma kit and CO alarm', img: 'cat-aid.svg'}
   ],
   items: [
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', code: 'AFFSALE', deal: '$8 off orders under $1,000', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
     {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', code: 'ELITE5OFF', deal: '5% off', webOnly: true},
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', code: 'AFFSALE', deal: '$8 off orders under $1,000', webOnly: true},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', webOnly: true},
     {cat: 'power', name: 'More solar generators', why: 'Compare other portable power stations. They run indoors with no fumes.', img: 'power-any.svg', amazon: 'portable power station solar generator', link: ''},
     {cat: 'water', name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', img: 'water-filter.svg', amazon: 'gravity water filter system', link: ''},
     {cat: 'water', name: 'Personal water filter straw', why: 'For every go-bag.', img: 'water-straw.svg', amazon: 'personal water filter straw', link: ''},
