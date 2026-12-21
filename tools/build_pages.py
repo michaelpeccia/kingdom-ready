@@ -115,7 +115,7 @@ def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 MYBAG = {
  'The bag': ['Tactical backpack (mine is from Tacticon Armament)', 'Built-in water bladder with a drinking tube'],
  'Water': ['Metal water bottle I can boil water in', 'Sawyer water filter kit with carry bags'],
- 'Food, about 3 days': ['Dried beef', 'Canned tuna and fish fillets', 'Nuts and trail mix', 'Protein bars and fruit bars', 'Coffee packets', 'MRE food warmers', 'Sterno canned heat'],
+ 'Food, about 3 days': ['Dried beef', 'Canned tuna and fish fillets', 'Nuts and trail mix', 'Protein bars and fruit bars', 'Can opener', 'Coffee packets', 'MRE food warmers', 'Sterno canned heat'],
  'Clothing': ['3 pairs of underwear', '3 pairs of socks', '2 pairs of pants', '1 pair of shorts', 'Foldable rain jacket', '2 ponchos', 'Beanie and baseball cap', '2 bandanas', 'Hand warmers'],
  'Shelter': ['Tarp, 8 by 10 feet', '2 bundles of paracord, about 50 feet each', 'Reflective emergency sleeping bag', 'Mylar rescue blanket'],
  'Fire': ['2 flint strikers', 'Waterproof matches', 'Bic lighter', 'Butane torch', 'Dryer lint', 'Cotton balls coated in petroleum jelly'],
