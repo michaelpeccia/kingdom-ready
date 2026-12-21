@@ -31,5 +31,17 @@
 .doc ul.dl li{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:none;padding:14px 0;margin:0;border-bottom:1px solid var(--line)}
 .doc ul.dl span{display:block;color:var(--muted);font-size:16px;max-width:64ch} .doc ul.dl .btn{flex:none}
 .doc footer{border-top:1px solid var(--line)}
+/* photos and shop links on the get home bag page */
+.doc .bagpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.doc .bagpics figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.doc .bagpics img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.doc .bagpics .p-gear{grid-column:1/-1} .doc .bagpics .p-gear img{aspect-ratio:4/3}
+.doc .bagpics .p-food img{object-position:50% 78%}
+.doc .bagpics figcaption{padding:10px 12px;font-size:15px;line-height:1.35;color:var(--muted)}
+@media(min-width:700px){.doc .bagpics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.doc ul.shop{list-style:none;padding:0;margin:0}
+.doc ul.shop li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
+.doc ul.shop a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--gold)}
+@media print{.doc ul.shop a,.doc #b-shop{display:none!important}}
 @media print{.doc .top,.doc .acts,.doc .toc,.doc .cards{display:none!important}.doc .bx{border-color:#000}.doc ul.ck b{color:#000}}
 @media(max-width:480px){.doc .tbl table{font-size:14.5px}.doc .tbl td,.doc .tbl th{padding:7px 6px}.doc .card h3{margin-top:0}}

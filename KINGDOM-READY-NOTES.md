@@ -249,6 +249,12 @@ Check it once a month. **Performance** shows what people searched to find you.
 - Ask churches, county emergency managers, homeschool groups and preppers you know
   to link to the free PDFs page.
 
+### My bag page
+
+`/get-home-bag-checklist/` shows the photos in `img/gobag/`. When you buy something
+from the "next store trip" list, tell Claude, or move it from `BAG_NEXT` to `MYBAG`
+in `tools/build_pages.py` and rebuild.
+
 ### Changing a list, page or PDF
 
 Edit the list in `index.html` (bug out bag and car kit are at the top of

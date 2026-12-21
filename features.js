@@ -376,7 +376,7 @@ document.addEventListener('click', e => {
   if (history.state && history.state.krFromHome){ e.preventDefault(); history.back(); }
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest('a.tile');
+  const t = e.target.closest && e.target.closest('a.tile[href^="#"]');
   if (!t || t.getAttribute('href')[0] !== '#') return;
   e.preventDefault();
   history.pushState({krFromHome: true}, '', t.getAttribute('href'));
