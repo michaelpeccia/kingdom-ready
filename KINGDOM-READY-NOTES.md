@@ -204,13 +204,13 @@ mobile app.
 `webOnly: true` so they stay out of the Play app. When BLUETTI confirms links are
 allowed inside an app, delete `, webOnly: true` from those three lines.
 
-**Modern Roots Life (own program, approved December 2026, 20%):** 27 products in
+**Modern Roots Life (own program, approved December 2026, 20%):** 28 products in
 five categories, marked `webOnly: true` until they confirm links are allowed in an
 app. Dashboard: modernrootslife.bixgrow.com. Orders from family don't count.
 Pictures are our own drawings (`tools/make_wellness_art.py`), because their terms
 need written permission to use their photos. Held back, not listed: Thyroid
-Support, both Men's Performance products, Pressure In My Veins lotion, Detox BOMB
-and Bug BACK lotion.
+Support, both Men's Performance products, Pressure In My Veins lotion and
+Bug BACK lotion.
 
 To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
 Set `brand` to the company name and the disclosure at the top adds it by itself.

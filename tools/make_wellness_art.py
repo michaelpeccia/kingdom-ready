@@ -21,6 +21,7 @@ M={
 'bugs':''.join(f'<rect x="-7" y="-4" width="14" height="8" rx="4" transform="translate({x} {y}) rotate({r})" fill="{c}"/>' for x,y,r,c in((-8,-8,30,'#3fae74'),(8,-5,-40,'#1f7a4c'),(-5,8,-20,'#1f7a4c'),(9,10,25,'#3fae74'))),
 'seeds':''.join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="6.500" transform="rotate({r} {x} {y})" fill="#8a5a34"/>' for x,y,r in((-10,-6,20),(1,-11,-15),(10,-3,30),(-4,4,-30),(6,10,10),(-12,11,40))),
 'tooth':'<path d="M-13 -9Q-9 -18 0 -13Q9 -18 13 -9Q14 0 8 6L6 17Q3 18 0 5Q-3 18 -6 17L-8 6Q-14 0 -13 -9z" fill="#4aa7a2"/>',
+'coal':'<path d="M-16 8L-12 -5L-2 -9L4 2L0 12L-11 13z" fill="#2c303a"/><path d="M1 11L5 0L14 -3L18 7L11 13z" fill="#4a4f5c"/><path d="M-3 -11L4 -17L12 -12L10 -5L5 -2z" fill="#3a3f4a"/>',
 'cap':'<g transform="rotate(40)"><rect x="-17" y="-8" width="34" height="16" rx="8" fill="#d8dde6"/><path d="M0 -8H9A8 8 0 0 1 9 8H0z" fill="#8f9aa8"/></g>',
 'scoop':'<path d="M-15 -2H9A12 12 0 0 1 -15 -2z" fill="#a97b50"/><path d="M8 -1L19 -9" stroke="#a97b50" stroke-width="4" stroke-linecap="round"/><path d="M-12 -4Q-3 -17 6 -4z" fill="#d9b88f"/>',
 'leaf':leaf(0,18,-22,'#3f8a4c',.85)+leaf(1,18,24,'#62ad62',.75),
@@ -41,7 +42,7 @@ def big(m): return f'<g transform="translate(248 128) scale(1.9)" opacity=".95">
 for n,bg,f,m,c in [
 ('mrl-salt',N,pouch,'salt','#5f8fb5'),('mrl-adrenal',N,pouch,'citrus','#f08a2c'),('mrl-camu',N,pouch,'berry','#c22f45'),('mrl-collagen',N,pouch,'scoop','#a97b50'),
 ('mrl-electro',V,pouch,'drop','#3d9fdb'),('mrl-potassium',V,pouch,'k','#6a55a0'),('mrl-mag-night',V,bottle,'moon','#5a62a8'),('mrl-mag-day',V,bottle,'sun','#e8a02c'),('mrl-b',V,pouch,'b','#a8455e'),('mrl-cod',V,bottle,'fish','#3f7fb5'),('mrl-copper',V,bottle,'hex','#c4703a'),('mrl-wheat',V,bottle,'wheat','#c98a1f'),
-('mrl-biotic',G,pouch,'bugs','#1f7a4c'),('mrl-digest',G,bottle,'gut','#c4607a'),('mrl-fiber',G,pouch,'seeds','#8a5a34'),('mrl-oral',G,pouch,'tooth','#4aa7a2'),('mrl-caps',G,pouch,'cap','#8f9aa8')]:
+('mrl-biotic',G,pouch,'bugs','#1f7a4c'),('mrl-digest',G,bottle,'gut','#c4607a'),('mrl-fiber',G,pouch,'seeds','#8a5a34'),('mrl-oral',G,pouch,'tooth','#4aa7a2'),('mrl-detox',G,pouch,'coal','#3a3f4a'),('mrl-caps',G,pouch,'cap','#8f9aa8')]:
     svg(n,bg,f(112,198,1.35,m,c)+big(m))
 for n,m,c in [('mrl-mint','mint','#3aa58a'),('mrl-rosemary','rosemary','#6a9a5c'),('mrl-lemon','lemon','#f2c830'),('mrl-frank','dove','#b98a3a')]:
     svg(n,L,jar(112,192,1.5,m,c)+big(m))
