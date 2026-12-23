@@ -218,6 +218,10 @@ function renderFam(){
 const WELL = 'These are foods and supplements, not medicine. The FDA has not evaluated them, and they are not meant to diagnose, treat, cure or prevent any disease. Talk to your doctor or pharmacist first if you take medicine, are pregnant or nursing, have a health condition, or are buying for a child. Never use them in place of emergency care or prescriptions.';
 const MRL = 'Modern Roots Life', MRL_URL = 'https://www.modernrootslife.com/products/', MRL_REF = '?bg_ref=yrBqBUq2J8';
 const SHOP = {
+  // Wide tiles at the bottom of the Gear page that open a whole store.
+  stores: [
+    {brand: MRL, name: 'Shop the Full Modern Roots Life Store', sub: 'Everything they carry, beyond what we list here →', img: 'cat-store.svg', link: 'https://www.modernrootslife.com/kingdomready', webOnly: true}
+  ],
   amazonTag: 'kingdomready-20',
   cats: [
     {id: 'power', name: 'Backup Power', sub: 'Power stations and solar', img: 'cat-power.svg', wide: true},
@@ -368,6 +372,12 @@ function renderGear(){
       el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
     page.append(wrap);
     after.after(page); after = page;
+  });
+  SHOP.stores.filter(gearUrl).forEach(st => {
+    const t = el('a', 'tile gcat wide');
+    t.href = gearUrl(st); t.target = '_blank'; t.rel = 'sponsored noopener';
+    t.append(gearPic(st.img), el('b', null, st.name), el('i', null, st.sub));
+    host.append(t);
   });
   sec.hidden = !live.length;
   const disc = $('gearDisclosure');

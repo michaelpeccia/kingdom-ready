@@ -60,4 +60,5 @@ svg('cat-nutri',N,pouch(70,178,.95,'salt','#5f8fb5')+pouch(160,178,1.05,'citrus'
 svg('cat-vits',V,bottle(74,198,1.2,'moon','#5a62a8')+bottle(160,198,1.4,'sun','#e8a02c')+bottle(246,198,1.2,'fish','#3f7fb5'))
 svg('cat-gut',G,pouch(92,198,1.3,'bugs','#1f7a4c')+bottle(220,198,1.4,'gut','#c4607a'))
 svg('cat-lotion',L,jar(104,196,1.35,'mint','#3aa58a')+jar(240,196,1.1,'lemon','#f2c830'))
+svg('cat-store',G,pouch(40,178,.8,'salt','#5f8fb5')+bottle(100,178,.85,'moon','#5a62a8')+jar(166,178,.75,'mint','#3aa58a')+pouch(230,178,.8,'berry','#c22f45')+bottle(286,178,.85,'fish','#3f7fb5'))
 svg('cat-packs',P,group(4,4,.9))

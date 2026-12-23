@@ -206,7 +206,8 @@ allowed inside an app, delete `, webOnly: true` from those three lines.
 
 **Modern Roots Life (own program, approved December 2026, 20%):** 28 products in
 five categories, marked `webOnly: true` until they confirm links are allowed in an
-app. Dashboard: modernrootslife.bixgrow.com. Orders from family don't count.
+app. Dashboard: modernrootslife.bixgrow.com.
+Whole-store link: www.modernrootslife.com/kingdomready (in `SHOP.stores`). Orders from family don't count.
 Pictures are our own drawings (`tools/make_wellness_art.py`), because their terms
 need written permission to use their photos. Held back, not listed: Thyroid
 Support, both Men's Performance products, Pressure In My Veins lotion and
