@@ -209,10 +209,14 @@ function renderFam(){
      Awin offers list; other codes can cost you the commission. To take one
      down, delete both from the item.
    - cat: which category the item goes in (the ids in SHOP.cats).
+   - note: on a category, a caution shown above its products.
    - img: its picture, in img/gear/. To use a real photo, add the photo to that
      folder and change the file name here.
    An item with nothing to link to stays hidden, a category with no items stays
    hidden, and the whole section stays hidden until at least one item has a link. */
+/* Shown on the supplement pages. */
+const WELL = 'These are foods and supplements, not medicine. The FDA has not evaluated them, and they are not meant to diagnose, treat, cure or prevent any disease. Talk to your doctor or pharmacist first if you take medicine, are pregnant or nursing, have a health condition, or are buying for a child. Never use them in place of emergency care or prescriptions.';
+const MRL = 'Modern Roots Life', MRL_URL = 'https://www.modernrootslife.com/products/', MRL_REF = '?bg_ref=yrBqBUq2J8';
 const SHOP = {
   amazonTag: 'kingdomready-20',
   cats: [
@@ -220,7 +224,12 @@ const SHOP = {
     {id: 'water', name: 'Clean Water', sub: 'Filters for home and go-bag', img: 'cat-water.svg'},
     {id: 'food', name: 'Food Storage', sub: 'Long shelf life meals', img: 'cat-food.svg'},
     {id: 'light', name: 'Light and Radio', sub: 'See and hear in the dark', img: 'cat-light.svg'},
-    {id: 'aid', name: 'First Aid and Safety', sub: 'Trauma kit and CO alarm', img: 'cat-aid.svg'}
+    {id: 'aid', name: 'First Aid and Safety', sub: 'Trauma kit and CO alarm', img: 'cat-aid.svg'},
+    {id: 'nutri', name: 'Nutrition Backup', sub: 'Salt, vitamin C and protein', img: 'cat-nutri.svg', wide: true, note: WELL},
+    {id: 'vits', name: 'Vitamins and Minerals', sub: 'Magnesium, B vitamins, cod liver oil', img: 'cat-vits.svg', note: WELL},
+    {id: 'gut', name: 'Digestion and Daily Care', sub: 'Fiber, probiotics, oral care', img: 'cat-gut.svg', note: WELL},
+    {id: 'lotion', name: 'Magnesium Lotions', sub: 'Small jars for home or bag', img: 'cat-lotion.svg', note: 'For external use only. Keep away from eyes and broken skin, and test a small spot first. Ask your doctor before using these if you are pregnant or for a young child.'},
+    {id: 'packs', name: 'Wellness Packages', sub: 'Bundles to start with', img: 'cat-packs.svg', note: WELL}
   ],
   items: [
     {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
@@ -233,7 +242,35 @@ const SHOP = {
     {cat: 'light', name: 'NOAA Weather Radio', spec: 'Hand-crank or battery', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
     {cat: 'light', name: 'Headlamps', why: 'Hands-free light, one per person.', img: 'light-headlamp.svg', amazon: 'LED headlamp rechargeable', link: ''},
     {cat: 'aid', name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', img: 'aid-kit.svg', amazon: 'first aid kit trauma', link: ''},
-    {cat: 'aid', name: 'Carbon monoxide detector', spec: 'With battery backup', why: 'One near every bedroom, especially if you run a generator or wood stove.', img: 'aid-co.svg', amazon: 'carbon monoxide detector battery', link: ''}
+    {cat: 'aid', name: 'Carbon monoxide detector', spec: 'With battery backup', why: 'One near every bedroom, especially if you run a generator or wood stove.', img: 'aid-co.svg', amazon: 'carbon monoxide detector battery', link: ''},
+    // Modern Roots Life (approved December 2026, 20%). Website only until they confirm links are allowed in an app.
+    {cat: 'nutri', brand: MRL, name: 'Salt of Life Sea Salt', spec: 'High mineral sea salt', why: 'Salt keeps for years when it stays dry. For cooking and seasoning stored food.', img: 'mrl-salt.svg', link: MRL_URL + 'saltoflife' + MRL_REF, webOnly: true},
+    {cat: 'nutri', brand: MRL, name: 'Adrenal Cocktail', spec: 'Powder or capsules', why: 'Camu camu, sea salt and potassium bicarbonate, about 330 mg sodium per serving. Not a substitute for oral rehydration salts.', img: 'mrl-adrenal.svg', link: MRL_URL + 'adrenalcocktail' + MRL_REF, webOnly: true},
+    {cat: 'nutri', brand: MRL, name: 'Camu Camu Vitamin C Powder', why: 'Vitamin C from fruit, for when fresh produce runs short.', img: 'mrl-camu.svg', link: MRL_URL + 'camucamupowder' + MRL_REF, webOnly: true},
+    {cat: 'nutri', brand: MRL, name: 'Grass Fed Collagen Peptides', spec: 'Protein powder', why: 'Protein that mixes into drinks or food without cooking.', img: 'mrl-collagen.svg', link: MRL_URL + '100percentgrassfedcollagenproteinpowder' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'Magnesium Bis-Glycinate', spec: 'Capsules', why: 'The magnesium the store suggests for evenings.', img: 'mrl-mag-night.svg', link: MRL_URL + 'magnesiumbis-glycinatecapsules' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'Magnesium Malate', spec: 'Capsules', why: 'The magnesium the store suggests for daytime.', img: 'mrl-mag-day.svg', link: MRL_URL + 'magnesiummalatecapsules' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'Bi-Carbonate Electrolytes Powder', spec: '75 servings', why: 'Mostly magnesium, with very little sodium. Do not use it to treat dehydration. Use oral rehydration salts for that.', img: 'mrl-electro.svg', link: MRL_URL + 'electrolytepowder' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'Potassium Bi-Carbonate Powder', spec: 'USP grade', why: 'Measure carefully: too much potassium is dangerous. Do not use it with kidney disease, heart or blood pressure medicine unless your doctor says so.', img: 'mrl-potassium.svg', link: MRL_URL + 'mrl-potassium-bi-carbonate-powder-adrenal-cocktails-and-more' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'B-Vitamin Complex', spec: 'From whole foods', why: 'B vitamins to back up a stored-food diet.', img: 'mrl-b.svg', link: MRL_URL + 'bvitamincomplex' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'FIQ Cod Liver Oil', spec: 'Capsules', why: 'Vitamins A and D. Vitamin A adds up, so count it with liver products and stay within the label.', img: 'mrl-cod.svg', link: MRL_URL + 'morleys-cod-liver-iq-capsules-real-vitamin-a-d' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'FIQ Recuperate', spec: '60 capsules', why: 'Copper (2 mg) and boron (3 mg) with beef liver, spirulina and turmeric.', img: 'mrl-copper.svg', link: MRL_URL + 'morleys-recuperate-iq-copper-and-boron' + MRL_REF, webOnly: true},
+    {cat: 'vits', brand: MRL, name: 'FIQ Wheat Germ Oil', spec: 'Capsules', why: 'Whole food vitamin E.', img: 'mrl-wheat.svg', link: MRL_URL + 'wheat-germ-oil-iq-whole-food-vitamin-e-and-selenium' + MRL_REF, webOnly: true},
+    {cat: 'gut', brand: MRL, name: 'Daily Biotic', spec: 'Pre and probiotic', why: 'Needs no refrigeration, so it works without power. Use within 6 months of opening.', img: 'mrl-biotic.svg', link: MRL_URL + 'probiotic-prebioticcapsules' + MRL_REF, webOnly: true},
+    {cat: 'gut', brand: MRL, name: 'FIQ Digestive Enzymes', spec: 'Capsules', why: 'Full spectrum digestive enzymes.', img: 'mrl-digest.svg', link: MRL_URL + 'digest-iq-full-spectrum-digestive-enzyme-capsules' + MRL_REF, webOnly: true},
+    {cat: 'gut', brand: MRL, name: 'Micro-Fiber', spec: 'Capsules or powder', why: 'Psyllium, chia and flax. Stored food is often low in fiber. Always take it with plenty of water, and skip it if water is short.', img: 'mrl-fiber.svg', link: MRL_URL + 'microfibergutcolonsupport' + MRL_REF, webOnly: true},
+    {cat: 'gut', brand: MRL, name: 'Oral Hydrate', spec: 'Xylitol capsules', why: 'A mouth rinse you open, swish and spit. Xylitol can kill dogs, so keep it sealed and out of reach.', img: 'mrl-oral.svg', link: MRL_URL + 'oralhydratexylitol' + MRL_REF, webOnly: true},
+    {cat: 'gut', brand: MRL, name: 'Empty Capsules', spec: 'Pork free, bovine', why: 'For filling your own herbs and powders.', img: 'mrl-caps.svg', link: MRL_URL + 'emptycapsules' + MRL_REF, webOnly: true},
+    {cat: 'lotion', brand: MRL, name: 'Deep Tissue Lotion', spec: 'Winter mint', why: 'Magnesium and MSM lotion for after hard work.', img: 'mrl-mint.svg', link: MRL_URL + 'that-all-day-deep-tissue' + MRL_REF, webOnly: true},
+    {cat: 'lotion', brand: MRL, name: 'Way Walker Lotion', spec: 'Sweet Spanish rosemary', why: 'Magnesium and MSM lotion.', img: 'mrl-rosemary.svg', link: MRL_URL + 'that-all-day-way-walker' + MRL_REF, webOnly: true},
+    {cat: 'lotion', brand: MRL, name: 'Bring Me To Life Lotion', spec: 'Lemon and juniper', why: 'Magnesium and MSM lotion.', img: 'mrl-lemon.svg', link: MRL_URL + 'that-all-day-bring-me-to-life' + MRL_REF, webOnly: true},
+    {cat: 'lotion', brand: MRL, name: 'Peaceful Prayer Lotion', spec: 'Frankincense', why: 'Magnesium and MSM lotion.', img: 'mrl-frank.svg', link: MRL_URL + 'that-all-day-peaceful-prayer' + MRL_REF, webOnly: true},
+    {cat: 'lotion', brand: MRL, name: 'Mix and Match 3 Pack', spec: 'Choose any 3', why: 'Pick three lotions in one order.', img: 'mrl-mix3.svg', link: MRL_URL + 'magnesiumlotions-alldaymixmatch3pack' + MRL_REF, webOnly: true},
+    {cat: 'packs', brand: MRL, name: 'Simple Start Package', spec: '4 products', why: 'Sea salt, beef liver, magnesium and Adrenal Cocktail.', img: 'mrl-pack4.svg', link: MRL_URL + 'protocol-essentials-basics-package-copy' + MRL_REF, webOnly: true},
+    {cat: 'packs', brand: MRL, name: 'Essentials Basics Package', spec: '6 products', why: 'Adds cod liver oil and a probiotic to the salt, liver and magnesium.', img: 'mrl-pack6.svg', link: MRL_URL + 'protocol-essentials-basics-package' + MRL_REF, webOnly: true},
+    {cat: 'packs', brand: MRL, name: 'Essentials Optimal Package', spec: '12 products', why: 'The Basics plus collagen, fiber, digestive enzymes and more.', img: 'mrl-pack8.svg', link: MRL_URL + 'protocol-essentials-optimal-package' + MRL_REF, webOnly: true},
+    {cat: 'packs', brand: MRL, name: 'Essentials Deluxe Package', spec: '15 products', why: 'The Optimal plus B vitamins, wheat germ oil and tallow lotion.', img: 'mrl-pack9.svg', link: MRL_URL + 'protocol-essentials-deluxe-package' + MRL_REF, webOnly: true},
+    {cat: 'packs', brand: MRL, name: 'Food Log and Nutrition Analysis', spec: 'A service, not a product', why: 'Send in a food log and get a written review from the store.', img: 'mrl-log.svg', link: MRL_URL + '7-day-food-log-two-week-nutrition-analysis' + MRL_REF, webOnly: true}
   ]
 };
 
@@ -322,7 +359,9 @@ function renderGear(){
       card.append(el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
       grid.append(card);
     });
-    wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)), grid);
+    wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)));
+    if (c.note) wrap.append(el('p', 'note', c.note));
+    wrap.append(grid);
     if (items.some(it => it.code)) wrap.append(el('p', 'note', 'Tap a code to copy it, then paste it in at checkout. One code per order. Stores can change or end a code at any time.'));
     wrap.append(
       el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
@@ -353,6 +392,7 @@ function route(){
   if (note) note.hidden = true;
   if (page && page.classList.contains('gearpage') && note){
     setTimeout(() => {
+      if (!page.classList.contains('active')) return; // already on another page
       const links = [...page.querySelectorAll('a.glink')];
       const seen = links.some(x => x.offsetParent !== null && x.getBoundingClientRect().height > 0);
       const blocked = page.offsetParent === null || page.getBoundingClientRect().height === 0 || (links.length && !seen);
