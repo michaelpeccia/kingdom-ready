@@ -213,6 +213,14 @@ need written permission to use their photos. Held back, not listed: Thyroid
 Support, both Men's Performance products, Pressure In My Veins lotion and
 Bug BACK lotion.
 
+**My Patriot Supply (Ready Alliance, approved December 2026, affiliate ID 1418):**
+nine products plus a whole-store tile. These show on the website AND in the Play app:
+Sean Montana confirmed by email on December 23, 2026 that links are allowed in the
+app and that we may use product photos from their site. Dashboard:
+prepared.everflowclient.io. Ads or banners you make yourself need his approval first.
+The links open store pages (food, solar, home), not single products. If Sean turns on
+deep links or sends more page links, put them in the `MPS_` lines in `features.js`.
+
 To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
 Set `brand` to the company name and the disclosure at the top adds it by itself.
 

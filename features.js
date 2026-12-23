@@ -209,6 +209,8 @@ function renderFam(){
      Awin offers list; other codes can cost you the commission. To take one
      down, delete both from the item.
    - cat: which category the item goes in (the ids in SHOP.cats).
+   - go: replaces the "Check price at..." line, for links that open a store page
+     with several products instead of this one.
    - note: on a category, a caution shown above its products.
    - img: its picture, in img/gear/. To use a real photo, add the photo to that
      folder and change the file name here.
@@ -217,9 +219,14 @@ function renderFam(){
 /* Shown on the supplement pages. */
 const WELL = 'These are foods and supplements, not medicine. The FDA has not evaluated them, and they are not meant to diagnose, treat, cure or prevent any disease. Talk to your doctor or pharmacist first if you take medicine, are pregnant or nursing, have a health condition, or are buying for a child. Never use them in place of emergency care or prescriptions.';
 const MRL = 'Modern Roots Life', MRL_URL = 'https://www.modernrootslife.com/products/', MRL_REF = '?bg_ref=yrBqBUq2J8';
+// My Patriot Supply (affiliate 1418). These links only open the pages they set up for us:
+// the whole store, emergency food (uid=22) and solar generators (uid=23). Adding a product
+// address to the link does not work: it lands on their home page.
+const MPS = 'My Patriot Supply', MPS_URL = 'https://www.rzmaf8trk.com/39CJBZ7/2CTPL/', MPS_FOOD = MPS_URL + '?uid=22', MPS_POWER = MPS_URL + '?uid=23';
 const SHOP = {
   // Wide tiles at the bottom of the Gear page that open a whole store.
   stores: [
+    {brand: MPS, name: 'Shop the Full My Patriot Supply Store', sub: 'Food, water, power and survival gear →', img: 'mps-store.webp', link: MPS_URL},
     {brand: MRL, name: 'Shop the Full Modern Roots Life Store', sub: 'Everything they carry, beyond what we list here →', img: 'cat-store.svg', link: 'https://www.modernrootslife.com/kingdomready', webOnly: true}
   ],
   amazonTag: 'kingdomready-20',
@@ -239,9 +246,18 @@ const SHOP = {
     {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', webOnly: true},
     {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', code: 'ELITE5OFF', deal: '5% off', webOnly: true},
     {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', webOnly: true},
+    {cat: 'power', brand: MPS, name: 'Grid Doctor 65W Power Bank + 15W Solar', spec: 'Pocket size: 20,000mAh', why: 'Keeps phones and small USB devices going from a go-bag. The panel recharges it in the sun.', img: 'mps-powerbank.webp', link: MPS_POWER, go: 'See their solar page →'},
+    {cat: 'power', brand: MPS, name: 'Grid Doctor 300 + 100W Solar', spec: 'Small: 320Wh, 300W', why: 'Comes with a solar panel. For phones, lights, radios and a laptop. Not for anything over 300 watts.', img: 'mps-gd300.webp', link: MPS_POWER, go: 'See their solar page →'},
+    {cat: 'power', brand: MPS, name: 'Grid Doctor 3300', spec: 'Large: 2,048Wh battery', why: 'For a refrigerator and other larger loads. Solar panels sold separately. Weighs about 50 pounds.', img: 'mps-gd3300.webp', link: MPS_POWER, go: 'See their solar page →'},
     {cat: 'power', name: 'More solar generators', why: 'Compare other portable power stations. They run indoors with no fumes.', img: 'power-any.svg', amazon: 'portable power station solar generator', link: ''},
+    {cat: 'water', brand: MPS, name: 'Emergency Drinking Water Pouches', spec: '64 pouches, about 2 gallons', why: 'Sealed 4-ounce pouches for a car or go-bag, with a shelf life of up to 5 years. Store more water than this at home.', img: 'mps-water-pouch.webp', link: MPS_FOOD, go: 'See their food page →'},
+    {cat: 'water', brand: MPS, name: 'Aquamira Water Treatment Drops', spec: '2 oz, treats up to 60 gallons', why: 'Helps keep stored drinking water fresh. Not a way to make unsafe water safe. Follow the label.', img: 'mps-drops.webp', link: MPS_URL, go: 'Open their store, then Menu, Water Filtration →'},
+    {cat: 'water', brand: MPS, name: 'Alexapure Pitcher Filter', spec: '10 cups, filter lasts up to 100 gallons', why: 'For drinking water at home. If water may have germs in it, boil or disinfect it first.', img: 'mps-pitcher.webp', link: MPS_URL, go: 'Open their store, then Menu, Water Filtration →'},
     {cat: 'water', name: 'Gravity water filter', why: 'Clean drinking water for the whole family without power.', img: 'water-filter.svg', amazon: 'gravity water filter system', link: ''},
     {cat: 'water', name: 'Personal water filter straw', why: 'For every go-bag.', img: 'water-straw.svg', amazon: 'personal water filter straw', link: ''},
+    {cat: 'food', brand: MPS, name: '72-Hour Food Kit', spec: '1 person, 3 days', why: 'About 2,000 calories a day. You need water and a way to boil it. A low-cost way to taste it before you buy more.', img: 'mps-72hour.webp', link: MPS_FOOD, go: 'See their food page →'},
+    {cat: 'food', brand: MPS, name: '4-Week Emergency Food Supply', spec: '1 person, 4 weeks', why: '16 kinds of food at about 2,000 calories a day, with a shelf life of up to 25 years. Fits the 30-day list.', img: 'mps-4week.webp', link: MPS_FOOD, go: 'See their food page →'},
+    {cat: 'food', brand: MPS, name: 'MRE Case with Heaters', spec: '12 meals, 1,100 to 1,300 calories each', why: 'Heats with a little water and no stove. Shelf life is up to 3 years, so rotate these.', img: 'mps-mre.webp', link: MPS_FOOD, go: 'See their food page →'},
     {cat: 'food', name: 'Emergency food supply', why: 'Long shelf life meals for the 30 and 90-day lists.', img: 'food-bucket.svg', amazon: 'emergency food supply bucket 25 year', link: ''},
     {cat: 'light', name: 'NOAA Weather Radio', spec: 'Hand-crank or battery', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
     {cat: 'light', name: 'Headlamps', why: 'Hands-free light, one per person.', img: 'light-headlamp.svg', amazon: 'LED headlamp rechargeable', link: ''},
@@ -290,6 +306,12 @@ function gearPic(file){
   p.src = 'img/gear/' + file; p.alt = '';
   return p;
 }
+/* Drawings are .svg files. Anything else is a real product photo. */
+function gearPicNote(items){
+  const photos = [...new Set(items.filter(it => !/\.svg$/.test(it.img)).map(it => it.brand))];
+  if (!photos.length) return 'Pictures are drawings, not photos of the exact product.';
+  return 'Product photos are from ' + photos.join(' and ') + '.' + (items.some(it => /\.svg$/.test(it.img)) ? ' The other pictures are drawings, not photos of the exact product.' : '');
+}
 /* The disclosure names every company whose links are showing. */
 function gearDisclosure(items){
   const out = [];
@@ -298,7 +320,7 @@ function gearDisclosure(items){
   const brands = [...new Set(items.filter(it => it.link).map(it => it.brand || 'some other'))];
   if (brands.length){
     const list = brands.length > 1 ? brands.slice(0, -1).join(', ') + ' and ' + brands[brands.length - 1] : brands[0];
-    out.push('Kingdom Ready also earns a commission when you buy through ' + list + ' links.');
+    out.push('Kingdom Ready ' + (out.length ? 'also ' : '') + 'earns a commission when you buy through ' + list + ' links.');
   }
   out.push('This is at no extra cost to you, and it helps keep the app free.');
   return out.join(' ');
@@ -361,7 +383,7 @@ function renderGear(){
       if (it.spec) card.append(el('span', 'gspec', it.spec));
       card.append(el('p', null, it.why));
       if (it.code) card.append(codeButton(it));
-      card.append(el('span', 'go', it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
+      card.append(el('span', 'go', it.go ? it.go : it.link ? 'Check price at ' + (it.brand || 'store') + ' →' : 'See on Amazon →'));
       grid.append(card);
     });
     wrap.append(el('h2', null, c.name), el('p', 'note gdisc', gearDisclosure(live)));
@@ -369,7 +391,7 @@ function renderGear(){
     wrap.append(grid);
     if (items.some(it => it.code)) wrap.append(el('p', 'note', 'Tap a code to copy it, then paste it in at checkout. One code per order. Stores can change or end a code at any time.'));
     wrap.append(
-      el('p', 'note', 'Pictures are drawings, not photos of the exact product.'));
+      el('p', 'note', gearPicNote(items)));
     page.append(wrap);
     after.after(page); after = page;
   });
