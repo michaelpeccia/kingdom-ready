@@ -280,8 +280,9 @@ in `tools/build_pages.py` and rebuild.
 ### BTECH radio links
 
 Affiliate id: michael777. Add `/ref/michael777/` to the end of any baofengtech.com
-product address. The links are website only (`webOnly: true`) until BTECH says they
-are allowed in the Android app and that we can use their photos.
+product address. BTECH sales (Katy) approved by email on
+December 24, 2026: we may use their product photos next to the links, on the site and
+in the app, and the links are allowed in the Android app. Keep the disclosure clear.
 
 ### Changing a list, page or PDF
 
