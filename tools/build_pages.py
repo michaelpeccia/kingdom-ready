@@ -184,6 +184,12 @@ def bag_notes():
  sec('b-care', 'Taking care of a bag that lives in a car', ul('Empty it out every spring and fall. Swap the clothes for the season, check dates and recharge the flashlight and radio.', 'Heat ruins medicine and shortens the life of food and water, so rotate them often. In winter, leave room in water bottles for freezing.', 'Add what your family needs: prescriptions, glasses, baby supplies, a warm jacket.', 'Weigh it, then walk a mile with it. If it\u2019s too heavy, leave the extras in the trunk.')),
  ])
 
+# Michael's own generator, on the power outage page. Photos in img/power/ (location data removed)
+GEN_PICS = [('generator', 'My old Champion, hooked up to a propane cylinder.', 'Yellow Champion portable generator with new solid wheels, connected by a red hose to a white propane cylinder'),
+ ('generator-propane', 'The propane side: the regulator that came with the conversion kit.', 'Round silver propane regulator mounted beside the generator engine, with a red gas hose')]
+def my_generator():
+    return sec('p-mine', 'My generator runs on gas or propane', '<p>This is an old 3,000-watt Champion gas generator that was given to me. I fixed it up and put a propane conversion kit on it, so now it runs on either fuel. The old wheels had rotted, so it has new solid ones that can\u2019t go flat. It still needs some cleanup, but it runs my heaters well.</p><div class="bagpics genpics">' + ''.join(f'<figure><img src="/img/power/{n}.webp" width="1200" height="900" alt="{esc(alt)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for n, c, alt in GEN_PICS) + '</div><h3>Why propane is worth having</h3>' + ul('Propane doesn\u2019t go stale. Gasoline does, and old gas gums up a carburetor.', 'If the gas stations are out or have no power, you still have a second fuel to run on.', 'The trade-off is a little less power on propane than on gas.') + '<p class="care"><b>Give it room.</b> When it\u2019s running, a generator belongs outside and at least 20 feet from the house, farther than mine is sitting in this picture, with the exhaust pointed away from doors and windows. Use a kit made for your engine, and check every propane connection for leaks with soapy water before you start it.</p>')
+
 DESERT_KIT = {
  'Water first': ['At least 1 gallon per person per day, 2 if you\u2019ll be hiking', 'A 5-gallon container of backup water in the vehicle', 'Electrolyte packets and salty snacks'],
  'Shade and clothing': ['Tarp or reflective sunshade, with cord', 'Wide-brimmed hat and sunglasses', 'Loose, light-colored long sleeves and pants', 'Sturdy shoes', 'Sunscreen', 'Warm layer and blanket for the night'],
@@ -304,7 +310,7 @@ def pages(kit, sp30, sp90, fam):
     add('power-outage-checklist', 'Power Outage Checklist: Before, During and After', 'Power Outage Checklist',
         'What to do before, during and after a power outage: food safety times, generator safety, staying warm and carbon monoxide signs. Free printable PDF.',
         'A closed refrigerator keeps food safe for about 4 hours, and a full freezer for about 48. Here is what else to do before the lights go out, while they\u2019re out, and when they come back.',
-        pw, ['pow', 'food', 'co'], 'power-outage-checklist', '#guides', 'Power Outage')
+        pw + my_generator(), ['pow', 'food', 'co'], 'power-outage-checklist', '#guides', 'Power Outage', pdfbody=pw)
     add('tornado-safety-checklist', 'Tornado Safety: Watch vs. Warning and Where to Shelter', 'Tornado Safety Checklist',
         'Tornado watch vs. warning, and where to shelter in a house, mobile home, car or outdoors. Clear steps from the National Weather Service. Free printable PDF.',
         'We live in tornado country, and this is the page to read before the sirens. A watch means be ready. A warning means take shelter now.',

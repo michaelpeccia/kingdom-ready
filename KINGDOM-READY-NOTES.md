@@ -272,6 +272,11 @@ Check it once a month. **Performance** shows what people searched to find you.
 from the "next store trip" list, tell Claude, or move it from `BAG_NEXT` to `MYBAG`
 in `tools/build_pages.py` and rebuild.
 
+### My generator
+
+`/power-outage-checklist/` shows the photos in `img/power/`. The words are in
+`my_generator()` in `tools/build_pages.py`. A running video with voice over may come later.
+
 ### Changing a list, page or PDF
 
 Edit the list in `index.html` (bug out bag and car kit are at the top of
