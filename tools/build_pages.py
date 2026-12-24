@@ -50,6 +50,7 @@ def clean(node):
     return n
 def guide(gid, heading=True, down=0):
     d = clean(soup.find('details', id=gid)).find('details')
+    for x in d.find_all(class_='nobuild'): x.decompose()  # links that only belong in the app
     title = d.summary.get_text(' ', strip=True)
     ic = d.summary.find('svg'); d.summary.decompose()
     for h in d.find_all('h4'): h.name = 'h3'
