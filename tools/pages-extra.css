@@ -43,6 +43,7 @@
 .doc .genpics{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))} .doc .genpics img{aspect-ratio:4/3}
 .doc .genpics .p-both{grid-column:1/-1} .doc .genpics .p-both img{aspect-ratio:auto}
 .doc .genpics .p-tall{max-width:440px} .doc .genpics .p-tall img{aspect-ratio:auto}
+.doc .genpics video{display:block;width:100%;height:auto;max-height:70vh;background:#000}
 .doc ul.shop{list-style:none;padding:0;margin:0}
 .doc ul.shop li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
 .doc ul.shop a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--gold)}
