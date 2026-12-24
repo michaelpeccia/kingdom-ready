@@ -277,6 +277,12 @@ in `tools/build_pages.py` and rebuild.
 `/power-outage-checklist/` shows the photos in `img/power/`. The words are in
 `my_generator()` in `tools/build_pages.py`. A running video with voice over may come later.
 
+### BTECH radio links
+
+Affiliate id: michael777. Add `/ref/michael777/` to the end of any baofengtech.com
+product address. The links are website only (`webOnly: true`) until BTECH says they
+are allowed in the Android app and that we can use their photos.
+
 ### Changing a list, page or PDF
 
 Edit the list in `index.html` (bug out bag and car kit are at the top of

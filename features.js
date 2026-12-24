@@ -224,9 +224,13 @@ const MRL = 'Modern Roots Life', MRL_URL = 'https://www.modernrootslife.com/prod
 // the whole store, emergency food (uid=22) and solar generators (uid=23). Adding a product
 // address to the link does not work: it lands on their home page.
 const MPS = 'My Patriot Supply', MPS_URL = 'https://www.rzmaf8trk.com/39CJBZ7/2CTPL/', MPS_FOOD = MPS_URL + '?uid=22', MPS_POWER = MPS_URL + '?uid=23';
+// BTECH (formerly BaoFeng Tech). Michael's affiliate id is michael777, added to the end of any product address.
+// Website only until they confirm links are allowed in an app.
+const BT = 'BTECH', BT_URL = 'https://baofengtech.com/product/', BT_REF = '/ref/michael777/';
 const SHOP = {
   // Wide tiles at the bottom of the Gear page that open a whole store.
   stores: [
+    {brand: BT, name: 'Shop the Full BTECH Radio Store', sub: 'Radios, antennas, batteries and cables →', img: 'bt-store.svg', link: 'https://baofengtech.com/ref/michael777/', webOnly: true},
     {brand: MPS, name: 'Shop the Full My Patriot Supply Store', sub: 'Food, water, power and survival gear →', img: 'mps-store.webp', link: MPS_URL},
     {brand: MRL, name: 'Shop the Full Modern Roots Life Store', sub: 'Everything they carry, beyond what we list here →', img: 'cat-store.svg', link: 'https://www.modernrootslife.com/kingdomready', webOnly: true}
   ],
@@ -265,6 +269,10 @@ const SHOP = {
     {cat: 'food', name: 'Emergency food supply', why: 'Long shelf life meals for the 30 and 90-day lists.', img: 'food-bucket.svg', amazon: 'emergency food supply bucket 25 year', link: ''},
     // Michael owns these. The link searches Amazon for this model with the long antenna.
     {cat: 'light', name: 'Baofeng UV-5R Radios with Long Antenna', spec: 'What we use: a budget 2-pack', why: 'I highly recommend these on a budget. Get the long antenna. They pick up National Weather Service radio, and anyone can listen. Talking takes a ham license, except in a life-threatening emergency. No automatic storm alerts, so keep a weather radio too.', img: 'baofeng.webp', own: true, amazon: 'Baofeng UV-5R 2 pack long antenna', link: ''},
+    {cat: 'light', brand: BT, name: 'BTECH FRS-B1 Radios', spec: '2-pack, no license needed', why: 'The easy choice for a family: charge them and start talking. They also pick up NOAA weather radio. Expect about half a mile in town and more in open country.', img: 'bt-frs.svg', link: BT_URL + 'frs-b1' + BT_REF, webOnly: true},
+    {cat: 'light', brand: BT, name: 'BTECH GMRS-V2 Radio', spec: 'One radio, 5 watts', why: 'More power, and it can use repeaters to reach farther. Needs an FCC license, but there is no test: $35 for 10 years, and it covers your family. Picks up NOAA weather radio.', img: 'bt-gmrs.svg', link: BT_URL + 'gmrs-v2' + BT_REF, webOnly: true},
+    {cat: 'light', brand: BT, name: 'BaoFeng BF-F8HP Ham Radio', spec: 'One radio, up to 8 watts', why: 'A step up from the UV-5R, with more power and a bigger battery. UV-5R accessories fit it. You need a ham license to talk on it.', img: 'bt-ham.svg', link: BT_URL + 'bf-f8hp' + BT_REF, webOnly: true},
+    {cat: 'light', brand: BT, name: 'Nagoya NA-771 Long Antenna', spec: '15.6 inches', why: 'A longer antenna for BaoFeng ham radios like the UV-5R. Check that it fits your model before you order.', img: 'bt-antenna.svg', link: BT_URL + 'nagoya-na-771' + BT_REF, webOnly: true},
     {cat: 'light', name: 'NOAA Weather Radio', spec: 'Hand-crank or battery', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
     {cat: 'light', name: 'Headlamps', why: 'Hands-free light, one per person.', img: 'light-headlamp.svg', amazon: 'LED headlamp rechargeable', link: ''},
     {cat: 'aid', name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', img: 'aid-kit.svg', amazon: 'first aid kit trauma', link: ''},
