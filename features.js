@@ -211,6 +211,7 @@ function renderFam(){
    - cat: which category the item goes in (the ids in SHOP.cats).
    - go: replaces the "Check price at..." line, for links that open a store page
      with several products instead of this one.
+   - own: true means the picture is a photo we took ourselves.
    - note: on a category, a caution shown above its products.
    - img: its picture, in img/gear/. To use a real photo, add the photo to that
      folder and change the file name here.
@@ -251,7 +252,7 @@ const SHOP = {
     {cat: 'power', brand: MPS, name: 'Grid Doctor 3300', spec: 'Large: 2,048Wh battery', why: 'For a refrigerator and other larger loads. Solar panels sold separately. Weighs about 50 pounds.', img: 'mps-gd3300.webp', link: MPS_POWER, go: 'See their solar page →'},
     {cat: 'power', name: 'More solar generators', why: 'Compare other portable power stations. They run indoors with no fumes.', img: 'power-any.svg', amazon: 'portable power station solar generator', link: ''},
     // Michael owns this one. The link searches Amazon for this exact model.
-    {cat: 'water', name: 'Purewell Gravity Water Filter', spec: 'What we use at home: 2.25 gallons, 2 filters', why: 'We own this one and use it every day, and it works really well. No power needed. If water may have germs in it, boil or disinfect it first.', img: 'water-filter.svg', amazon: 'Purewell gravity water filter system 2.25G PW-OB', link: ''},
+    {cat: 'water', name: 'Purewell Gravity Water Filter', spec: 'What we use at home: 2.25 gallons', why: 'We use ours every day, and it works really well. It comes with black carbon filters. We swapped ours for ceramic ones, sold separately. If water may have germs in it, boil or disinfect it first.', img: 'purewell.webp', own: true, amazon: 'Purewell gravity water filter system 2.25G PW-OB', link: ''},
     {cat: 'water', brand: MPS, name: 'Emergency Drinking Water Pouches', spec: '64 pouches, about 2 gallons', why: 'Sealed 4-ounce pouches for a car or go-bag, with a shelf life of up to 5 years. Store more water than this at home.', img: 'mps-water-pouch.webp', link: MPS_FOOD, go: 'See their food page →'},
     {cat: 'water', brand: MPS, name: 'Aquamira Water Treatment Drops', spec: '2 oz, treats up to 60 gallons', why: 'Helps keep stored drinking water fresh. Not a way to make unsafe water safe. Follow the label.', img: 'mps-drops.webp', link: MPS_URL, go: 'Open their store, then Menu, Water Filtration →'},
     {cat: 'water', brand: MPS, name: 'Alexapure Pitcher Filter', spec: '10 cups, filter lasts up to 100 gallons', why: 'For drinking water at home. If water may have germs in it, boil or disinfect it first.', img: 'mps-pitcher.webp', link: MPS_URL, go: 'Open their store, then Menu, Water Filtration →'},
@@ -310,9 +311,10 @@ function gearPic(file){
 }
 /* Drawings are .svg files. Anything else is a real product photo. */
 function gearPicNote(items){
-  const photos = [...new Set(items.filter(it => !/\.svg$/.test(it.img)).map(it => it.brand))];
-  if (!photos.length) return 'Pictures are drawings, not photos of the exact product.';
-  return 'Product photos are from ' + photos.join(' and ') + '.' + (items.some(it => /\.svg$/.test(it.img)) ? ' The other pictures are drawings, not photos of the exact product.' : '');
+  const photos = [...new Set(items.filter(it => !it.own && !/\.svg$/.test(it.img)).map(it => it.brand))];
+  const own = items.filter(it => it.own).map(it => 'The ' + it.name + ' photo is our own.').join(' ');
+  if (!photos.length && !own) return 'Pictures are drawings, not photos of the exact product.';
+  return [own, photos.length ? 'Product photos are from ' + photos.join(' and ') + '.' : ''].filter(Boolean).join(' ') + (items.some(it => /\.svg$/.test(it.img)) ? ' The other pictures are drawings, not photos of the exact product.' : '');
 }
 /* The disclosure names every company whose links are showing. */
 function gearDisclosure(items){
