@@ -206,7 +206,7 @@ code AFF5OFF works for the Elite 30 V2 and Elite 200 V2 (ELITE5OFF is for the
 Elite 100 V2), and we may use the product photos from their Awin product feed.
 Photos may only be resized or cropped, with no other changes, so the cards load
 BLUETTI's own photo from its address (`photo`) and fall back to our drawing offline.
-The Pioneer Na uses code NaAFF6. Left out December 24, 2026: Elite 400, EB70S and X30
+The Pioneer Na uses code NaAFF6 (5% off, tested in the cart December 24, 2026). Left out December 24, 2026: Elite 400, EB70S and X30
 (sold out), and the Elite 300 (code ends December 31, 2026).
 
 **Modern Roots Life (own program, approved December 2026, 20%):** 28 products in
