@@ -233,6 +233,7 @@ figure.ill{--tp:#5f8f6f;--nt:#0a0b1c;--in:#14162e}
 @media print{.hub{display:none!important}}
 .gcats,.gprods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .gpic{display:block;width:100%;aspect-ratio:320/220;object-fit:cover;background:var(--panel2)}
+.gpic.gphoto{object-fit:contain;background:#fff}
 .gcat{padding:0 0 14px;overflow:hidden;min-height:0}
 .gcat.wide{grid-column:span 2} .gcat.wide .gpic{aspect-ratio:640/260}
 .gcat .gpic{margin-bottom:10px}
@@ -1396,6 +1397,6 @@ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
 document.getElementById("spReset").addEventListener("click", () => { spSaved = {}; spSave(); spRender(); });
 spLoad(); spRender();
 </script>
-<script src="features.js?v=44"></script>
+<script src="features.js?v=45"></script>
 </body>
 </html>

@@ -215,6 +215,8 @@ function renderFam(){
    - note: on a category, a caution shown above its products.
    - img: its picture, in img/gear/. To use a real photo, add the photo to that
      folder and change the file name here.
+   - photo: the web address of the store's own photo, shown unchanged. The img
+     drawing takes its place when there is no signal.
    An item with nothing to link to stays hidden, a category with no items stays
    hidden, and the whole section stays hidden until at least one item has a link. */
 /* Shown on the supplement pages. */
@@ -249,9 +251,10 @@ const SHOP = {
     {id: 'packs', name: 'Wellness Packages', sub: 'Bundles to start with', img: 'cat-packs.svg', note: WELL}
   ],
   items: [
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit.', img: 'power-small.svg', link: 'https://tidd.ly/4AF8e4N', code: 'AFF5OFF', deal: '5% off'},
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', link: 'https://tidd.ly/4Ddpil4', code: 'ELITE5OFF', deal: '5% off'},
-    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', link: 'https://tidd.ly/4li99nX', code: 'AFF5OFF', deal: '5% off'},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 30 V2', spec: 'Small: 288Wh, 600W', why: 'Phones, lights, radios and small electronics. A good first step for a 30-day kit. Shown in pink. It also comes in gray.', img: 'power-small.svg', photo: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Elite30v2_3x_b7ef9c6f-e533-4aa1-b094-81a506edb66d.webp?v=1761033159&width=640', link: 'https://tidd.ly/4AF8e4N', code: 'AFF5OFF', deal: '5% off'},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 100 V2 + 200W Solar', spec: 'Medium: 1,024Wh, 1,800W', why: 'Comes with a solar panel, so it can recharge in a long outage. Check shipping dates.', img: 'power-solar.svg', photo: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Elite_100_V2_SP200L_1x_db5dde36-2ffb-4239-ad88-cf64d79bc907.png?v=1750823601&width=640', link: 'https://tidd.ly/4Ddpil4', code: 'ELITE5OFF', deal: '5% off'},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Pioneer Na', spec: 'For the cold: 900Wh, 1,500W', why: 'A sodium battery made for winter outages. It charges down to 5°F and runs down to -13°F. Store it indoors between uses. Solar panels sold separately. Weighs about 35 pounds.', img: 'power-any.svg', photo: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Pioneer_Na.webp?v=1788919881&width=640', link: 'https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187933&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fsodium-ion-battery-pioneer-na&platform=ma', code: 'NaAFF6', deal: 'Savings show in your cart'},
+    {cat: 'power', brand: 'BLUETTI', name: 'BLUETTI Elite 200 V2', spec: 'Large: 2,080Wh, 2,600W', why: 'A refrigerator and other larger loads. Solar panels sold separately. Check shipping dates.', img: 'power-large.svg', photo: 'https://cdn.shopify.com/s/files/1/0536/3390/8911/files/Elite_200_1x_e7cbf175-d668-442f-bd90-0b237d8138b0.webp?v=1794387212&width=640', link: 'https://tidd.ly/4li99nX', code: 'AFF5OFF', deal: '5% off'},
     {cat: 'power', brand: MPS, name: 'Grid Doctor 65W Power Bank + 15W Solar', spec: 'Pocket size: 20,000mAh', why: 'Keeps phones and small USB devices going from a go-bag. The panel recharges it in the sun.', img: 'mps-powerbank.webp', link: MPS_POWER, go: 'See their solar page →'},
     {cat: 'power', brand: MPS, name: 'Grid Doctor 300 + 100W Solar', spec: 'Small: 320Wh, 300W', why: 'Comes with a solar panel. For phones, lights, radios and a laptop. Not for anything over 300 watts.', img: 'mps-gd300.webp', link: MPS_POWER, go: 'See their solar page →'},
     {cat: 'power', brand: MPS, name: 'Grid Doctor 3300', spec: 'Large: 2,048Wh battery', why: 'For a refrigerator and other larger loads. Solar panels sold separately. Weighs about 50 pounds.', img: 'mps-gd3300.webp', link: MPS_POWER, go: 'See their solar page →'},
@@ -319,18 +322,25 @@ function gearUrl(it){
     return 'https://www.amazon.com/s?k=' + encodeURIComponent(it.amazon) + '&tag=' + encodeURIComponent(SHOP.amazonTag);
   return '';
 }
-function gearPic(file){
+function gearPic(file, photo){
   const p = el('img', 'gpic');
-  p.src = 'img/gear/' + file; p.alt = '';
+  p.alt = '';
+  if (photo){
+    // The store's own photo, unchanged. With no signal, our drawing shows instead.
+    p.classList.add('gphoto');
+    p.loading = 'lazy';
+    p.onerror = () => { p.onerror = null; p.classList.remove('gphoto'); p.src = 'img/gear/' + file; };
+    p.src = photo;
+  } else p.src = 'img/gear/' + file;
   return p;
 }
 /* Drawings are .svg files. Anything else is a real product photo. */
 function gearPicNote(items){
-  const photos = [...new Set(items.filter(it => !it.own && !/\.svg$/.test(it.img)).map(it => it.brand))];
+  const photos = [...new Set(items.filter(it => !it.own && (it.photo || !/\.svg$/.test(it.img))).map(it => it.brand))];
   const mine = items.filter(it => it.own).map(it => it.name);
   const own = mine.length ? 'We took the ' + mine.join(' and ') + (mine.length > 1 ? ' photos' : ' photo') + ' ourselves.' : '';
   if (!photos.length && !own) return 'Pictures are drawings, not photos of the exact product.';
-  return [own, photos.length ? (own ? 'Other product' : 'Product') + ' photos are from ' + photos.join(' and ') + '.' : ''].filter(Boolean).join(' ') + (items.some(it => /\.svg$/.test(it.img)) ? ' The other pictures are drawings, not photos of the exact product.' : '');
+  return [own, photos.length ? (own ? 'Other product' : 'Product') + ' photos are from ' + photos.join(' and ') + '.' : ''].filter(Boolean).join(' ') + (items.some(it => !it.photo && /\.svg$/.test(it.img)) ? ' The other pictures are drawings, not photos of the exact product.' : '');
 }
 /* The disclosure names every company whose links are showing. */
 function gearDisclosure(items){
@@ -399,7 +409,7 @@ function renderGear(){
       const card = el('div', 'gprod'), h = el('h3'), a = el('a', 'glink', it.name);
       a.href = gearUrl(it); a.target = '_blank'; a.rel = 'sponsored noopener';
       h.append(a);
-      card.append(gearPic(it.img), h);
+      card.append(gearPic(it.img, it.photo), h);
       if (it.spec) card.append(el('span', 'gspec', it.spec));
       card.append(el('p', null, it.why));
       if (it.code) card.append(codeButton(it));
