@@ -200,9 +200,11 @@ mobile app.
 | LifeStraw | Water filters | LifeStraw affiliate page |
 | Survival Frog | Prep gear | Awin |
 
-**BLUETTI (Awin, approved December 2026):** three links are in, marked
-`webOnly: true` so they stay out of the Play app. When BLUETTI confirms links are
-allowed inside an app, delete `, webOnly: true` from those three lines.
+**BLUETTI (Awin, approved December 2026):** three links are in. Luna at BLUETTI
+approved by email on December 24, 2026: the links are allowed in the Android app,
+code AFF5OFF works for the Elite 30 V2 and Elite 200 V2 (ELITE5OFF is for the
+Elite 100 V2), and we may use the product photos from their Awin product feed.
+Photos may only be resized or cropped, with no other changes.
 
 **Modern Roots Life (own program, approved December 2026, 20%):** 28 products in
 five categories, marked `webOnly: true` until they confirm links are allowed in an
