@@ -209,6 +209,7 @@ function renderFam(){
      Awin offers list; other codes can cost you the commission. To take one
      down, delete both from the item.
    - cat: which category the item goes in (the ids in SHOP.cats).
+   - asin: Amazon's product number, to open that exact product. amazon: opens a search.
    - go: replaces the "Check price at..." line, for links that open a store page
      with several products instead of this one.
    - own: true means the picture is a photo we took ourselves.
@@ -283,7 +284,9 @@ const SHOP = {
     {cat: 'light', brand: BT, name: 'BaoFeng UV-82HP Ham Radio', spec: 'One radio, up to 8 watts', why: 'Two talk buttons, so you can switch between two channels without looking down. Comes with an earpiece and charger. You need a ham license to talk on it.', img: 'bt-82.webp', link: BT_URL + 'uv-82hp' + BT_REF},
     {cat: 'light', brand: BT, name: 'Nagoya NA-771 Long Antenna', spec: '15.6 inches', why: 'A longer antenna for BaoFeng ham radios like the UV-5R. Check that it fits your model before you order.', img: 'bt-antenna.webp', link: BT_URL + 'nagoya-na-771' + BT_REF},
     {cat: 'light', brand: BT, name: 'Nagoya NA-F30G Foldable Antenna', spec: '30 inches, for GMRS and MURS', why: 'Folds down to pack in a bag. Tuned for GMRS and MURS, not the ham bands, so for a UV-5R get the NA-771 instead. Needs a radio with a removable antenna and a matching SMA-Female fit.', img: 'bt-fold.webp', link: BT_URL + 'na-f30g' + BT_REF},
-    {cat: 'light', name: 'NOAA Weather Radio', spec: 'Hand-crank or battery', why: 'Alerts for tornado and flood warnings even when the power and cell towers are down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
+    {cat: 'light', name: 'Midland WR120B Weather Alert Radio', spec: 'For home: wakes you for your county', why: 'Sits by the bed and sounds a loud alarm for National Weather Service warnings. Set it for your county, so other counties do not wake you. Plugs into the wall, with 3 AA batteries (not included) for backup. No crank or AM/FM.', img: 'light-radio.svg', asin: 'B00176T9OY', link: ''},
+    {cat: 'light', name: 'Midland ER310PRO Crank Radio', spec: 'For a go-bag or long outage', why: 'NOAA weather alerts plus AM/FM, a flashlight and a 10,000 mAh battery that can charge a phone. Recharges by USB-C, sun or hand crank. It does not take AA batteries, so keep it charged.', img: 'light-radio.svg', amazon: 'Midland ER310PRO emergency crank weather radio', link: ''},
+    {cat: 'light', name: 'Other NOAA weather radios', spec: 'Hand-crank or battery', why: 'Compare other brands and prices. Alerts for tornado and flood warnings can still come through when cell service is down.', img: 'light-radio.svg', amazon: 'NOAA weather radio hand crank', link: ''},
     {cat: 'light', name: 'Headlamps', why: 'Hands-free light, one per person.', img: 'light-headlamp.svg', amazon: 'LED headlamp rechargeable', link: ''},
     {cat: 'aid', name: 'First aid kit with trauma supplies', why: 'Bleeding control, burns and everyday cuts.', img: 'aid-kit.svg', amazon: 'first aid kit trauma', link: ''},
     {cat: 'aid', name: 'Carbon monoxide detector', spec: 'With battery backup', why: 'One near every bedroom, especially if you run a generator or wood stove.', img: 'aid-co.svg', amazon: 'carbon monoxide detector battery', link: ''},
@@ -321,6 +324,8 @@ const SHOP = {
 
 function gearUrl(it){
   if (it.link) return it.webOnly && native() ? '' : it.link;
+  if (SHOP.amazonTag && !native() && it.asin)
+    return 'https://www.amazon.com/dp/' + it.asin + '?tag=' + encodeURIComponent(SHOP.amazonTag);
   if (SHOP.amazonTag && !native() && it.amazon)
     return 'https://www.amazon.com/s?k=' + encodeURIComponent(it.amazon) + '&tag=' + encodeURIComponent(SHOP.amazonTag);
   return '';
@@ -490,6 +495,13 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('popstate', route);
 
+// Coming back to the app: make the phone draw the page again, in case it lost the picture.
+function repaint(){
+  const b = document.body;
+  b.style.opacity = '.999';
+  setTimeout(() => { b.style.opacity = ''; }, 120);
+}
+
 function start(){
   // Inside the app there's nothing to install and no app to wait for.
   if (native()){
@@ -504,7 +516,7 @@ function start(){
   scheduleExp();
   const tg = $('tileGear'); if (tg) tg.hidden = $('gear').hidden;
   route();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ renderExp(); scheduleExp(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ renderExp(); scheduleExp(); repaint(); } });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

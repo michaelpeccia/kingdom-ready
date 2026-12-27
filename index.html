@@ -19,7 +19,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#0f1024; --panel:#181a38; --panel2:#20234a; --ink:#f3f1ea; --muted:#b7b6c9;
@@ -1397,6 +1397,6 @@ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
 document.getElementById("spReset").addEventListener("click", () => { spSaved = {}; spSave(); spRender(); });
 spLoad(); spRender();
 </script>
-<script src="features.js?v=47"></script>
+<script src="features.js?v=48"></script>
 </body>
 </html>
