@@ -210,11 +210,13 @@ The Pioneer Na uses code NaAFF6 (5% off, tested in the cart December 24, 2026). 
 (sold out), and the Elite 300 (code ends December 31, 2026).
 
 **Modern Roots Life (own program, approved December 2026, 20%):** 28 products in
-five categories, marked `webOnly: true` until they confirm links are allowed in an
-app. Dashboard: modernrootslife.bixgrow.com.
+five categories, shown on the website AND in the Play app. Josh Truex (owner) approved
+by email on December 26, 2026: the links are allowed in the Android app, and we may use
+their photos as long as they promote his products and nothing else. So never put his
+photos on a category tile, another brand, or a general ad. Dashboard: modernrootslife.bixgrow.com.
 Whole-store link: www.modernrootslife.com/kingdomready (in `SHOP.stores`). Orders from family don't count.
-Pictures are our own drawings (`tools/make_wellness_art.py`), because their terms
-need written permission to use their photos. Held back, not listed: Thyroid
+The cards load his own photo from its address (`photo`) and fall back to our drawing
+(`tools/make_wellness_art.py`) offline. Held back, not listed: Thyroid
 Support, both Men's Performance products, Pressure In My Veins lotion and
 Bug BACK lotion.
 
