@@ -225,8 +225,9 @@ nine products plus a whole-store tile. These show on the website AND in the Play
 Sean Montana confirmed by email on December 23, 2026 that links are allowed in the
 app and that we may use product photos from their site. Dashboard:
 prepared.everflowclient.io. Ads or banners you make yourself need his approval first.
-The links open store pages (food, solar, home), not single products. If Sean turns on
-deep links or sends more page links, put them in the `MPS_` lines in `features.js`.
+Each button opens its exact product, using the links Sean emailed on December 29, 2026.
+They are the product address plus `MPS_REF` in `features.js`. The 72-Hour Food Kit was
+sold out that day (expected back mid-January, not certain): remove that note when it returns.
 
 To add a brand that isn't listed, copy one item in `SHOP.items` and change it.
 Set `brand` to the company name and the disclosure at the top adds it by itself.
