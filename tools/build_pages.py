@@ -104,6 +104,7 @@ S = {  # sources, by short name
  'rad': ('Ready.gov: Radiation Emergencies', 'https://www.ready.gov/radiation'), 'cdcr': ('CDC: Get Inside', 'https://www.cdc.gov/radiation-emergencies/response/get-inside.html'), 'cdcc': ('CDC: Shelter in Place for a Chemical Emergency', 'https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html'), 'fsip': ('FEMA: Shelter-in-Place, Nuclear', 'https://www.fema.gov/sites/default/files/documents/fema_shelter-in-place_guidance-nuclear.pdf'),
  'pa3': ('Parcil Safety: P-A-3 cartridge', 'https://parcilsafety.com/products/pa3-filter-set'),
  'saw': ('Sawyer: filter care', 'https://sawyer.com/water-filtration/faqs'),
+ 'cpsc': ('CPSC: Portable Generator Safety', 'https://www.cpsc.gov/s3fs-public/5123_SafetyAlert_PortableGenerators_102021.pdf'),
  'rc': ('Red Cross first aid classes', 'https://www.redcross.org/take-a-class/first-aid'), 'stb': ('Stop the Bleed', 'https://www.stopthebleed.org/'), 'pc': ('Poison Control', 'https://www.poison.org/'),
 }
 OFFICIAL = [
@@ -242,6 +243,25 @@ def fam_form():
     m = re.search(r'const FAM = (\[.*?\n\]);', (ROOT / 'features.js').read_text(encoding='utf-8'), re.S)
     return m.group(1)
 
+# Power outage page: supply list, first steps and food chart. Food times are from FoodSafety.gov.
+OUTAGE = {
+ 'Light': ['Flashlight for each person', 'Battery lantern for the main room', 'Extra batteries in the right sizes'],
+ 'Water and food': [{'t': 'Drinking water', 'q': '1 gallon per person per day, at least 3 days'}, {'t': 'Food that needs no cooking', 'q': '3 days or more'}, 'Manual can opener', 'Cooler and ice packs or frozen water bottles', 'Thermometers for the fridge and freezer'],
+ 'Phones and news': ['Charged power banks and cables', 'Car charger', 'Battery or hand-crank weather radio', 'Power company\u2019s outage number, written down'],
+ 'Heat and safety': ['Battery-powered carbon monoxide alarm', 'Smoke alarms with fresh batteries', 'Warm blankets, hats and socks', 'Fire extinguisher', 'First aid kit'],
+ 'Medicine': ['Prescriptions for at least a week', 'Backup plan for oxygen, CPAP or other powered devices', 'Plan for medicine that has to stay cold'],
+ 'Home and car': ['Cash in small bills', 'Gas tank at least half full', 'Know how to open the garage door by hand', 'Diapers, formula and pet food, if needed'],
+}
+OUT_LIST = '<section class="g" id="p-list"><h2>Power outage supply checklist</h2><p>Keep these together in one bin so you can find them in the dark.</p>' + checks(OUTAGE) + '</section>'
+OUT_FIRST = sec('p-first', 'What to do first when the power goes out', '<ol><li><b>See if it\u2019s only your house.</b> Look for lights at the neighbors\u2019, then check your breaker box.</li><li><b>Report it.</b> Call or text your power company. Don\u2019t assume somebody else did.</li><li><b>Stay away from downed lines.</b> Treat every one as live. Keep far back and call 911.</li><li><b>Keep the fridge and freezer shut,</b> and write down the time the power went out.</li><li><b>Turn off the stove, oven and space heaters,</b> and unplug electronics. Leave one light switched on so you\u2019ll know when it\u2019s back.</li><li><b>Check on anyone who depends on power</b> for oxygen or other medical equipment. If they\u2019re in trouble, call 911.</li></ol>')
+OUT_FOOD = sec('p-food', 'How long is food good without power?', table(['Where it is', 'Safe with the door shut'], [['Refrigerator', 'Up to 4 hours'], ['Full freezer', 'About 48 hours'], ['Half-full freezer', 'About 24 hours']]) + '<h3>Throw out if it was above 40\u00b0F for more than 2 hours</h3><p>Meat, poultry, fish, eggs, leftovers, milk and soft cheese.</p><h3>Usually fine to keep</h3><p>Butter, hard cheese, whole fresh fruit, bread, peanut butter, jelly, ketchup and mustard.</p><p><b>Frozen food</b> can go back in the freezer if it still has ice crystals or is at 40\u00b0F or below. Never taste food to see if it\u2019s safe.</p>')
+OUT_QA = qa([
+ ('What should I have ready for a power outage?', 'Start with a flashlight for each person, a gallon of water per person per day, food that needs no cooking, charged power banks, a battery radio and a battery carbon monoxide alarm. The <a href="#p-list">full list is above</a>.'),
+ ('Can I run a generator in the garage with the door open?', 'No. Carbon monoxide builds up even with the door open, and it can kill in minutes. Run it outside, at least 20 feet from the house, with the exhaust pointed away.'),
+ ('Can I plug a generator into a wall outlet?', 'Never. That\u2019s called backfeeding. It sends power back into the lines and can electrocute utility workers and neighbors. Plug things straight into the generator with heavy outdoor cords, or have an electrician install a transfer switch.'),
+ ('Will the water still run?', 'City water often does, at least for a while. If you\u2019re on a well, the pump stops with the power, so store extra. See <a href="/emergency-water-storage/">how much water to store</a>.'),
+ ('What should I do if it lasts for days?', 'Move everyone into one room, eat fridge food in the first few hours and freezer food after that, and save phone battery. If the house gets too cold or too hot to be safe, go to family or a public shelter. The <a href="/30-day-emergency-supply-list/">30-day list</a> covers longer outages, and the <a href="/winter-storm-checklist/">winter storm page</a> covers staying warm.')])
+
 def pages(kit, sp30, sp90, fam):
     aid = {k: v for k, v in sp90.items() if k in ('First aid and medicine', 'Bleeding, wounds and breaks')}
     aid = {k: [i['t'] for i in v if not i['t'].startswith(('Take a free', 'Antibiotics'))] for k, v in aid.items()}
@@ -321,11 +341,12 @@ def pages(kit, sp30, sp90, fam):
           ('Can I use any bleach?', 'No. Skip scented, color-safe or bleach with added cleaners. Bleach loses strength, so replace it every year.'),
           ('Will a filter do it all?', 'Most portable filters don\u2019t remove viruses. Filter first, then boil or disinfect.')]),
         ['cdcw', 'epa', 'ready'], 'water-storage-chart', '#water', 'Water Storage Chart', pdfbody=WATER_BODY)
-    pw = guide('g-power') + guide('g-co')
-    add('power-outage-checklist', 'Power Outage Checklist: Before, During and After', 'Power Outage Checklist',
-        'What to do before, during and after a power outage: food safety times, generator safety, staying warm and carbon monoxide signs. Free printable PDF.',
-        'A closed refrigerator keeps food safe for about 4 hours, and a full freezer for about 48. Here is what else to do before the lights go out, while they\u2019re out, and when they come back.',
-        pw + my_generator() + my_solar() + my_heat(), ['pow', 'food', 'co'], 'power-outage-checklist', '#guides', 'Power Outage', pdfbody=pw)
+    pw = OUT_LIST + OUT_FIRST + guide('g-power').replace('<h2>Power Outage</h2>', '<h2>Before, during and after an outage</h2>') + OUT_FOOD + guide('g-co').replace('<h2>Carbon Monoxide</h2>', '<h2>Carbon monoxide: signs and safety</h2>')
+    assert 'Before, during and after an outage' in pw and 'signs and safety' in pw
+    add('power-outage-checklist', 'Power Outage Checklist (Free Printable PDF)', 'Power Outage Checklist',
+        'Free printable power outage checklist: supplies to have ready, what to do first, how long food stays safe, and generator and heater safety. No sign-up.',
+        'Here is what to have ready, what to do first when the lights go out, and how long your food will last. It also shows the generators, solar and heater I use at my own house.',
+        pw + my_generator() + my_solar() + my_heat() + OUT_QA, ['pow', 'food', 'co', 'cpsc'], 'power-outage-checklist', '#guides', 'Power Outage', pdfbody=pw)
     add('tornado-safety-checklist', 'Tornado Safety: Watch vs. Warning and Where to Shelter', 'Tornado Safety Checklist',
         'Tornado watch vs. warning, and where to shelter in a house, mobile home, car or outdoors. Clear steps from the National Weather Service. Free printable PDF.',
         'We live in tornado country, and this is the page to read before the sirens. A watch means be ready. A warning means take shelter now.',
