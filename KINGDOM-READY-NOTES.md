@@ -291,6 +291,14 @@ product address. BTECH sales (Katy) approved by email on
 December 24, 2026: we may use their product photos next to the links, on the site and
 in the app, and the links are allowed in the Android app. Keep the disclosure clear.
 
+### Offline Library page
+
+`/offline-library/` points people to the free Kiwix reader and its files. Nothing is
+hosted by us, and there are no affiliate links. The list is `KIWIX` in
+`tools/build_pages.py`. The buttons search Kiwix's library by name instead of linking to a
+file, because Kiwix deletes old editions and direct links would break. Don't copy iFixit
+files onto our site: they are licensed for non-commercial use.
+
 ### Changing a list, page or PDF
 
 Edit the list in `index.html` (bug out bag and car kit are at the top of

@@ -370,7 +370,7 @@ GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Kingdom Life Works LLC', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'michael@kingdomlifeworks.com'}
 ME = {'@type': 'Person', '@id': SITE + '/about/#michael', 'name': 'Michael Ben Yah', 'url': SITE + '/about/', 'jobTitle': 'Founder of Kingdom Ready', 'description': 'U.S. Army veteran in the Tulsa, Oklahoma area', 'worksFor': {'@id': SITE + '/#org'}}
-TOP = ('survival-pdfs', 'about')
+TOP = ('survival-pdfs', 'about', 'offline-library')
 ABOUT = '''<section class="g"><h2>Who I am</h2>
 <p>I\u2019m Michael Ben Yah. I served in the U.S. Army, and I live in the Tulsa, Oklahoma area, where tornado warnings and ice storms are part of the calendar.</p>
 <p>I grew up in the Nevada desert, and that\u2019s where I got most of my survival and preparedness training. I was in the U.S. Naval Sea Cadet Corps, and I took local survival training for youth. The Army added basic survival training on top of it.</p>
@@ -385,10 +385,41 @@ ABOUT = '''<section class="g"><h2>Who I am</h2>
 <section class="g"><h2>How it stays free</h2>
 <p>The checklists, guides and PDFs cost nothing and ask for no email. Kingdom Ready is made by my company, Kingdom Life Works LLC. Some links on the gear page earn a small commission when you buy, at no extra cost to you.</p></section>
 <section class="g"><h2>Start here</h2><div class="cards"><a class="card" href="/72-hour-kit-checklist/"><b>72-Hour Kit</b><span>The first thing to put together</span></a><a class="card" href="/family-emergency-plan-template/"><b>Family Emergency Plan</b><span>Fill it in at the kitchen table</span></a><a class="card" href="/tornado-safety-checklist/"><b>Tornado Safety</b><span>Watch, warning and where to shelter</span></a><a class="card" href="/survival-pdfs/"><b>Free PDFs</b><span>Print the whole binder</span></a></div></section>'''
+# Offline Library page: free Kiwix files. (picture, name, size, search words for Kiwix's library, description)
+KIWIX = [
+ ('l-small', 'Start with these four', 'They fit on any phone. All four together are about 200 MB.', [
+  ('gear/cat-water', 'Water Treatment Library', '20 MB', 'water treatment', 'Finding, collecting and purifying water.'),
+  ('gear/cat-aid', 'Medical Library', '67 MB', 'medical library', 'Books on field and emergency medicine.'),
+  ('library/knots', 'A Library of Knots', '27 MB', 'knots', 'How to tie the right knot for the job.'),
+  ('gear/cat-food', 'Food for Preppers', '93 MB', 'food for preppers', 'Recipes and ways to prepare and store food.')]),
+ ('l-more', 'Add these if you have room', 'Good on a newer phone, a tablet or a laptop.', [
+  ('library/homestead', 'Appropedia', '555 MB', 'appropedia', 'Build-it-yourself water, solar, sanitation and growing projects.'),
+  ('library/disaster', 'Post Disaster Resource Library', '615 MB', 'post disaster', 'Shelter, sanitation and rebuilding after a disaster.'),
+  ('library/wikimed', 'WikiMed Medical Encyclopedia', '1.7 GB', 'wikimed', 'Wikipedia\u2019s medical articles. Some photos are graphic.'),
+  ('library/repair', 'iFixit Repair Guides', '4 GB', 'ifixit', 'Step-by-step repairs for phones, appliances, tools and more.')]),
+ ('l-wiki', 'A whole encyclopedia', 'Pick one. The two big ones belong on a laptop or an external drive.', [
+  ('library/ency-simple', 'Simple English Wikipedia', '3 GB', 'simple english wikipedia', 'Shorter articles in plain words. Good for kids, and the best fit for a phone.'),
+  ('library/ency-text', 'Wikipedia, no pictures', '53 GB', 'wikipedia', 'Every English article, words only. Choose the \u201cnopic\u201d download.'),
+  ('library/ency-full', 'Wikipedia, with pictures', '127 GB', 'wikipedia', 'Every English article with its pictures. Choose the \u201cmaxi\u201d download.')]),
+]
+KAPP = [('Android', 'https://play.google.com/store/apps/details?id=org.kiwix.kiwixmobile'), ('iPhone and iPad', 'https://apps.apple.com/us/app/kiwix/id997079563'), ('Windows, Mac and Linux', 'https://get.kiwix.org/applications/download-options/')]
+def library():
+    from urllib.parse import quote
+    out = '<section class="g" id="l-how"><h2>How it works</h2><ol><li><b>Get the free Kiwix reader.</b> It opens every file on this page. It\u2019s made by a nonprofit project, not by us.</li><li><b>Download inside Kiwix.</b> Open its library and search for a name from this page. Use Wi-Fi, because some files are big.</li><li><b>Test it.</b> Turn on airplane mode and open what you saved. If it opens now, it will open when the power is out.</li></ol><div class="acts">' + ''.join(f'<a class="btn {"primary" if i == 0 else "ghost"}" href="{u}" rel="noopener">{esc(n)}</a>' for i, (n, u) in enumerate(KAPP)) + '</div></section>'
+    for i, h, p, items in KIWIX:
+        out += f'<section class="g" id="{i}"><h2>{esc(h)}</h2><p>{esc(p)}</p><div class="lib">' + ''.join(f'<article><img src="/img/{pic}.svg" alt="" width="320" height="220" loading="lazy"><div><h3>{esc(n)}</h3><p class="sz">About {z}</p><p>{esc(d)}</p><a class="btn ghost" href="https://library.kiwix.org/#lang=eng&amp;q={quote(q)}" rel="noopener" aria-label="Find {esc(n)} in the Kiwix library">Find it</a></div></article>' for pic, n, z, q, d in items) + '</div></section>'
+    out += '<div class="warn"><strong>Medical files are for reference.</strong> They don\u2019t replace a doctor or hands-on training. If you can reach help, call 911 first.</div>'
+    return out + qa([
+        ('What does the Find it button do?', 'It opens Kiwix\u2019s own library website in your browser and searches for that file. The site may ask you to confirm once that you\u2019re a person. On a phone, downloading inside the Kiwix app is easier.'),
+        ('Will it fit on my phone?', 'Check your free storage first, in your phone\u2019s settings. The first four files need about 200 MB in all. Kiwix shows the exact size before you download.'),
+        ('Can I use a memory card or USB drive?', 'Yes, on many Android phones and any computer. For a single file over 4 GB, the card or drive must be formatted as exFAT or NTFS, not FAT32.'),
+        ('Do I need to update the files?', 'Once a year is plenty. Download the new one first, check that it opens, then delete the old one.'),
+        ('Do you earn anything from this?', 'No. The reader and the files are free, and these are not affiliate links. The files belong to the people who made them.')]) + '<section class="g"><h2>Keep some of it on paper</h2><p>A phone still needs charging. Print the <a href="/survival-pdfs/">free checklists and guides</a> too, and keep a way to charge your phone in your <a href="/72-hour-kit-checklist/">72-hour kit</a>.</p></section>' + f'<p class="sm">Put together by <a href="/about/">Michael Ben Yah</a>. Sizes checked {TODAY:%B %Y}; they change a little with each new edition. Kingdom Ready is not connected with Kiwix, Wikipedia or iFixit.</p>'
+
 def shell(slug, title, h1, desc, lead, body, extra=''):
     url = f'{SITE}/{slug}/'
     ld = {'@context': 'https://schema.org', '@graph': [ORG, ME,
-        {'@type': {'survival-pdfs': 'CollectionPage', 'about': 'AboutPage'}.get(slug, 'Article'), 'headline': h1, 'name': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': SITE + '/share.png', 'dateModified': TODAY.isoformat(), 'author': {'@id': SITE + '/about/#michael'}, 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': {'survival-pdfs': 'CollectionPage', 'offline-library': 'CollectionPage', 'about': 'AboutPage'}.get(slug, 'Article'), 'headline': h1, 'name': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': SITE + '/share.png', 'dateModified': TODAY.isoformat(), 'author': {'@id': SITE + '/about/#michael'}, 'publisher': {'@id': SITE + '/#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Kingdom Ready', 'item': SITE + '/'}] + ([{'@type': 'ListItem', 'position': 2, 'name': 'Free Survival PDFs', 'item': SITE + '/survival-pdfs/'}, {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}] if slug not in TOP else [{'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}])}]}
     crumb = '<a href="/">Home</a> / ' + ('<a href="/survival-pdfs/">Free PDFs</a> / ' if slug not in TOP else '') + f'<span>{esc(h1)}</span>'
     return f'''<!doctype html>
@@ -520,6 +551,7 @@ def main():
             hub += f'<li><div><a href="/{s}/"><b>{esc(p["h1"])}</b></a><span>{esc(p["desc"])}</span></div>' + (f'<a class="btn primary pdfonly" href="/pdf/{p["pdf"]}.pdf" aria-label="Download {esc(p["h1"])} PDF">PDF</a>' if p['pdf'] else f'<a class="btn ghost" href="/{s}/">Read</a>') + '</li>'
         hub += '</ul></section>'
     hub += '<section class="g" id="official"><h2>Free manuals from official sources</h2><p>These come from the agencies and groups that wrote them. We link to them there instead of copying them, so you get the current edition.</p>' + ''.join(f'<h3>{esc(g)}</h3><ul class="dl">' + ''.join(f'<li><div><a href="{u}"><b>{esc(t)}</b></a><span>{d}</span></div></li>' for t, u, d in items) + '</ul>' for g, items in OFFICIAL) + '</section>'
+    hub += '<section class="g"><h2>Want more on your phone?</h2><p>See <a href="/offline-library/">Build Your Offline Library</a> for free medical, water, repair and encyclopedia downloads that work with no internet.</p></section>'
     hub += qa([('Are these really free?', 'Yes. No email, no account. Print as many as you like and hand them to your neighbors, your church or your class. Please don\u2019t sell them.'), ('Why print them?', 'A phone runs down and a website needs a signal. Paper still works in the third day of an outage.')])
     ex = f'<div class="acts pdfonly"><a class="btn primary" href="/pdf/kingdom-ready-prep-binder.pdf">Download the whole binder</a></div><p class="sm pdfonly">Every printable below in one file: {nb} pages, {size("kingdom-ready-prep-binder")}.</p>'
     (ROOT / 'survival-pdfs').mkdir(exist_ok=True)
@@ -530,7 +562,11 @@ def main():
     (ROOT / 'about' / 'index.html').write_text(shell('about', 'About Michael Ben Yah and Why This Is Free', 'About Kingdom Ready',
         'Kingdom Ready was made by Michael Ben Yah, a U.S. Army veteran in the Tulsa, Oklahoma area, to help families prepare for storms and hard times without fear.',
         'Free emergency prep for regular families, made in Oklahoma by an Army veteran.', ABOUT), encoding='utf-8')
-    slugs = ['about', 'survival-pdfs'] + [s for _, g in GROUPS for s in g]
+    (ROOT / 'offline-library').mkdir(exist_ok=True)
+    (ROOT / 'offline-library' / 'index.html').write_text(shell('offline-library', 'Offline Survival Library: Free Downloads', 'Build Your Offline Library',
+        'Save survival books, medical references, repair guides and even Wikipedia on your phone or laptop, free, so you can read them with no internet.',
+        'When the internet goes down, you can still have a whole library in your pocket. These downloads are free, and they work with no signal at all.', library()), encoding='utf-8')
+    slugs = ['about', 'survival-pdfs', 'offline-library'] + [s for _, g in GROUPS for s in g]
     # styles: the app's own, plus the page layout
     (ROOT / 'pages.css').write_text('/* Built by tools/build_pages.py from the styles in index.html. */\n' + re.search(r'<style>(.*?)</style>', src, re.S).group(1) + (ROOT / 'tools' / 'pages-extra.css').read_text(), encoding='utf-8')
     urls = [('/', None)] + [(f'/{s}/', None) for s in slugs]
@@ -538,7 +574,7 @@ def main():
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     # home page link list, and the offline list in sw.js
     ix = (ROOT / 'index.html').read_text(encoding='utf-8')
-    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else {"about": "About Kingdom Ready"}.get(s, "Free Survival PDFs")}</a></li>' for s in slugs)
+    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else {"about": "About Kingdom Ready", "offline-library": "Build Your Offline Library"}.get(s, "Free Survival PDFs")}</a></li>' for s in slugs)
     ix, n = re.subn(r'(<!-- PAGES:START -->).*?(<!-- PAGES:END -->)', lambda m: m.group(1) + f'<ul class="more">{links}</ul>' + m.group(2), ix, flags=re.S); assert n == 1
     (ROOT / 'index.html').write_text(ix, encoding='utf-8')
     sw = (ROOT / 'sw.js').read_text()
