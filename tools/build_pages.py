@@ -281,7 +281,7 @@ def pages(kit, sp30, sp90, fam):
         checks(BOB) + qa([
           ('How heavy should it be?', 'Light enough that you can walk a couple of miles with it. Load it, take a walk around the neighborhood, then take out what you didn\u2019t need. Water is the heaviest part, about 8 pounds a gallon.'),
           ('What\u2019s the difference from a 72-hour kit?', 'A <a href="/72-hour-kit-checklist/">72-hour kit</a> can live in a bin and ride in the car. A bug out bag has to ride on your back.'),
-          ('Where would we go?', 'Decide that before you need the bag. Write three meeting places in your <a href="/family-emergency-plan-template/">family emergency plan</a>: near home, outside the neighborhood and out of town.')]),
+          ('Where would we go?', 'Decide that before you need the bag. Write three meeting places in your <a href="/family-emergency-plan-template/">family emergency plan</a>: near home, outside the neighborhood and out of town. Then use <a href="/offline-maps/">offline maps</a> to plan two ways to each one.')]),
         ['ready', 'plan'], 'bug-out-bag-checklist', '', 'Bug Out Bag', pdfbody=checks(BOB))
     add('car-emergency-kit-checklist', 'Car Emergency Kit Checklist (Free Printable PDF)', 'Car Emergency Kit Checklist',
         'Free printable car emergency kit checklist, with winter additions and items for kids and pets. Keep it in the trunk for breakdowns, storms and long delays.',
@@ -370,7 +370,7 @@ GROUPS = [('Checklists', ['72-hour-kit-checklist', '30-day-emergency-supply-list
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Kingdom Life Works LLC', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'michael@kingdomlifeworks.com'}
 ME = {'@type': 'Person', '@id': SITE + '/about/#michael', 'name': 'Michael Ben Yah', 'url': SITE + '/about/', 'jobTitle': 'Founder of Kingdom Ready', 'description': 'U.S. Army veteran in the Tulsa, Oklahoma area', 'worksFor': {'@id': SITE + '/#org'}}
-TOP = ('survival-pdfs', 'about', 'offline-library')
+TOP = ('survival-pdfs', 'about', 'offline-library', 'offline-maps')
 ABOUT = '''<section class="g"><h2>Who I am</h2>
 <p>I\u2019m Michael Ben Yah. I served in the U.S. Army, and I live in the Tulsa, Oklahoma area, where tornado warnings and ice storms are part of the calendar.</p>
 <p>I grew up in the Nevada desert, and that\u2019s where I got most of my survival and preparedness training. I was in the U.S. Naval Sea Cadet Corps, and I took local survival training for youth. The Army added basic survival training on top of it.</p>
@@ -416,6 +416,63 @@ def library():
         ('Why does Kiwix show a different size?', 'Kiwix counts in GiB and we list GB, so its number looks a little smaller. If a Wikipedia file is only 1 to 3 GiB, that\u2019s the Simple English edition, not the full one.'),
         ('Do I need to update the files?', 'Once a year is plenty. Download the new one first, check that it opens, then delete the old one.'),
         ('Do you earn anything from this?', 'No. The reader and the files are free, and these are not affiliate links. The files belong to the people who made them.')]) + '<section class="g"><h2>Keep some of it on paper</h2><p>A phone still needs charging. Print the <a href="/survival-pdfs/">free checklists and guides</a> too, and keep a way to charge your phone in your <a href="/72-hour-kit-checklist/">72-hour kit</a>.</p></section>' + f'<p class="sm">Put together by <a href="/about/">Michael Ben Yah</a>. Sizes checked {TODAY:%B %Y}; they change a little with each new edition. Kingdom Ready is not connected with Kiwix, Wikipedia or iFixit.</p>'
+
+# Offline Maps and Bug Out Plan page
+MAPILL = '<figure class="ill"><svg viewBox="0 0 340 236" role="img" aria-label="Example plan map. Home is in the middle. Three places to go are in three directions: Aunt Sue to the northwest, a church camp to the northeast and a friend to the south. Solid lines are the main ways and dashed lines are the backup ways. A gas stop and a water stop are marked along the roads.">' \
+ '<rect x="2" y="2" width="336" height="232" rx="10" fill="#1d2b2a"/><path d="M2 150C60 138 92 176 150 170S250 196 338 176V200C250 220 210 194 150 194S60 164 2 174Z" fill="#2f6f9e"/>' \
+ '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#e3bd62" stroke-width="5"><path d="M170 122L120 96L58 52"/><path d="M170 122L226 88L286 50"/><path d="M170 122L178 164L236 214"/></g><g stroke="#9fdcff" stroke-width="3.5" stroke-dasharray="2 8"><path d="M170 122L60 120L36 84L58 52"/><path d="M170 122L176 60L230 36L286 50"/><path d="M170 122L292 128L300 190L236 214"/></g></g>' \
+ '<g stroke="#0f1024" stroke-width="2"><circle cx="58" cy="52" r="10" fill="#7fc8a0"/><circle cx="286" cy="50" r="10" fill="#7fc8a0"/><circle cx="236" cy="214" r="10" fill="#7fc8a0"/><path d="M170 100l20 17v19h-40v-19z" fill="#f0dca5"/></g>' \
+ '<g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><text x="58" y="57" style="fill:#0f1024">1</text><text x="286" y="55" style="fill:#0f1024">2</text><text x="236" y="219" style="fill:#0f1024">3</text><text x="62" y="32">Aunt Sue</text><text x="286" y="30">Church camp</text><text x="190" y="224">Friend</text><text x="170" y="152">HOME</text></g>' \
+ '<g font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#0f1024" text-anchor="middle"><rect x="100" y="78" width="32" height="17" rx="4" fill="#fff"/><text x="116" y="91" style="fill:#0f1024">GAS</text><rect x="232" y="62" width="46" height="17" rx="4" fill="#fff"/><text x="255" y="75" style="fill:#0f1024">WATER</text></g></svg>' \
+ '<figcaption>An example: three places in three directions. Gold is the main way. Dotted blue is the backup way.</figcaption></figure>'
+BUGOUT = [
+ ('When we go', [('go', 'We leave when', 'Officials say evacuate, or a flood warning is out for our creek'), ('meet', 'If we\u2019re apart, we meet at', 'School parking lot, by the flagpole'), ('call', 'Everyone checks in with', 'An out-of-town person and their number')]),
+ ('Place 1, close by', [('p1', 'Where', 'Name and street address'), ('p1a', 'Main way', 'Road names, in order'), ('p1b', 'Backup way', 'Avoids the freeway and the creek')]),
+ ('Place 2, out of town', [('p2', 'Where', 'A different direction from place 1'), ('p2a', 'Main way', ''), ('p2b', 'Backup way', '')]),
+ ('Place 3, farther away', [('p3', 'Where', 'A third direction'), ('p3a', 'Main way', ''), ('p3b', 'Backup way', '')]),
+ ('On the road', [('stops', 'Stops we marked', 'Gas, water, hospital, rest area'), ('foot', 'If we have to walk', 'Nearest place we can reach on foot, and the way there'), ('who', 'Who drives and who grabs what', '')]),
+]
+def maps():
+    btn = lambda t, u, k='ghost': f'<a class="btn {k}" href="{u}" rel="noopener">{t}</a>'
+    form = ''.join(f'<h3>{esc(h)}</h3><div class="card">' + ''.join(f'<div class="field"><label for="bo-{k}">{esc(l)}</label><textarea id="bo-{k}" data-k="{k}" rows="2" placeholder="{esc(x)}"></textarea></div>' for k, l, x in f) + '</div>' for h, f in BUGOUT)
+    out = '<div class="warn"><strong>An offline map can\u2019t see today\u2019s dangers.</strong> It won\u2019t know about flooded roads, fires, wrecks or closed bridges. Follow your local officials and road signs over any app, and never drive through flood water.</div>'
+    out += sec('m-how', 'Does GPS work with no signal?', '<p>Yes. Your phone finds itself by listening to satellites, and that doesn\u2019t need cell service, Wi-Fi or a data plan. What it does need is a map already saved on the phone. Without one, you\u2019re just a dot on a blank screen.</p><p>With no signal, the first fix can take a few minutes. Stand outside with a clear view of the sky and give it time.</p>')
+    out += sec('m-app', 'Get a free map app', '<p>We suggest <b>CoMaps</b>. It\u2019s free, it doesn\u2019t track you, and it does driving and walking directions with no internet. The maps come from OpenStreetMap, which volunteers all over the world keep up.</p><div class="acts">' + btn('CoMaps for Android', 'https://play.google.com/store/apps/details?id=app.comaps.google', 'primary') + btn('CoMaps for iPhone', 'https://apps.apple.com/us/app/comaps/id6747180809') + '</div><h3>Other good choices</h3><ul class="dl">' + ''.join(f'<li><div><a href="{u}" rel="noopener"><b>{t}</b></a><span>{d}</span></div></li>' for t, u, d in [
+        ('Organic Maps', 'https://organicmaps.app/', 'Very much like CoMaps, and also free. Most of the steps below are the same.'),
+        ('OsmAnd', 'https://osmand.net/', 'More tools for hikers and radio folks, but harder to learn. The free version limits how many maps you can download.'),
+        ('Google Maps offline', 'https://support.google.com/maps/answer/6291838', 'Fine as a second map. Offline it only gives driving directions, and saved areas expire if you don\u2019t update them.'),
+        ('USGS topographic maps', 'https://topobuilder.nationalmap.gov/', 'Free government maps that show hills, creeks and trails. Build one for your area and print it.')]) + '</ul>')
+    out += sec('m-steps', 'How to use CoMaps, step by step', '<p>Do this at home on Wi-Fi. It takes about 20 minutes. Button names can change a little when the app updates.</p><ol>' + ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in [
+        ('Open it and allow location.', 'Choose \u201cPrecise\u201d if your phone asks.'),
+        ('Save your maps.', 'Tap the menu (three lines), then <b>Download Maps</b>. Get your whole state, plus every state you might drive through. Some states come in several pieces, so get them all.'),
+        ('Mark your home.', 'Tap your house on the map, then tap the <b>star</b>. Give it a clear name.'),
+        ('Mark the places you\u2019d go.', 'Search for each one, tap it, and tap the star. Put them all in one list called \u201cBug Out\u201d so they\u2019re easy to find.'),
+        ('Get directions.', 'Tap a place, then <b>Route to</b>. Pick the car or the walking person at the top, then <b>Start</b>.'),
+        ('Find a backup way.', 'While the route is showing, open the routing options and turn on <b>Avoid freeways</b>. Now you have a second way there.'),
+        ('Add a stop.', 'With the route showing, tap a gas station or a friend\u2019s house, then <b>Add Stop</b>.'),
+        ('Share it with your family.', 'Open <b>Favorites</b>, export your list and send it to them. They open the file in CoMaps, and everyone has the same marks. Keep a copy of that file, because deleting the app deletes your marks.'),
+        ('Test it.', 'Turn on airplane mode, go outside and get directions to one of your places. If it works now, it will work when the towers are down.'),
+        ('Keep it fresh.', 'Every couple of months, open Download Maps and tap <b>Check for updates</b>.')]) + '</ol>')
+    out += sec('m-bug', 'Build your bug out plan with it', '<p>Leaving isn\u2019t always the safe choice. In many emergencies you\u2019re better off at home. Go when officials tell you to, or when staying is clearly more dangerous. Plan it now, so you aren\u2019t deciding in a panic.</p>' + MAPILL + '<ol>' + ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in [
+        ('Pick three places in three directions.', 'One close by, one out of town and one farther away. A fire or flood may block one side. Ask those people first, and check that pets are welcome.'),
+        ('Find two ways to each.', 'Look at the map for bridges, creeks and low spots on the main way. Choose a backup that doesn\u2019t use them.'),
+        ('Mark what you\u2019ll need on the way.', 'Gas, water, a hospital, a safe place to rest.'),
+        ('Plan one trip on foot.', 'Use the walking directions to a place you could really reach with your bag and your kids.'),
+        ('Choose your signal to leave.', 'Write down exactly what makes you go. Leaving early beats sitting in traffic.'),
+        ('Keep at least half a tank.', 'Gas pumps don\u2019t work when the power is out. Fill up when a storm is in the forecast.'),
+        ('Drive it.', 'Take each route once with the family, and one of them after dark. You\u2019ll find the problems on a good day.'),
+        ('Put it on paper.', 'Phones break and batteries die. Print your plan and keep a road atlas in the car.')]) + '</ol><p>If an official evacuation route is posted, use it. Shortcuts may be blocked, and private land is still private.</p>')
+    out += f'<section class="g" id="m-plan"><h2>Our bug out plan</h2><p>Fill this in together. It saves only on this device, and nothing is sent anywhere.</p>{form}<div class="acts pdfonly" style="margin-top:16px"><button class="btn primary" type="button" style="font:inherit;font-weight:700" onclick="window.print()">Print our plan</button></div></section>'
+    out += sec('m-tips', 'Make your battery last', ul('Turn on airplane mode. GPS still works on most phones, and the phone stops hunting for towers.', 'Turn the screen brightness down and use battery saver.', 'Look at the map, memorize the next few turns, then turn the screen off.', 'Carry a power bank and a cable, and keep a charger in the car.', 'Lost or hurt? Tap your dot on the map to see your coordinates. Read those numbers to 911 so they can find you.'))
+    out += qa([
+        ('Why don\u2019t you put the maps right in Kingdom Ready?', 'State maps are big, and good directions need a real map app. CoMaps does it for free and keeps its maps updated, so we would rather show you how to use it.'),
+        ('How much space does it take?', 'It depends on the state. The app shows the size of each map before you download it, so check there and make sure your phone has room.'),
+        ('Will an old phone work?', 'Often, yes. A phone with no service can still use GPS and saved maps. Load it on Wi-Fi, test it, and keep it charged in your bag.'),
+        ('Do you earn anything from this?', 'No. The apps are free and these are not affiliate links.')])
+    out += '<section class="g"><h2>Read next</h2><div class="cards"><a class="card" href="/bug-out-bag-checklist/"><b>Bug Out Bag</b><span>What to carry</span></a><a class="card" href="/family-emergency-plan-template/"><b>Family Plan</b><span>Contacts and meeting places</span></a><a class="card" href="/car-emergency-kit-checklist/"><b>Car Kit</b><span>What to keep in the trunk</span></a><a class="card" href="/offline-library/"><b>Offline Library</b><span>Free books with no internet</span></a></div></section>'
+    out += f'<p class="sm">Put together by <a href="/about/">Michael Ben Yah</a>, U.S. Army veteran in the Tulsa, Oklahoma area. Sources: <a href="https://www.ready.gov/evacuation">Ready.gov: Evacuation</a>, <a href="https://www.comaps.app/support/">CoMaps help</a>, <a href="https://www.usgs.gov/programs/national-geospatial-program/us-topo-maps-america">USGS: US Topo</a>. Updated {TODAY:%B} {TODAY.day}, {TODAY.year}. Kingdom Ready is not connected with any of these apps.</p>'
+    return out + """<script>(()=>{const K='krBugout';let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+document.querySelectorAll('#m-plan textarea').forEach(t=>{t.value=d[t.dataset.k]||'';t.addEventListener('input',()=>{d[t.dataset.k]=t.value;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}})})})()</script>"""
 
 def shell(slug, title, h1, desc, lead, body, extra=''):
     url = f'{SITE}/{slug}/'
@@ -552,7 +609,7 @@ def main():
             hub += f'<li><div><a href="/{s}/"><b>{esc(p["h1"])}</b></a><span>{esc(p["desc"])}</span></div>' + (f'<a class="btn primary pdfonly" href="/pdf/{p["pdf"]}.pdf" aria-label="Download {esc(p["h1"])} PDF">PDF</a>' if p['pdf'] else f'<a class="btn ghost" href="/{s}/">Read</a>') + '</li>'
         hub += '</ul></section>'
     hub += '<section class="g" id="official"><h2>Free manuals from official sources</h2><p>These come from the agencies and groups that wrote them. We link to them there instead of copying them, so you get the current edition.</p>' + ''.join(f'<h3>{esc(g)}</h3><ul class="dl">' + ''.join(f'<li><div><a href="{u}"><b>{esc(t)}</b></a><span>{d}</span></div></li>' for t, u, d in items) + '</ul>' for g, items in OFFICIAL) + '</section>'
-    hub += '<section class="g"><h2>Want more on your phone?</h2><p>See <a href="/offline-library/">Build Your Offline Library</a> for free medical, water, repair and encyclopedia downloads that work with no internet.</p></section>'
+    hub += '<section class="g"><h2>Want more on your phone?</h2><p>See <a href="/offline-library/">Build Your Offline Library</a> for free medical, water, repair and encyclopedia downloads that work with no internet, and <a href="/offline-maps/">Offline Maps and Your Bug Out Plan</a> for finding your way with no signal.</p></section>'
     hub += qa([('Are these really free?', 'Yes. No email, no account. Print as many as you like and hand them to your neighbors, your church or your class. Please don\u2019t sell them.'), ('Why print them?', 'A phone runs down and a website needs a signal. Paper still works in the third day of an outage.')])
     ex = f'<div class="acts pdfonly"><a class="btn primary" href="/pdf/kingdom-ready-prep-binder.pdf">Download the whole binder</a></div><p class="sm pdfonly">Every printable below in one file: {nb} pages, {size("kingdom-ready-prep-binder")}.</p>'
     (ROOT / 'survival-pdfs').mkdir(exist_ok=True)
@@ -567,7 +624,11 @@ def main():
     (ROOT / 'offline-library' / 'index.html').write_text(shell('offline-library', 'Offline Survival Library: Free Downloads', 'Build Your Offline Library',
         'Save survival books, medical references, repair guides and even Wikipedia on your phone or laptop, free, so you can read them with no internet.',
         'When the internet goes down, you can still have a whole library in your pocket. These downloads are free, and they work with no signal at all.', library()), encoding='utf-8')
-    slugs = ['about', 'survival-pdfs', 'offline-library'] + [s for _, g in GROUPS for s in g]
+    (ROOT / 'offline-maps').mkdir(exist_ok=True)
+    (ROOT / 'offline-maps' / 'index.html').write_text(shell('offline-maps', 'Offline Maps and Bug Out Plan: Free Guide', 'Offline Maps and Your Bug Out Plan',
+        'How to use free offline maps with GPS and no cell signal, step by step, plus how to plan your bug out routes. Includes a plan you can fill in and print.',
+        'When the cell towers go down, your phone can still show you the way, if you save the maps first. Here is how to set it up and plan where your family would go.', maps()), encoding='utf-8')
+    slugs = ['about', 'survival-pdfs', 'offline-library', 'offline-maps'] + [s for _, g in GROUPS for s in g]
     # styles: the app's own, plus the page layout
     (ROOT / 'pages.css').write_text('/* Built by tools/build_pages.py from the styles in index.html. */\n' + re.search(r'<style>(.*?)</style>', src, re.S).group(1) + (ROOT / 'tools' / 'pages-extra.css').read_text(), encoding='utf-8')
     urls = [('/', None)] + [(f'/{s}/', None) for s in slugs]
@@ -575,7 +636,7 @@ def main():
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     # home page link list, and the offline list in sw.js
     ix = (ROOT / 'index.html').read_text(encoding='utf-8')
-    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else {"about": "About Kingdom Ready", "offline-library": "Build Your Offline Library"}.get(s, "Free Survival PDFs")}</a></li>' for s in slugs)
+    links = ''.join(f'<li><a href="/{s}/">{esc(by[s]["h1"]) if s in by else {"about": "About Kingdom Ready", "offline-library": "Build Your Offline Library", "offline-maps": "Offline Maps and Your Bug Out Plan"}.get(s, "Free Survival PDFs")}</a></li>' for s in slugs)
     ix, n = re.subn(r'(<!-- PAGES:START -->).*?(<!-- PAGES:END -->)', lambda m: m.group(1) + f'<ul class="more">{links}</ul>' + m.group(2), ix, flags=re.S); assert n == 1
     (ROOT / 'index.html').write_text(ix, encoding='utf-8')
     sw = (ROOT / 'sw.js').read_text()

@@ -273,6 +273,11 @@ figure.ill{--tp:#5f8f6f;--nt:#0a0b1c;--in:#14162e}
 .doc .lib h3{margin:0;font-size:18px;line-height:1.25} .doc .lib p{margin:4px 0 12px;font-size:15px;line-height:1.4;color:var(--muted)}
 .doc .lib p.sz{margin:2px 0 0;font-weight:700;color:var(--gold)} .doc .lib .btn{margin-top:auto;text-align:center;padding:10px 12px}
 @media(min-width:700px){.doc .lib{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+/* bug out plan */
+.doc #m-plan .field{margin-bottom:12px} .doc #m-plan label{display:block;font-weight:700;margin-bottom:4px}
+.doc #m-plan textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;field-sizing:content;min-height:4.2em}
+.doc #m-plan textarea::placeholder{color:var(--muted);opacity:.75} .doc figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+@media print{.doc main:has(#m-plan)>*:not(#m-plan){display:none!important}.doc #m-plan .card{break-inside:avoid}.doc #m-plan h3{color:#000;margin:8px 0 2px;break-after:avoid}.doc #m-plan .field{margin-bottom:5px}.doc #m-plan textarea{background:none;color:#000;border:0;border-bottom:1px solid #777;border-radius:0;resize:none;padding:2px 0;min-height:1.7em}.doc #m-plan .card{padding:8px 14px}.doc #m-plan label{margin:0}.doc #m-plan>p{display:none}.doc #m-plan textarea::placeholder{color:transparent}}
 /* photos and shop links on the get home bag page */
 .doc .bagpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .doc .bagpics figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}

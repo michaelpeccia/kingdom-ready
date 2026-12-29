@@ -299,6 +299,12 @@ hosted by us, and there are no affiliate links. The list is `KIWIX` in
 file, because Kiwix deletes old editions and direct links would break. Don't copy iFixit
 files onto our site: they are licensed for non-commercial use.
 
+### Offline Maps page
+
+`/offline-maps/` teaches CoMaps (a free map app) and has a bug out plan people fill in.
+The plan is saved only on their device. The words are in `maps()` in `tools/build_pages.py`.
+Once or twice a year, open CoMaps and check that the button names in the steps still match.
+
 ### Changing a list, page or PDF
 
 Edit the list in `index.html` (bug out bag and car kit are at the top of
