@@ -53,13 +53,21 @@ def main():
     body = json.dumps({"host": host, "key": keyfile.stem, "urlList": urls}).encode()
     req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                  headers={"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            print(f"Sent {len(urls)} pages for {host}: HTTP {r.status}")
-    except urllib.error.HTTPError as e:
-        print(f"IndexNow said no: HTTP {e.code} {e.read()[:300]!r}")
-    except OSError as e:
-        print(f"Could not reach IndexNow: {e}")
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                print(f"Sent {len(urls)} pages for {host}: HTTP {r.status}")
+            return
+        except urllib.error.HTTPError as e:
+            said = e.read()[:300]
+            print(f"IndexNow said no: HTTP {e.code} {said!r}")
+            # A brand new key takes them a few minutes to check.
+            if b"SiteVerificationNotCompleted" not in said:
+                return
+        except OSError as e:
+            print(f"Could not reach IndexNow: {e}")
+        if attempt < 4:
+            time.sleep(90)
 
 
 if __name__ == "__main__":
