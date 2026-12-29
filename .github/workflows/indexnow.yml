@@ -1,0 +1,35 @@
+# Tells Bing and the other IndexNow search engines which pages changed.
+# Google does not take part; it reads sitemap.xml through Search Console.
+name: Tell search engines
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "pdf/**"
+      - sitemap.xml
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send the changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          ALL=""
+          git diff --name-only "$BEFORE" HEAD > "$RUNNER_TEMP/changed.txt" 2>/dev/null || ALL="--all"
+          if [ "$EVENT" = "workflow_dispatch" ]; then ALL="--all"; fi
+          python tools/indexnow.py . "$RUNNER_TEMP/changed.txt" $ALL

@@ -316,3 +316,15 @@ python3 tools/build_pages.py
 
 Bump `VERSION` in `sw.js`, then commit and push. The medical guide has no PDF yet on
 purpose: printed copies can't be corrected, so it waits for TJ's review.
+
+---
+
+## Search engines
+
+- **Google** reads `sitemap.xml`, which is submitted in Search Console. The
+  sitemap lists every guide page and every PDF, and `tools/build_pages.py`
+  keeps it current.
+- **Bing and others** are told about changed pages on every push by
+  `.github/workflows/indexnow.yml`. The 32-character `.txt` file in the main
+  folder is the public key for that. Do not delete it. To send every page again:
+  **Actions** → **Tell search engines** → **Run workflow**.

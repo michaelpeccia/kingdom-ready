@@ -654,7 +654,9 @@ def main():
     # styles: the app's own, plus the page layout
     (ROOT / 'pages.css').write_text('/* Built by tools/build_pages.py from the styles in index.html. */\n' + re.search(r'<style>(.*?)</style>', src, re.S).group(1) + (ROOT / 'tools' / 'pages-extra.css').read_text(), encoding='utf-8')
     urls = [('/', None)] + [(f'/{s}/', None) for s in slugs]
-    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u, _ in urls) + '</urlset>\n')
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u, _ in urls)
+        # the printable PDFs, so searches for a printable can land on one
+        + ''.join(f'  <url><loc>{SITE}/pdf/{f.name}</loc></url>\n' for f in sorted((ROOT / 'pdf').glob('*.pdf'))) + '</urlset>\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     # home page link list, and the offline list in sw.js
     ix = (ROOT / 'index.html').read_text(encoding='utf-8')
