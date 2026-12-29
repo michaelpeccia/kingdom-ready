@@ -398,21 +398,22 @@ KIWIX = [
   ('library/wikimed', 'WikiMed Medical Encyclopedia', '1.7 GB', 'wikimed', 'Wikipedia\u2019s medical articles. Some photos are graphic.'),
   ('library/repair', 'iFixit Repair Guides', '4 GB', 'ifixit', 'Step-by-step repairs for phones, appliances, tools and more.')]),
  ('l-wiki', 'A whole encyclopedia', 'Pick one. The two big ones belong on a laptop or an external drive.', [
-  ('library/ency-simple', 'Simple English Wikipedia', '3 GB', 'simple english wikipedia', 'Shorter articles in plain words. Good for kids, and the best fit for a phone.'),
-  ('library/ency-text', 'Wikipedia, no pictures', '53 GB', 'wikipedia', 'Every English article, words only. Choose the \u201cnopic\u201d download.'),
-  ('library/ency-full', 'Wikipedia, with pictures', '127 GB', 'wikipedia', 'Every English article with its pictures. Choose the \u201cmaxi\u201d download.')]),
+  ('library/ency-simple', 'Simple English Wikipedia', '3 GB', 'wikipedia in simple english', 'Shorter articles in plain words. Good for kids, and the best fit for a phone.'),
+  ('library/ency-text', 'Full Wikipedia, no pictures', '53 GB', 'name=wikipedia_en_all', 'Every English article, words only. Pick the one near 49 GiB.'),
+  ('library/ency-full', 'Full Wikipedia, with pictures', '127 GB', 'name=wikipedia_en_all', 'Every English article with its pictures. Pick the biggest, near 119 GiB.')]),
 ]
 KAPP = [('Android', 'https://play.google.com/store/apps/details?id=org.kiwix.kiwixmobile'), ('iPhone and iPad', 'https://apps.apple.com/us/app/kiwix/id997079563'), ('Windows, Mac and Linux', 'https://get.kiwix.org/applications/download-options/')]
 def library():
     from urllib.parse import quote
     out = '<section class="g" id="l-how"><h2>How it works</h2><ol><li><b>Get the free Kiwix reader.</b> It opens every file on this page. It\u2019s made by a nonprofit project, not by us.</li><li><b>Download inside Kiwix.</b> Open its library and search for a name from this page. Use Wi-Fi, because some files are big.</li><li><b>Test it.</b> Turn on airplane mode and open what you saved. If it opens now, it will open when the power is out.</li></ol><div class="acts">' + ''.join(f'<a class="btn {"primary" if i == 0 else "ghost"}" href="{u}" rel="noopener">{esc(n)}</a>' for i, (n, u) in enumerate(KAPP)) + '</div></section>'
     for i, h, p, items in KIWIX:
-        out += f'<section class="g" id="{i}"><h2>{esc(h)}</h2><p>{esc(p)}</p><div class="lib">' + ''.join(f'<article><img src="/img/{pic}.svg" alt="" width="320" height="220" loading="lazy"><div><h3>{esc(n)}</h3><p class="sz">About {z}</p><p>{esc(d)}</p><a class="btn ghost" href="https://library.kiwix.org/#lang=eng&amp;q={quote(q)}" rel="noopener" aria-label="Find {esc(n)} in the Kiwix library">Find it</a></div></article>' for pic, n, z, q, d in items) + '</div></section>'
+        out += f'<section class="g" id="{i}"><h2>{esc(h)}</h2><p>{esc(p)}</p><div class="lib">' + ''.join(f'<article><img src="/img/{pic}.svg" alt="" width="320" height="220" loading="lazy"><div><h3>{esc(n)}</h3><p class="sz">About {z}</p><p>{esc(d)}</p><a class="btn ghost" href="https://library.kiwix.org/#lang=eng&amp;{q if q.startswith("name=") else "q=" + quote(q)}" rel="noopener" aria-label="Find {esc(n)} in the Kiwix library">Find it</a></div></article>' for pic, n, z, q, d in items) + '</div></section>'
     out += '<div class="warn"><strong>Medical files are for reference.</strong> They don\u2019t replace a doctor or hands-on training. If you can reach help, call 911 first.</div>'
     return out + qa([
         ('What does the Find it button do?', 'It opens Kiwix\u2019s own library website in your browser and searches for that file. The site may ask you to confirm once that you\u2019re a person. On a phone, downloading inside the Kiwix app is easier.'),
         ('Will it fit on my phone?', 'Check your free storage first, in your phone\u2019s settings. The first four files need about 200 MB in all. Kiwix shows the exact size before you download.'),
         ('Can I use a memory card or USB drive?', 'Yes, on many Android phones and any computer. For a single file over 4 GB, the card or drive must be formatted as exFAT or NTFS, not FAT32.'),
+        ('Why does Kiwix show a different size?', 'Kiwix counts in GiB and we list GB, so its number looks a little smaller. If a Wikipedia file is only 1 to 3 GiB, that\u2019s the Simple English edition, not the full one.'),
         ('Do I need to update the files?', 'Once a year is plenty. Download the new one first, check that it opens, then delete the old one.'),
         ('Do you earn anything from this?', 'No. The reader and the files are free, and these are not affiliate links. The files belong to the people who made them.')]) + '<section class="g"><h2>Keep some of it on paper</h2><p>A phone still needs charging. Print the <a href="/survival-pdfs/">free checklists and guides</a> too, and keep a way to charge your phone in your <a href="/72-hour-kit-checklist/">72-hour kit</a>.</p></section>' + f'<p class="sm">Put together by <a href="/about/">Michael Ben Yah</a>. Sizes checked {TODAY:%B %Y}; they change a little with each new edition. Kingdom Ready is not connected with Kiwix, Wikipedia or iFixit.</p>'
 
