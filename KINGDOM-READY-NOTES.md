@@ -318,6 +318,12 @@ python3 tools/build_pages.py
 Bump `VERSION` in `sw.js`, then commit and push. The medical guide has no PDF yet on
 purpose: printed copies can't be corrected, so it waits for TJ's review.
 
+### Dr. Sarah, The Natsarim Naturopath
+
+Her link sits at the bottom of the Natural Medicine guide in `index.html` (`id="n-sarah"`).
+"Dr." and her credentials (DNM, DFM, DHM, PhD) were added at her request on December 29, 2026.
+Her schools have not been confirmed. Keep the "not a physician" line, and leave out "licensed".
+
 ---
 
 ## Search engines
